@@ -1,0 +1,556 @@
+import type { LotsContent } from "@/components/lp3/Lots";
+import type { Lp3Content, Lp3Outcomes } from "@/components/lp3/types";
+import { FOOTER_COMPANY } from "@/lib/lp/empresa";
+
+/* TODA a copy e todos os paths de imagem desta LP vivem aqui.
+
+   LicitaExpo 2027 — seminário presencial, Curitiba, 13 a 16/04/2027.
+
+   COPY: método StoryBrand (SB7), para dois leitores: quem participa e quem
+   autoriza a despesa. Aprovada pelo Gustavo em 01/12/2026, em três rodadas (a
+   2ª aplica lições da /patrimonio: situações concretas, conteúdo detalhado,
+   proposta e FAQ; a 3ª, as respostas do item 7). Mudou o texto? Precisa de
+   nova aprovação.
+
+   FONTES:
+   1. Briefing do Gustavo de 30/11/2026: nome, slug, datas, cidade, formato
+      presencial e lotes (valores e prazos). "4 dias" é a contagem das datas.
+      Preço único, sem planos, e virada automática por data. A LP é exceção à
+      regra de preço (01/12).
+   2. Pedido e rascunho aprovados em 01/12/2026: números da Unyflex (49 mil+
+      alunos, 1.200+ órgãos, 5,0 no Google), que NÃO são do LicitaExpo;
+      desafio, "Quem autoriza", destaques dos professores, "Como contratar"
+      (Lei 14.133/2021, arts. 72 e 74, III, "f") e fechamento.
+   3. Outras LPs: "Para quem" (base da /licitaexpo), CTA, 2 primeiros passos de
+      "Como funciona", aviso de consentimento (aviso-v1), lista do kit (base da
+      /tesouraria-nov26, sem DFD) e rodapé.
+   4. Respostas de 30/11/2026: cargos e bios em trechos literais; certificado com o texto padrão de 03/11/2026. Carga
+      horária, vagas e itens inclusos ficam fora até ele confirmar.
+   5. Edilson Liberal: texto do card idêntico ao da /licitaexpo, sem destaque
+      novo. NÃO citar o TCE-PR no card dele (pedido dele em 08/10/2026,
+      reafirmado pelo Gustavo em 30/11/2026), mesmo que a fonte traga.
+
+   6. Programação oficial (PDF "LicitaExpo 2027 - Programação pedagógica", de
+      01/12/2026): 6ª edição, tema, blocos, horários, salas e tópicos. Não
+      expandir a sigla SICX. Com as salas simultâneas, cada pessoa acompanha 6
+      dos 8 blocos: não anunciar "8 temas". "Tribunais de Contas" aparece em 2
+      tópicos oficiais, sem relação com o card do Edilson.
+
+   7. Respostas do Gustavo de 01/12/2026: garantia do preço do lote (frase
+      literal), pagamento, faturamento em duas notas, kit SEM modelo de DFD e
+      foto do hero (JAQ_5298). A inscrição é outra etapa: enviar o formulário
+      NÃO garante o preço; por isso, a etiqueta dele é "Proposta". Não dizer
+      qual é essa etapa nem o que entra em cada nota: não há fonte.
+
+   8. Logo do LicitaExpo: zip enviado pelo Gustavo em 01/12/2026. O hero usa o
+      SVG branco. O logo não traz o ano, que aparece na data.
+
+   9. Decisão do Gustavo de 01/12/2026: as fotos dos professores não travam a
+      publicação. Elas entram numa atualização posterior, quando houver as 6.
+
+   10. "6ª edição" é oficial: está no PDF da programação (item 6), e o Gustavo
+      confirmou em 01/12/2026.
+
+   FORA até a Emily responder: escolha e limite das salas, carga horária (a
+   soma dos horários dá 17 horas) e professor de cada bloco. Não escrever "o
+   empenho substitui o contrato" (o art. 95 não permite generalizar).
+   Exceção: `alt` de imagem é acessibilidade, não copy.
+
+   NÃO reaproveitar da edição de novembro sem confirmação: programação, tema
+   "Blindagem…", gancho, 20 horas, 75 vagas, itens inclusos e prova social.
+
+   LEAD: o n8n preenche `lp_slug` a partir de `produto`, que tem de ser
+   exatamente "licitaexpo-2027" (SLUG).
+
+   PENDENTE (sem fonte; NÃO inventar). Enquanto a lista não estiver vazia, o
+   build de produção FALHA de propósito. Para pré-visualizar: npm run dev, ou
+   LICITAEXPO2027_PREVIEW=1 npm run build (esse out/ não pode ser publicado).
+
+   02/12/2026: teste do slug licitaexpo-2027 no n8n aprovado (confirmado pelo
+   Gustavo); o item saiu de PENDENTE. */
+
+export const PENDENTE: string[] = [];
+
+export const SLUG = "licitaexpo-2027";
+export const TITULO = "LicitaExpo 2027";
+export const TEMA = "Impactos das reformas com oficinas práticas";
+export const DATAS = "13 a 16 de abril de 2027";
+export const CERTIFICADO =
+  "Certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC";
+export const DESCRICAO = `${TEMA}. Seminário presencial em Curitiba, de ${DATAS}.`;
+
+// `typeof window`: este módulo também vai para o bundle do navegador, onde a
+// variável de preview não existe.
+if (
+  typeof window === "undefined" &&
+  PENDENTE.length > 0 &&
+  process.env.LICITAEXPO2027_PREVIEW !== "1" &&
+  process.env.NODE_ENV === "production"
+) {
+  throw new Error(
+    `app/${SLUG}/content.tsx tem ${PENDENTE.length} itens PENDENTES (sem fonte). Preencha e esvazie PENDENTE, ou use LICITAEXPO2027_PREVIEW=1 só para pré-visualizar.\n- ${PENDENTE.join("\n- ")}`,
+  );
+}
+
+export interface HeroContent {
+  badge: string;
+  /** Nome do evento: alt do logo ou, sem `logoSrc`, texto comum. */
+  name: string;
+  logoSrc?: string;
+  dates: string;
+  theme: string;
+  place: string;
+  subtitle: string;
+  facts: string[];
+  bgSrc: string;
+  bgAlt: string;
+  ctaPrimary: { href: string; label: string };
+  ctaSecondary: { href: string; label: string };
+  /** Linha curta abaixo dos botões. */
+  note: string;
+}
+
+export interface NumbersContent {
+  title: string;
+  items: { value: string; label: string }[];
+}
+
+export interface SpeakersContent {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  /** Sem `highlight`, o cargo (`institution`) ocupa o lugar do destaque. */
+  items: { highlight?: string; name: string; institution: string; photoSrc?: string; bio: string }[];
+}
+
+export interface ProcurementContent {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  items: { title: string; text: string }[];
+  cta: { href: string; label: string };
+}
+
+type Licitaexpo2027Content = Omit<
+  Lp3Content,
+  "nav" | "hero" | "proof" | "speakers" | "procurement" | "plans"
+> & {
+  /** `symbolSrc`: símbolo U, decorativo, à esquerda do logo (theme.css). */
+  nav: Lp3Content["nav"] & { symbolSrc: string };
+  hero: HeroContent;
+  numbers: NumbersContent;
+  challenge: Lp3Outcomes;
+  speakers: SpeakersContent;
+  procurement: ProcurementContent;
+  lots: LotsContent;
+  faq: NonNullable<Lp3Content["faq"]>;
+};
+
+/** O mesmo texto aparece em "Como contratar" e no FAQ. */
+const KIT =
+  "Declaração de notória especialização e singularidade, atestados de capacidade técnica, comprovante de CNPJ, certidões de regularidade fiscal e trabalhista, roteiro do processo e escopos de ETP e Termo de Referência. O kit apoia a instrução do processo; as peças e as decisões são do órgão.";
+
+// FONTES item 7.
+const EMPENHO =
+  "Fale com o consultor antes da emissão para alinhar a proposta e os dados da contratação.";
+const PAGAMENTO =
+  "Pagamento em até 7 dias após o evento. Faturamento em duas notas: NFS-e e NF-e.";
+const GARANTIA_LOTE = "O preço do lote fica garantido pela inscrição feita até a data do lote.";
+
+export const licitaexpo2027Content: Licitaexpo2027Content = {
+  nav: {
+    logoSrc: `/${SLUG}/logo-unyflex.png`, // recorte do /logo.png, sem o slogan
+    symbolSrc: `/${SLUG}/simbolo-u.svg`, // arquivo do Gustavo, sem alteração
+    logoAlt: "Unyflex",
+    cta: { href: "#inscricao", label: "Receber proposta" },
+  },
+
+  hero: {
+    badge: "6ª edição · Inscrições abertas",
+    name: TITULO,
+    logoSrc: `/${SLUG}/logo-licitaexpo.svg`, // versão branca do Design, sem alteração e sem o ano
+    dates: DATAS,
+    theme: TEMA,
+    place: "Presencial em Curitiba",
+    subtitle:
+      "Reforma Tributária nos contratos, fase interna, SICX e fiscalização, com oficinas práticas. Para quem autoriza a despesa, documentos de apoio à contratação.",
+    facts: ["4 dias", "6 professores", CERTIFICADO],
+    bgSrc: `/${SLUG}/hero-nov26.jpg`,
+    bgAlt: "Palestrante de costas diante da plateia no LicitaExpo de novembro de 2026",
+    ctaPrimary: { href: "#inscricao", label: "Receber proposta" },
+    ctaSecondary: { href: "#como-contratar", label: "Veja como contratar" },
+    note: "Aceitamos nota de empenho.",
+  },
+
+  // Números da Unyflex, não do LicitaExpo (FONTES item 2).
+  numbers: {
+    title: "A Unyflex em números",
+    items: [
+      { value: "49 mil+", label: "alunos" },
+      { value: "1.200+", label: "órgãos" },
+      { value: "5,0", label: "no Google" },
+    ],
+  },
+
+  // Situações tiradas da programação. Sem aspas: não são depoimentos.
+  challenge: {
+    id: "desafio",
+    tone: "dark",
+    eyebrow: "O desafio",
+    title: "Toda contratação pede decisões. E toda decisão pede fundamento.",
+    items: [
+      {
+        title: "O pedido de reequilíbrio chegou.",
+        text: "É preciso analisar o impacto da Reforma Tributária naquele contrato e as evidências apresentadas.",
+      },
+      {
+        title: "As cotações não são comparáveis.",
+        text: "A cesta de preços precisa de critério, e cada exclusão precisa de justificativa.",
+      },
+      {
+        title: "O fornecedor atrasou.",
+        text: "Sem o registro das ocorrências, fica mais difícil notificar e decidir o próximo passo.",
+      },
+      {
+        title: "Para quem autoriza",
+        text: "Investir na equipe também exige um processo bem instruído. Na contratação direta, ele inclui a demanda, a razão da escolha, a justificativa de preço e a previsão de recursos, entre outros itens do art. 72 da Lei 14.133/2021.",
+      },
+    ],
+  },
+
+  // `\n`: o theme.css respeita a quebra de linha (pre-line). `\u00a0` antes
+  // do "·": nenhuma linha começa com o ponto.
+  // Cargos: base da /licitaexpo. "Quem autoriza" e "Na programação": 01/12.
+  audience: {
+    eyebrow: "Para quem",
+    title: "Para quem participa e para quem autoriza.",
+    items: [
+      {
+        label: "Quem conduz",
+        description: "agente de contratação\u00a0· pregoeiro\u00a0· equipe de apoio\u00a0· comissão de contratação\nNa programação: fase interna, ETP, TR e cesta de preços.",
+      },
+      {
+        label: "Quem fiscaliza",
+        description: "gestor e fiscal de contrato\u00a0· controle interno\u00a0· auditoria\nNa programação: registro de ocorrências, aditivos, sanções e recebimento do objeto.",
+      },
+      {
+        label: "Quem respalda",
+        description: "assessor e procurador jurídico\u00a0· contador\nNa programação: contratação direta, justificativa da inexigibilidade e pedidos de reequilíbrio.",
+      },
+      {
+        label: "Quem autoriza",
+        description: "ordenador de despesas\u00a0· autoridade competente",
+      },
+      {
+        label: "Legislativo",
+        description: "servidores e agentes de Câmaras Municipais que licitam e contratam",
+      },
+    ],
+    note: "Servidores das esferas municipal, estadual e federal.",
+  },
+
+  /* Títulos, horários, salas e tópicos literais do PDF (FONTES item 6); as datas
+     vêm do briefing. O PDF não liga professor a bloco: não inventar. */
+  modules: {
+    eyebrow: "Programação",
+    title: TEMA,
+    lead: "De terça, 13/04, a sexta, 16/04. Na quarta e na quinta à tarde, há duas salas no mesmo horário.",
+    items: [
+      {
+        title: "Abertura — Impactos da Reforma Tributária nas Licitações e nos Contratos",
+        result: "Terça, 13/04 · 14h às 17h",
+        topics: [
+          "Mudanças tributárias e seus reflexos nas contratações públicas",
+          "Transição tributária e identificação dos contratos afetados",
+          "Reflexos na estimativa de preços e na composição das propostas",
+          "Condições contratuais e análise de pedidos de reequilíbrio",
+          "Evidências para demonstrar o impacto no contrato",
+          "Estudo de caso e roteiro de análise para a equipe",
+        ],
+      },
+      {
+        title: "Simplificação de Processos e Governo Digital",
+        result: "Quarta, 14/04 · 9h às 12h",
+        topics: [
+          "Mapeamento da fase preparatória e identificação de retrabalho",
+          "Eliminação de etapas repetitivas e documentos redundantes",
+          "Uso do Portal Nacional de Contratações Públicas (PNCP)",
+          "Padronização de Estudos Técnicos Preliminares (ETPs)",
+          "Padronização de Termos de Referência (TRs) para demandas recorrentes",
+          "Laboratório de Demandas das 11h15 às 12h — Registro de problemas reais para as oficinas",
+        ],
+      },
+      {
+        title: "10 erros a evitar na fase interna",
+        result: "Quarta, 14/04 · 14h às 17h · Sala 1",
+        topics: [
+          "Erros 1 e 2 — Demanda mal definida e ETP com justificativa genérica",
+          "Erros 3 e 4 — Especificação direcionada e exigências restritivas no TR",
+          "Erros 5 e 6 — Cotações incomparáveis e tratamento inadequado de preços discrepantes",
+          "Erros 7 e 8 — Escolha inadequada da hipótese de contratação direta e fracionamento indevido",
+          "Erros 9 e 10 — Justificativa insuficiente da inexigibilidade e registro incompleto das decisões",
+          "Análise de um processo com correções orientadas por apontamentos dos Tribunais de Contas",
+        ],
+      },
+      {
+        title: "Sistema SICX na prática",
+        result: "Quarta, 14/04 · 14h às 17h · Sala 2",
+        topics: [
+          "Contexto do SICX no fluxo de contratação pública",
+          "Preparação das informações para o exercício",
+          "Demonstração guiada do sistema",
+          "Aplicação do SICX a um caso prático",
+          "Conferência das informações e dos registros do exercício",
+          "Discussão de dúvidas e síntese dos aprendizados",
+        ],
+      },
+      {
+        title: "Gestão e Fiscalização Contratual",
+        result: "Quinta, 15/04 · 9h às 12h",
+        topics: [
+          "Responsabilidades do gestor, do fiscal técnico e do fiscal administrativo",
+          "Registro de ocorrências e evidências da execução",
+          "Aditivos, prorrogações, reajustes e pedidos de reequilíbrio",
+          "Notificação do fornecedor, direito de defesa e sanções",
+          "Recebimento do objeto e encerramento do contrato",
+          "Estudo de caso sob a perspectiva dos Tribunais de Contas",
+        ],
+      },
+      {
+        title: "Oficina de ETP, TR e Cesta de Preços",
+        result: "Quinta, 15/04 · 14h às 17h · Sala 1",
+        topics: [
+          "Apresentação da demanda e leitura dos documentos do caso",
+          "Identificação de lacunas e inconsistências no ETP",
+          "Reescrita de trechos críticos do ETP e do TR",
+          "Desafio da Cesta de Preços com envelopes de cotações",
+          "Comparação das propostas e justificativa de exclusões",
+          "Apresentação da cesta de preços e revisão das soluções",
+        ],
+      },
+      {
+        title: "Oficina de Fiscalização Contratual",
+        result: "Quinta, 15/04 · 14h às 17h · Sala 2",
+        topics: [
+          "Leitura do caso e identificação das obrigações contratuais",
+          "Tratamento de atrasos e documentação de ocorrências",
+          "Análise de pedidos de reequilíbrio econômico-financeiro",
+          "Encaminhamentos em situações de inexecução",
+          "Montagem do fluxo com responsáveis, registros e pontos de decisão",
+          "Apresentação do fluxo e discussão das soluções em turma",
+        ],
+      },
+      {
+        title: "Abril Verde — Saúde Mental e Valorização do Servidor",
+        result: "Sexta, 16/04 · 9h às 11h",
+        topics: [
+          "Pressão por prazos e medo de responsabilização nas compras públicas",
+          "Reconhecimento de sinais de sobrecarga e prevenção do burnout",
+          "Organização da rotina e distribuição de tarefas em equipes enxutas",
+          "Comunicação Não Violenta entre áreas requisitantes, licitação e fiscalização",
+          "Simulação de conversa diante de uma demanda urgente",
+          "Valorização do servidor e impacto das contratações nos serviços públicos",
+        ],
+      },
+    ],
+  },
+
+  // FONTES itens 4 e 5. As fotos (`photoSrc`) entram depois (item 9).
+  speakers: {
+    eyebrow: "Professores",
+    title: "6 professores. Do pregão à advocacia pública.",
+    lead: "Para quem participa, a experiência de quem atua com contratações públicas. Para quem autoriza, currículos para consultar ao analisar a contratação.",
+    items: [
+      {
+        // \u2060: não quebra a linha no hífen.
+        highlight: "Ex-pregoeiro e ex-\u2060diretor geral de licitações e compras",
+        name: "Antônio Lima",
+        institution: "Especialista e Podcaster no CONLICITAÇÃO",
+        bio: "Servidor Público efetivo desde 2010 até 2024, atuando desde o início da vida pública no departamento de licitações e compras, com atuações como Pregoeiro e Diretor Geral do Departamento de Licitações e compras. Graduado em Engenharia de Produção e pós-graduando em licitações e contratos. Membro da Rede Governança Brasil.",
+      },
+      {
+        highlight: "20 anos de atuação",
+        name: "Raphael Ícaro",
+        institution: "Executivo e consultor sênior em contratações públicas",
+        bio: "Graduado em Gestão Pública, com 20 anos de atuação. Histórico de mais de R$\u00a01\u00a0bilhão em faturamento suportado em projetos de licitações públicas. Professor e mentor em pós-graduação (UNYBOSS e UNEED), com mais de 5.000 alunos capacitados em todo o Brasil.",
+      },
+      {
+        highlight: "Pregoeira por 9 anos",
+        name: "Nadia Aparecida Dall Agnol",
+        institution: "Consultora na área de Compras Públicas no SEBRAE/PR",
+        bio: "Pregoeira por 9 anos, especialista em Direito Administrativo e Municipal, com tópicos especiais em licitações compliance e eleitoral pela Universidade Paranaense – UNIPAR. Membro e coordenadora do Subcomitê Seleção do Fornecedor da Rede Governança Brasil – RGB. Coautora da obra \"A Nova Lei de Licitações e Contratos: Onde estamos? E para onde vamos?\" (CONSULTRE, 2021).",
+      },
+      {
+        // NÃO citar o TCE-PR neste card (FONTES item 5).
+        name: "Edilson Liberal",
+        institution: "Mestre em Direito Público · Especialista em Licitações e Contratos",
+        bio: "Mestre em Direito Público pela FGV-SP, bacharel em Direito, pós-graduado em Gestão Pública e especialista em licitações e contratos. Foi diretor de escola de gestão pública e supervisor de licitações e contratos.",
+      },
+      {
+        highlight: "Mais de 16 anos na Administração Pública",
+        name: "Jamil Manasfi da Cruz",
+        institution: "Pregoeiro do Conselho Regional de Administração de Rondônia (CRA-RO)",
+        bio: "Bacharel em Direito pela Faculdade de Rondônia FARO, Bacharel em Administração Pública pelo Centro Universitário São Lucas - UniSL. MBA em Licitações e Contratos pelas Faculdades Integradas Aparício Carvalho - FIMCA. Atua há mais de 16 anos na Administração Pública.",
+      },
+      {
+        highlight: "Procurador, engenheiro civil e autor",
+        name: "Hamilton Bonatto",
+        institution: "Procurador do Estado do Paraná",
+        bio: "Mestre em Planejamento e Governança; Engenheiro Civil; Especialista em Direito Constitucional; Especialista em Advocacia Pública; Especialista em Construção de Obras Públicas. Autor do livro \"Licitações e Contratos de Obras e Serviços de Engenharia\", Editora Fórum.",
+      },
+    ],
+  },
+
+  // Texto conservador: quem decide o enquadramento é o órgão. Sem link para
+  // /certidoes até alguém conferir a validade das certidões.
+  procurement: {
+    eyebrow: "Contratação",
+    title: "Como contratar",
+    lead: "Para quem autoriza a despesa e para quem instrui o processo.",
+    items: [
+      {
+        title: "Inexigibilidade",
+        text: "A contratação pode ser feita por inexigibilidade, com base no art. 74, III, “f”, da Lei 14.133/2021 (treinamento e aperfeiçoamento de pessoal), quando o processo demonstra os requisitos legais, como a inviabilidade de competição e a notória especialização. O enquadramento cabe ao órgão.",
+      },
+      {
+        title: "Kit de documentos",
+        text: KIT,
+      },
+      {
+        title: "Empenho, pagamento e notas",
+        text: `Aceitamos nota de empenho. ${EMPENHO} ${PAGAMENTO}`,
+      },
+    ],
+    cta: { href: "#inscricao", label: "Receber proposta e documentos" },
+  },
+
+  /* Cada lote vale até as 23h59 do prazo, no horário de Brasília (-03:00):
+     `endsAt` é a meia-noite seguinte. */
+  lots: {
+    eyebrow: "Investimento",
+    title: "Preço único por lote, sem planos.",
+    items: [
+      {
+        name: "1º lote",
+        price: "R$ 2.490",
+        priceValue: "2490",
+        period: "Até 30/12/2026",
+        endsAt: "2026-12-31T00:00:00-03:00",
+      },
+      {
+        name: "2º lote",
+        price: "R$ 2.990",
+        priceValue: "2990",
+        period: "Até 30/01/2027",
+        validFrom: "2026-12-31T00:00:00-03:00",
+        endsAt: "2027-01-31T00:00:00-03:00",
+      },
+      {
+        name: "Padrão",
+        price: "R$ 3.490",
+        priceValue: "3490",
+        period: "Após 30/01/2027",
+        validFrom: "2027-01-31T00:00:00-03:00",
+      },
+    ],
+    currentLabel: "Lote atual",
+    endedLabel: "Encerrado",
+    note: GARANTIA_LOTE,
+    cta: { href: "#inscricao", label: "Receber proposta" },
+  },
+
+  // Só respostas com fonte. Sem DFD nem link de certidões.
+  faq: {
+    title: "Perguntas frequentes",
+    items: [
+      {
+        q: "O órgão pode pagar por nota de empenho?",
+        a: `Sim. ${EMPENHO}`,
+      },
+      {
+        q: "Qual é o prazo de pagamento e como é o faturamento?",
+        a: PAGAMENTO,
+      },
+      {
+        q: "O que garante o preço do lote?",
+        a: GARANTIA_LOTE,
+      },
+      {
+        q: "Quais documentos a Unyflex envia para a contratação?",
+        a: KIT,
+      },
+      {
+        q: "O LicitaExpo 2027 terá transmissão online?",
+        a: "Não. O seminário é presencial, em Curitiba.",
+      },
+      {
+        q: "Quais são as atividades práticas?",
+        a: "Na quarta à tarde, a Sala 2 recebe o Sistema SICX na prática. Na quinta à tarde, há duas oficinas no mesmo horário: ETP, TR e Cesta de Preços (Sala 1) e Fiscalização Contratual (Sala 2). Outros blocos têm estudo de caso ou análise de processo.",
+      },
+      {
+        q: "O certificado é reconhecido?",
+        a: "O certificado é emitido pela Faculdade Unypública, instituição credenciada pelo MEC.",
+      },
+    ],
+  },
+
+  form: {
+    eyebrow: "Proposta",
+    title: "Participe. Ou leve a proposta para quem autoriza.",
+    // Dois parágrafos: o theme.css respeita a quebra de linha (pre-line).
+    meta: `São 4 dias presenciais, 6 professores e certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC. Para o órgão, proposta e documentos de apoio à contratação.\n\n${DATAS} · presencial em Curitiba`,
+    steps: {
+      title: "Como funciona",
+      items: [
+        "Você envia seus dados.",
+        "Recebe nossa mensagem no WhatsApp, e um consultor monta a proposta com a documentação para a contratação.",
+        "O órgão analisa, conclui o processo e, se aprovar, emite a nota de empenho.",
+      ],
+    },
+    formId: "lp-licitaexpo-2027",
+    produto: SLUG,
+    paginaOrigem: SLUG,
+    campaignFallback: SLUG,
+    orgaoPlaceholder: "Prefeitura, Câmara...",
+    submitLabel: "Receber proposta",
+    consent: {
+      label: (
+        <>
+          Ao enviar, você autoriza a Unyflex a entrar em contato sobre este seminário por WhatsApp, telefone e
+          e-mail, conforme a{" "}
+          <a href="https://unyflex.com.br/lgpd" target="_blank" rel="noopener noreferrer">
+            política de privacidade
+          </a>
+          .
+        </>
+      ),
+      value: "aviso-v1",
+      mode: "notice",
+    },
+    thankYou: { url: "/obrigado", withPii: false },
+  },
+
+  footer: {
+    logoSrc: `/${SLUG}/logo-escura.png`,
+    logoAlt: "Unyflex",
+    partners: [
+      { src: `/${SLUG}/parceiros/unyboss.png`, alt: "Unyboss" },
+      { src: `/${SLUG}/parceiros/faculdade-unypublica.png`, alt: "Faculdade Unypública" },
+    ],
+    legal: [{ href: "https://unyflex.com.br/lgpd", label: "Política de privacidade" }],
+    social: [
+      { kind: "linkedin", href: "https://linkedin.com/company/unyflex" },
+      { kind: "instagram", href: "https://instagram.com/unyflex" },
+      { kind: "youtube", href: "https://youtube.com/@unyflex" },
+    ],
+    copyright: "© Unyflex 2026",
+    company: FOOTER_COMPANY,
+  },
+
+  // Texto neutro até o navegador calcular o lote vigente (page.tsx põe o preço).
+  stickyCta: {
+    priceAnchor: "13 a 16/04/2027",
+    label: "Receber proposta",
+    href: "#inscricao",
+  },
+};

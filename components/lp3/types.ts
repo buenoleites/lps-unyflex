@@ -41,7 +41,8 @@ export interface Lp3Content {
     /** Frase de promessa acima do título (o que a pessoa ganha). */
     promise?: string;
     title: string;
-    subtitle: string;
+    /** Opcional: sem texto com fonte, nada é renderizado. */
+    subtitle?: string;
     /** Selo de prazo logo acima da data, ex. "Inscrições abertas". Opcional. */
     datesBadge?: string;
     /** Linha de data em destaque, ex. "10 a 13 de novembro". */
@@ -183,8 +184,10 @@ export interface Lp3Content {
     /** Slug enviado como `c` quando a URL não traz `?c=`. */
     campaignFallback: string;
     /** String = valor e rótulo iguais; objeto separa o rótulo exibido do valor
-     *  enviado ao n8n (ex. rótulo "Ao vivo", valor "Online ao vivo"). */
-    planOptions: (string | { value: string; label: string })[];
+     *  enviado ao n8n (ex. rótulo "Ao vivo", valor "Online ao vivo").
+     *  Sem a chave (preço único, /licitaexpo-2027): sem select e sem
+     *  `plano_interesse` no payload. */
+    planOptions?: (string | { value: string; label: string })[];
     /** Campo opcional (toggle obrigatório → `Modalidade_Preferida`). */
     modalidade?: {
       label: string;
@@ -198,6 +201,8 @@ export interface Lp3Content {
      *  não manda Orgao_Publico (lib/lp/lead.ts decide pela presença da chave;
      *  o n8n fechava como "Perdido" quem marcava "Não" no toggle). */
     vinculo?: { label: string; options: { value: string; label: string }[] };
+    /** Exemplo do campo Órgão. Sem a chave, vale o texto padrão do Form. */
+    orgaoPlaceholder?: string;
     submitLabel: string;
     /** "Como funciona": passos numerados na coluna ao lado do formulário. */
     steps?: { title: string; items: string[] };

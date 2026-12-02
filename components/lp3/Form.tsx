@@ -149,15 +149,15 @@ function Field({
 export default function Form({
   content,
   proof,
-  plano,
+  plano = "",
   onPlanoChange,
 }: {
   content: Lp3Content["form"];
   proof?: Lp3Content["proof"];
   /** Plano de interesse — estado vive na página, porque os botões da seção
-   *  de planos o preenchem. */
-  plano: string;
-  onPlanoChange: (plan: string) => void;
+   *  de planos o preenchem. Dispensável quando a LP não tem `planOptions`. */
+  plano?: string;
+  onPlanoChange?: (plan: string) => void;
 }) {
   const [form, setForm] = useState<Values>({
     nome: "",
@@ -261,7 +261,7 @@ export default function Form({
           Municipio: form.municipio.trim(),
           // Sem clique em plano, vai o texto do padrão do select (n8n/CRM lê
           // "" como campo ausente).
-          plano_interesse: plano || "Ainda não decidi",
+          ...(content.planOptions ? { plano_interesse: plano || "Ainda não decidi" } : {}),
           c,
           consentimento: notice || form.consent ? content.consent.value : "nao",
         },
@@ -342,7 +342,7 @@ export default function Form({
               onBlur={blur("orgao")}
               error={errors.orgao}
               autoComplete="organization"
-              placeholder="Prefeitura, Câmara, autarquia…"
+              placeholder={content.orgaoPlaceholder ?? "Prefeitura, Câmara, autarquia…"}
             />
             <Field
               id="municipio"
@@ -358,11 +358,13 @@ export default function Form({
             <Field
               id="cargo"
               label="Cargo"
+              full={!content.planOptions}
               value={form.cargo}
               onChange={update("cargo")}
               autoComplete="organization-title"
             />
 
+            {content.planOptions ? (
             <div className="lp3-form__field">
               <label htmlFor="f-plano">Plano de interesse</label>
               <div className="lp3-form__select">
@@ -371,7 +373,7 @@ export default function Form({
                   name="plano"
                   ref={planoRef}
                   value={plano}
-                  onChange={(e) => onPlanoChange(e.target.value)}
+                  onChange={(e) => onPlanoChange?.(e.target.value)}
                   className={plano === "" ? "is-placeholder" : undefined}
                 >
                   <option value="">Ainda não decidi</option>
@@ -386,6 +388,7 @@ export default function Form({
                 </select>
               </div>
             </div>
+            ) : null}
 
             {content.vinculo ? (
               <div className={`lp3-form__field${errors.vinculo ? " is-error" : ""}`}>

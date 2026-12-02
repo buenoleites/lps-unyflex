@@ -1,0 +1,408 @@
+/* Tema da LP LicitaExpo 2027 no lp3. Ciano #4EABE9 do setor Licitações: os
+   mesmos tokens da /licitaexpo, com os contrastes já medidos lá. */
+.lplx27-theme .lp3-root {
+  --accent: #4eabe9;
+  --accent-ink: #061a27; /* texto sobre accent */
+  --accent-deep: #2b658c; /* accent p/ texto em superfície clara */
+  --accent-ring: rgba(78, 171, 233, 0.32);
+  --accent-tint: rgba(78, 171, 233, 0.12);
+}
+
+/* Header: símbolo U (page.tsx passa o caminho em --nav-symbol) e a palavra
+   UNYFLEX. O recorte sem slogan é mais largo que o /logo.png na mesma altura.
+   No celular, tudo é menor para o botão caber em uma linha a partir de 360px. */
+.lplx27-theme .lp3-nav__logo {
+  flex: none;
+  gap: 7px;
+}
+
+.lplx27-theme .lp3-nav__logo::before {
+  content: "";
+  flex: none;
+  height: 24px;
+  aspect-ratio: 87.556 / 100;
+  background: var(--nav-symbol) center / contain no-repeat;
+}
+
+.lplx27-theme .lp3-nav__logo img {
+  height: 15px;
+}
+
+@media (max-width: 799px) {
+  .lplx27-theme .lp3-nav .lp3-btn {
+    padding-inline: 12px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Hero: a data é o maior texto. Celular e tablet: foto em cima, à direita, com transição
+   para a esquerda e para baixo, até o fundo sólido do texto. Desktop: fundo sólido atrás do texto e
+   foto à direita, sem faixa no topo. As paradas intermediárias suavizam a
+   curva. Ajustado à foto de novembro/2026 (hero-nov26.jpg, quase quadrada). */
+.lplx27-theme .lplx27-hero {
+  --hero-photo-h: 220px;
+  min-height: 0;
+  padding-top: calc(var(--nav-h) + 112px);
+}
+
+.lplx27-theme .lplx27-hero .lp3-hero__media {
+  inset: var(--nav-h) 0 auto 34%;
+  height: calc(var(--hero-photo-h) - var(--nav-h));
+  background-position: center 46%;
+}
+
+.lplx27-theme .lplx27-hero .lp3-hero__scrim {
+  inset: 0 0 auto 0;
+  height: calc(var(--hero-photo-h) + 1px);
+  background:
+    linear-gradient(
+      180deg,
+      transparent 45%,
+      color-mix(in srgb, var(--bg-0) 45%, transparent) 70%,
+      color-mix(in srgb, var(--bg-0) 85%, transparent) 88%,
+      var(--bg-0) 100%
+    ),
+    linear-gradient(
+      90deg,
+      var(--bg-0) 34%,
+      color-mix(in srgb, var(--bg-0) 80%, transparent) 40%,
+      color-mix(in srgb, var(--bg-0) 35%, transparent) 52%,
+      transparent 70%
+    );
+}
+
+.lplx27-theme .lplx27-hero__title {
+  display: grid;
+  gap: 8px;
+}
+
+/* As letras do logo ficam menores que as da data em todas as larguras. */
+.lplx27-theme .lplx27-hero__logo {
+  width: auto;
+  height: 36px;
+}
+
+.lplx27-theme .lplx27-hero__name {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lplx27-theme .lplx27-hero__dates {
+  font-size: clamp(40px, calc(28.1px + 3.05vw), 72px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.lplx27-theme .lplx27-hero__theme {
+  color: var(--accent);
+  font-size: clamp(20px, calc(17px + 0.76vw), 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.lplx27-theme .lplx27-hero .lp3-hero__place {
+  color: inherit;
+}
+
+.lplx27-theme .lplx27-hero__note {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.lplx27-theme .lplx27-hero .lp3-hero__subtitle {
+  font-size: var(--fs-body);
+}
+
+/* O certificado fica em linha própria, sem o "·" solto no começo. */
+.lplx27-theme .lp3-hero__facts li:nth-child(3) {
+  flex-basis: 100%;
+}
+
+.lplx27-theme .lp3-hero__facts li:nth-child(3)::before {
+  content: none;
+}
+
+@media (min-width: 800px) {
+  .lplx27-theme .lp3-nav__logo {
+    gap: 10px;
+  }
+
+  .lplx27-theme .lp3-nav__logo::before {
+    height: 36px;
+  }
+
+  .lplx27-theme .lp3-nav__logo img {
+    height: 22px;
+  }
+
+  .lplx27-theme .lplx27-hero {
+    --hero-photo-h: 400px;
+    padding-top: calc(var(--nav-h) + 248px);
+  }
+
+  /* O lp3 põe os botões em `order: 1` aqui; a nota continua depois deles. */
+  .lplx27-theme .lplx27-hero__note {
+    order: 2;
+  }
+
+  .lplx27-theme .lplx27-hero__logo {
+    height: 48px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .lplx27-theme .lplx27-hero__logo {
+    height: 56px;
+  }
+
+  .lplx27-theme .lplx27-hero {
+    min-height: 92vh;
+    padding-top: calc(var(--nav-h) + 32px);
+  }
+
+  .lplx27-theme .lplx27-hero .lp3-hero__media {
+    inset: 0 0 0 54%;
+    height: auto;
+    background-position: left center;
+  }
+
+  .lplx27-theme .lplx27-hero .lp3-hero__scrim {
+    inset: 0;
+    height: auto;
+    background:
+      linear-gradient(180deg, transparent 72%, var(--bg-0) 100%),
+      linear-gradient(
+        90deg,
+        var(--bg-0) 0,
+        var(--bg-0) 54%,
+        color-mix(in srgb, var(--bg-0) 86%, transparent) 57%,
+        color-mix(in srgb, var(--bg-0) 52%, transparent) 63%,
+        color-mix(in srgb, var(--bg-0) 20%, transparent) 72%,
+        color-mix(in srgb, var(--bg-0) 6%, transparent) 100%
+      );
+  }
+
+  .lplx27-theme .lplx27-hero .lp3-hero__inner {
+    max-width: min(590px, 50vw);
+  }
+}
+
+/* Para quem: cargos e "Na programação" em linhas separadas, presos ao topo. */
+.lplx27-theme .lp3-audience__list li {
+  align-content: start;
+}
+
+.lplx27-theme .lp3-audience__desc {
+  white-space: pre-line;
+}
+
+/* O desafio: textos de alturas diferentes começam na mesma linha. */
+.lplx27-theme .lp3-outcomes li {
+  align-content: start;
+}
+
+/* Números da Unyflex: continuam o hero, no mesmo fundo. */
+.lplx27-theme .lplx27-numbers {
+  padding-block: 8px 48px;
+}
+
+.lplx27-theme .lplx27-numbers__list {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.lplx27-theme .lplx27-numbers__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.lplx27-theme .lplx27-numbers__list strong {
+  font-size: var(--fs-price);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.lplx27-theme .lplx27-numbers__list span {
+  color: var(--tone-muted);
+  font-weight: 600;
+}
+
+/* Professores: seis cards de mesmo peso (1, 2 e 3 colunas). */
+.lplx27-theme .lplx27-speakers {
+  display: grid;
+  gap: 16px;
+}
+
+.lplx27-theme .lplx27-speaker {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--tone-line);
+  border-radius: var(--radius-card);
+  background: var(--bg-0);
+}
+
+.lplx27-theme .lplx27-speaker__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-input);
+  object-fit: cover;
+}
+
+.lplx27-theme .lplx27-speaker__name {
+  font-size: clamp(26px, calc(23.7px + 0.57vw), 32px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lplx27-theme .lplx27-speaker__highlight {
+  color: var(--tone-accent);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.lplx27-theme .lplx27-speaker__role {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+/* Como contratar: três itens numerados. */
+.lplx27-theme .lplx27-procurement {
+  display: grid;
+  gap: 32px;
+  counter-reset: item;
+}
+
+.lplx27-theme .lplx27-procurement li {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 2px solid var(--tone-accent);
+  counter-increment: item;
+}
+
+.lplx27-theme .lplx27-procurement .lp3-outcomes__title::before {
+  content: counter(item) ". ";
+}
+
+/* Inscrição: `meta` traz dois parágrafos. */
+.lplx27-theme .lp3-form-section .lp3-lead {
+  white-space: pre-line;
+}
+
+@media (min-width: 640px) {
+  .lplx27-theme .lplx27-numbers__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lplx27-theme .lplx27-speakers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .lplx27-theme .lplx27-speakers,
+  .lplx27-theme .lplx27-procurement {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Lotes: uma linha por lote no celular, três colunas a partir de 700px. O
+   vigente se destaca por borda, cor e texto ("Lote atual"). */
+.lplx27-theme .lp3-lots {
+  display: grid;
+  gap: 16px;
+}
+
+.lplx27-theme .lp3-lot {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 24px;
+  border: 2px solid var(--tone-line);
+  border-radius: var(--radius-card);
+  background: var(--bg-1);
+}
+
+.lplx27-theme .lp3-lot.is-current {
+  border-color: var(--accent);
+}
+
+.lplx27-theme .lp3-lot.is-current .lp3-plan__price {
+  color: var(--accent);
+}
+
+.lplx27-theme .lp3-lot.is-ended .lp3-plan__name,
+.lplx27-theme .lp3-lot.is-ended .lp3-plan__price {
+  color: var(--tone-muted);
+}
+
+.lplx27-theme .lp3-lot.is-ended .lp3-plan__price {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* Altura mínima = a da etiqueta: o card não muda de tamanho quando ela entra. */
+.lplx27-theme .lp3-lot__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.lplx27-theme .lp3-lot__status {
+  padding: 4px 10px;
+  border: 1px solid var(--tone-line);
+  border-radius: var(--radius-pill);
+  color: var(--tone-muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lplx27-theme .lp3-lot.is-current .lp3-lot__status {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lplx27-theme .lp3-lot__period {
+  color: var(--tone-muted);
+  font-weight: 600;
+}
+
+.lplx27-theme .lp3-lots__note {
+  margin-top: 24px;
+  font-weight: 600;
+}
+
+.lplx27-theme .lp3-lots__cta {
+  margin-top: 32px;
+}
+
+@media (min-width: 700px) {
+  .lplx27-theme .lp3-lots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Dois logos de parceiros lado a lado no rodapé (o lp3 só previa um). */
+.lplx27-theme .lp3-footer__partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
