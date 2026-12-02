@@ -1,0 +1,33 @@
+/* Tema da LP Imersão Executiva no lp3 — o ÚNICO bloco de cor da rota; só os
+   tokens --accent* são sobrescritos.
+
+   Ciano #00AEEF: o mesmo da /fiscais-contratos-dez26 (contratos e reforma
+   tributária são ciano; ver cores por vertical). Variantes já medidas lá:
+     accent  sobre --bg-0 (#0a0e14) 7,64:1 · sobre --bg-1 (#141a23) 6,91:1
+     ink     (#0a0e14) sobre accent (botão)  7,64:1
+     deep    (#006a96) sobre --paper (#f5f2ec) 5,37:1 · sobre --paper-2 (#ebe5d9) 4,78:1 */
+.lpie-theme .lp3-root {
+  --accent: #00aeef;
+  --accent-ink: #0a0e14;
+  --accent-deep: #006a96;
+  --accent-ring: rgba(0, 174, 239, 0.32);
+  --accent-tint: rgba(0, 174, 239, 0.12);
+}
+
+/* A página do Paulo não traz bio dos docentes: o parágrafo vazio não ocupa
+   espaço. */
+.lpie-theme .lp3-speaker__bio:empty {
+  display: none;
+}
+
+/* Sem foto no hero (Gustavo, 02/12): a camada de mídia some e fica o fundo
+   escuro (--bg-0) com o scrim. Sem background-image, o navegador não pede
+   imagem nenhuma. */
+.lpie-theme .lp3-hero__media {
+  display: none;
+}
+
+/* Card único: o preço quebrava em "R$ / 14.990,00". */
+.lpie-theme .lp3-plan__price {
+  white-space: nowrap;
+}
