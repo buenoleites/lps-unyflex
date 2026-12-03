@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import "../lp3.css";
 import "./theme.css";
 import { DESCRICAO, SLUG, TITULO, licitaexpo2027Content } from "./content";
 
 /* LicitaExpo 2027 — seminário presencial em Curitiba, 13 a 16/04/2027.
-   Template lp3 com o ciano de Licitações (theme.css). */
+   v2: layout editorial próprio da rota (theme.css), sem lp/lp3. Montserrat do
+   root layout. */
 
 const PAGE_TITLE = `${TITULO} | Unyflex`;
 const PAGE_URL = `https://mkt.unyflex.com.br/${SLUG}`;
@@ -67,15 +67,21 @@ const jsonLd = {
   organizer: { "@type": "Organization", name: "Unyflex", url: "https://unyflex.com.br" },
 };
 
+/* Movimento ao rolar: liga ANTES do primeiro paint (sem piscar), só sem
+   "reduzir movimento" e sem ?print. Se o JS da página não subir em 3 s, desliga
+   e mostra tudo (Reveal.tsx marca data-reveal-ready). */
+const MOTION_BOOT = `(function(){try{var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]print\\b/.test(location.search))return;d.classList.add("lx27-motion");setTimeout(function(){if(!d.hasAttribute("data-reveal-ready"))d.classList.remove("lx27-motion")},3000)}catch(e){}})();`;
+
 export default function Licitaexpo2027Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {/* O hero é background-image em CSS; o preload derruba o LCP mobile. */}
+      {/* A foto do hero é o maior elemento acima da dobra no desktop. */}
       <link rel="preload" as="image" href={`/${SLUG}/hero-nov26.jpg`} fetchPriority="high" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
+      <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
       {/* id único por rota: next/script deduplica silenciosamente por id (o /obrigado usa "meta-pixel"). */}
       <Script id="meta-pixel-licitaexpo-2027" strategy="afterInteractive">{`
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -85,8 +91,8 @@ export default function Licitaexpo2027Layout({ children }: { children: React.Rea
         document,'script','https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '1168799437651546');
       `}</Script>
-      {/* .lplx27-theme: cor e estilos desta rota (theme.css) valem só sob este wrapper. */}
-      <div className="lplx27-theme">{children}</div>
+      {/* .lx27: todo o CSS desta rota (theme.css) vale só sob este wrapper. */}
+      <div className="lx27">{children}</div>
     </>
   );
 }

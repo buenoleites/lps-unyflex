@@ -1,6 +1,9 @@
-import type { LotsContent } from "@/components/lp3/Lots";
-import type { Lp3Content, Lp3Outcomes } from "@/components/lp3/types";
+import type { ReactNode } from "react";
 import { FOOTER_COMPANY } from "@/lib/lp/empresa";
+import type { Lot } from "@/lib/lp/lots";
+
+/* v2 (layout editorial, 02/12/2026): mesmo texto e mesmos dados da v1; só os
+   tipos passaram a ser desta rota (sem components/lp3). */
 
 /* TODA a copy e todos os paths de imagem desta LP vivem aqui.
 
@@ -78,6 +81,37 @@ export const TEMA = "Impactos das reformas com oficinas práticas";
 export const DATAS = "13 a 16 de abril de 2027";
 export const CERTIFICADO =
   "Certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC";
+// Fotos de nov/26 (fotógrafo do evento), escolhidas da seleção de 60 de 27/11,
+// sem nome legível em crachá. `position` é o object-position do recorte.
+// JAQ_5207, 5187, 5067, 5176 e 5174, nesta ordem.
+export const FOTOS = {
+  paraQuem: { src: `/${SLUG}/evento-para-quem.jpg`, alt: "Participante acompanha a palestra na LicitaExpo de novembro de 2026", position: "50% 30%" },
+  plateia: { src: `/${SLUG}/evento-plateia.jpg`, alt: "Participante acompanha a LicitaExpo de novembro de 2026", position: "62% 30%" },
+  kit: { src: `/${SLUG}/evento-kit.jpg`, alt: "Dois participantes leem o material na mesa", position: "50% 48%" },
+  atencao: { src: `/${SLUG}/evento-atencao.jpg`, alt: "Participantes atentos à palestra", position: "50% 40%" },
+  sala: { src: `/${SLUG}/evento-sala.jpg`, alt: "", position: "55% 42%" },
+};
+
+// Faixas de fotos, só no computador (pedido do Paulo, 03/12/2026): quem usa o
+// PC é a maioria do público. Mesmo acervo de nov/26; nada de nome legível.
+const faixa = (n: string, alt: string) => ({ src: `/${SLUG}/faixa-${n}.jpg`, alt, position: "50% 30%" });
+export const LEGENDA_FAIXA = "LicitaExpo, novembro de 2026";
+export const FAIXAS = {
+  // JAQ_5194, 5250 e 5211
+  sala: [
+    faixa("atenta", "Participante acompanha a palestra"),
+    faixa("fala", "Participante fala durante a sessão"),
+    faixa("ouvindo", "Participante atento à palestra"),
+  ],
+  // JAQ_5290, 5036, 5382 e 5559
+  evento: [
+    faixa("coffee", "Mesa do coffee break com frutas e petiscos"),
+    faixa("kits", "Participante abre o kit do evento"),
+    faixa("painel", "Participante posa diante do painel da Unyflex"),
+    faixa("equipe", "Integrante da equipe da Unyflex no evento"),
+  ],
+};
+
 export const DESCRICAO = `${TEMA}. Seminário presencial em Curitiba, de ${DATAS}.`;
 
 // `typeof window`: este módulo também vai para o bundle do navegador, onde a
@@ -132,19 +166,85 @@ export interface ProcurementContent {
   cta: { href: string; label: string };
 }
 
-type Licitaexpo2027Content = Omit<
-  Lp3Content,
-  "nav" | "hero" | "proof" | "speakers" | "procurement" | "plans"
-> & {
-  /** `symbolSrc`: símbolo U, decorativo, à esquerda do logo (theme.css). */
-  nav: Lp3Content["nav"] & { symbolSrc: string };
+export interface ChallengeContent {
+  id: string;
+  tone: string;
+  eyebrow: string;
+  title: string;
+  items: { title: string; text: string }[];
+}
+
+export interface AudienceContent {
+  eyebrow: string;
+  title: string;
+  items: { label: string; description: string }[];
+  note: string;
+}
+
+export interface ModulesContent {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  items: { title: string; result: string; topics: string[] }[];
+}
+
+export interface LotsContent {
+  eyebrow: string;
+  title: string;
+  items: Lot[];
+  currentLabel: string;
+  endedLabel: string;
+  /** O que o preço inclui, igual em todos os lotes. */
+  included: { title: string; items: string[]; footnote: string };
+  note: string;
+  cta: { href: string; label: string };
+}
+
+export interface FaqContent {
+  title: string;
+  items: { q: string; a: string }[];
+}
+
+export interface FormContent {
+  eyebrow: string;
+  title: string;
+  meta: string;
+  steps: { title: string; items: string[] };
+  formId: string;
+  produto: string;
+  paginaOrigem: string;
+  campaignFallback: string;
+  orgaoPlaceholder: string;
+  submitLabel: string;
+  consent: { label: ReactNode; value: string; mode: "notice" };
+  thankYou: { url: string; withPii: false };
+}
+
+export interface FooterContent {
+  logoSrc: string;
+  logoAlt: string;
+  partners: { src: string; alt: string }[];
+  legal: { href: string; label: string }[];
+  social: { kind: "linkedin" | "instagram" | "youtube"; href: string }[];
+  copyright: string;
+  company: typeof FOOTER_COMPANY;
+}
+
+type Licitaexpo2027Content = {
+  /** `symbolSrc`: símbolo U (não usado na v2; mantido com os dados da v1). */
+  nav: { logoSrc: string; logoAlt: string; symbolSrc: string; cta: { href: string; label: string } };
   hero: HeroContent;
   numbers: NumbersContent;
-  challenge: Lp3Outcomes;
+  challenge: ChallengeContent;
+  audience: AudienceContent;
+  modules: ModulesContent;
   speakers: SpeakersContent;
   procurement: ProcurementContent;
   lots: LotsContent;
-  faq: NonNullable<Lp3Content["faq"]>;
+  faq: FaqContent;
+  form: FormContent;
+  footer: FooterContent;
+  stickyCta: { priceAnchor: string; label: string; href: string };
 };
 
 /** O mesmo texto aparece em "Como contratar" e no FAQ. */
@@ -356,7 +456,7 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     ],
   },
 
-  // FONTES itens 4 e 5. As fotos (`photoSrc`) entram depois (item 9).
+  // FONTES itens 4 e 5. Fotos: pasta do Drive de 03/12, um arquivo por nome.
   speakers: {
     eyebrow: "Professores",
     title: "6 professores. Do pregão à advocacia pública.",
@@ -366,36 +466,42 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
         // \u2060: não quebra a linha no hífen.
         highlight: "Ex-pregoeiro e ex-\u2060diretor geral de licitações e compras",
         name: "Antônio Lima",
+        photoSrc: `/${SLUG}/prof-antonio-lima.jpg`,
         institution: "Especialista e Podcaster no CONLICITAÇÃO",
         bio: "Servidor Público efetivo desde 2010 até 2024, atuando desde o início da vida pública no departamento de licitações e compras, com atuações como Pregoeiro e Diretor Geral do Departamento de Licitações e compras. Graduado em Engenharia de Produção e pós-graduando em licitações e contratos. Membro da Rede Governança Brasil.",
       },
       {
         highlight: "20 anos de atuação",
         name: "Raphael Ícaro",
+        photoSrc: `/${SLUG}/prof-raphael-icaro.jpg`,
         institution: "Executivo e consultor sênior em contratações públicas",
         bio: "Graduado em Gestão Pública, com 20 anos de atuação. Histórico de mais de R$\u00a01\u00a0bilhão em faturamento suportado em projetos de licitações públicas. Professor e mentor em pós-graduação (UNYBOSS e UNEED), com mais de 5.000 alunos capacitados em todo o Brasil.",
       },
       {
         highlight: "Pregoeira por 9 anos",
         name: "Nadia Aparecida Dall Agnol",
+        photoSrc: `/${SLUG}/prof-nadia-dall-agnol.jpg`,
         institution: "Consultora na área de Compras Públicas no SEBRAE/PR",
         bio: "Pregoeira por 9 anos, especialista em Direito Administrativo e Municipal, com tópicos especiais em licitações compliance e eleitoral pela Universidade Paranaense – UNIPAR. Membro e coordenadora do Subcomitê Seleção do Fornecedor da Rede Governança Brasil – RGB. Coautora da obra \"A Nova Lei de Licitações e Contratos: Onde estamos? E para onde vamos?\" (CONSULTRE, 2021).",
       },
       {
         // NÃO citar o TCE-PR neste card (FONTES item 5).
         name: "Edilson Liberal",
+        photoSrc: `/${SLUG}/prof-edilson-liberal.jpg`,
         institution: "Mestre em Direito Público · Especialista em Licitações e Contratos",
         bio: "Mestre em Direito Público pela FGV-SP, bacharel em Direito, pós-graduado em Gestão Pública e especialista em licitações e contratos. Foi diretor de escola de gestão pública e supervisor de licitações e contratos.",
       },
       {
         highlight: "Mais de 16 anos na Administração Pública",
         name: "Jamil Manasfi da Cruz",
+        photoSrc: `/${SLUG}/prof-jamil-manasfi.jpg`,
         institution: "Pregoeiro do Conselho Regional de Administração de Rondônia (CRA-RO)",
         bio: "Bacharel em Direito pela Faculdade de Rondônia FARO, Bacharel em Administração Pública pelo Centro Universitário São Lucas - UniSL. MBA em Licitações e Contratos pelas Faculdades Integradas Aparício Carvalho - FIMCA. Atua há mais de 16 anos na Administração Pública.",
       },
       {
         highlight: "Procurador, engenheiro civil e autor",
         name: "Hamilton Bonatto",
+        photoSrc: `/${SLUG}/prof-hamilton-bonatto.jpg`,
         institution: "Procurador do Estado do Paraná",
         bio: "Mestre em Planejamento e Governança; Engenheiro Civil; Especialista em Direito Constitucional; Especialista em Advocacia Pública; Especialista em Construção de Obras Públicas. Autor do livro \"Licitações e Contratos de Obras e Serviços de Engenharia\", Editora Fórum.",
       },
@@ -471,8 +577,7 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
         "Semestre de graduação",
         "Bolsa de pós-graduação",
       ],
-      /* Ressalva aprovada pelo Gustavo (03/12/2026): a frase das outras LPs,
-         sem a lista do PremiumClass. */
+      /* Ressalva aprovada pelo Gustavo (03/12/2026), igual à da v1. */
       footnote: "Benefícios são concedidos na confirmação da matrícula e não são convertidos em desconto.",
     },
     note: GARANTIA_LOTE,
@@ -567,7 +672,7 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     company: FOOTER_COMPANY,
   },
 
-  // Texto neutro até o navegador calcular o lote vigente (page.tsx põe o preço).
+  // v2: a barra fixa do celular mostra só a data. Preço só no Investimento.
   stickyCta: {
     priceAnchor: "13 a 16/04/2027",
     label: "Receber proposta",

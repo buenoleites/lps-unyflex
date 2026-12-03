@@ -1,29 +1,28 @@
 "use client";
-import { useEffect } from "react";
-import Audience from "@/components/lp3/Audience";
-import Faq from "@/components/lp3/Faq";
-import Footer from "@/components/lp3/Footer";
-import Form from "@/components/lp3/Form";
-import Lots from "@/components/lp3/Lots";
-import Modules from "@/components/lp3/Modules";
-import Nav from "@/components/lp3/Nav";
-import Outcomes from "@/components/lp3/Outcomes";
-import StickyCta from "@/components/lp3/StickyCta";
+import { useEffect, useState } from "react";
 import { useCurrentLot } from "@/lib/lp/lots";
 import { trackEvent } from "@/lib/lp/meta";
+import { handleAnchorClick } from "@/lib/lp/scroll";
 import { captureTracking } from "@/lib/lp/utm";
 import { captureCampaign } from "@/lib/lp3/campaign";
+import { FAIXAS, LEGENDA_FAIXA, licitaexpo2027Content as content } from "./content";
+import Footer from "./Footer";
+import Form from "./Form";
 import Hero from "./Hero";
-import Numbers from "./Numbers";
-import Procurement from "./Procurement";
+import Lots from "./Lots";
+import { PhotoBand, shortDate, useReveal } from "./parts";
+import { Agenda, Audience, Challenge, Faq, Numbers, Procurement } from "./Sections";
 import Speakers from "./Speakers";
-import { licitaexpo2027Content as content } from "./content";
 
-/* Ordem (StoryBrand, com a sequência da /patrimonio): topo → números → para
-   quem → desafio → programação → professores → como contratar → lotes →
-   perguntas → proposta → rodapé. */
+/* LicitaExpo 2027 — v2 (layout editorial, 02/12/2026). Componentes próprios da
+   rota, sem components/lp3. Ordem da v1: topo → números → para quem → desafio
+   → programação → professores → como contratar → investimento → perguntas →
+   proposta → rodapé. Preço SÓ em #investimento. */
+
 export default function Licitaexpo2027Page() {
   const current = useCurrentLot(content.lots.items);
+  const [showBar, setShowBar] = useState(false);
+  useReveal();
 
   useEffect(() => {
     captureTracking();
@@ -31,31 +30,65 @@ export default function Licitaexpo2027Page() {
     trackEvent("PageView");
   }, []);
 
-  const sticky =
-    current === null
-      ? content.stickyCta
-      : { ...content.stickyCta, priceAnchor: content.lots.items[current].price };
+  // Barra do celular: aparece depois do hero e some sobre o formulário.
+  useEffect(() => {
+    const hero = document.getElementById("topo");
+    const form = document.getElementById("inscricao");
+    if (!hero || !form) return;
+    const seen = { hero: true, form: false };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.target === hero) seen.hero = e.isIntersecting;
+        if (e.target === form) seen.form = e.isIntersecting;
+      });
+      setShowBar(!seen.hero && !seen.form);
+    });
+    io.observe(hero);
+    io.observe(form);
+    return () => io.disconnect();
+  }, []);
+
+  // "1º lote até 30/12" (pedido do Paulo): sem preço; some no lote sem prazo.
+  const lot = current === null ? null : content.lots.items[current];
+  const lotCall = lot?.endsAt ? `${lot.name} até ${shortDate(lot.period)}` : null;
 
   return (
-    <div
-      className="lp3-root"
-      style={{ "--nav-symbol": `url("${content.nav.symbolSrc}")` } as React.CSSProperties}
-    >
-      <Nav content={content.nav} />
+    <div className="lx27-page">
+      {/* O skip-link do root layout aponta para #conteudo-principal. */}
       <main id="conteudo-principal">
-        <Hero content={content.hero} />
+        <Hero
+          content={content.hero}
+          topLogo={{ src: content.nav.logoSrc, alt: content.nav.logoAlt }}
+          lotCall={lotCall}
+        />
         <Numbers content={content.numbers} />
-        {content.audience ? <Audience content={content.audience} /> : null}
-        <Outcomes content={content.challenge} />
-        <Modules content={content.modules} />
+        <Audience content={content.audience} />
+        <Challenge content={content.challenge} />
+        <Agenda content={content.modules} />
+        <PhotoBand photos={FAIXAS.sala} caption={LEGENDA_FAIXA} tone="navy" />
         <Speakers content={content.speakers} />
         <Procurement content={content.procurement} />
         <Lots content={content.lots} current={current} />
+        <PhotoBand photos={FAIXAS.evento} caption={LEGENDA_FAIXA} tone="paper" />
         <Faq content={content.faq} />
         <Form content={content.form} />
       </main>
-      <Footer content={content.footer} />
-      <StickyCta content={sticky} />
+      <Footer content={content.footer} wordmark="LicitaExpo" />
+
+      <div className={`lx27-bar${showBar ? " is-shown" : ""}`} aria-hidden={!showBar}>
+        <p>
+          <strong>{content.stickyCta.priceAnchor}</strong>
+          <span>{content.hero.place}</span>
+        </p>
+        <a
+          className="lx27-btn lx27-btn--cyan lx27-btn--sm"
+          href={content.stickyCta.href}
+          onClick={handleAnchorClick}
+          tabIndex={showBar ? undefined : -1}
+        >
+          {content.stickyCta.label}
+        </a>
+      </div>
     </div>
   );
 }
