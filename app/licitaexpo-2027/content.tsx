@@ -25,7 +25,8 @@ import { FOOTER_COMPANY } from "@/lib/lp/empresa";
       "Como funciona", aviso de consentimento (aviso-v1), lista do kit (base da
       /tesouraria-nov26, sem DFD) e rodapé.
    4. Respostas de 30/11/2026: cargos e bios em trechos literais; certificado com o texto padrão de 03/11/2026. Carga
-      horária, vagas e itens inclusos ficam fora até ele confirmar.
+      horária e vagas ficam fora até ele confirmar. Os itens inclusos nos lotes
+      vieram em 03/12/2026 (ver `lots.included`).
    5. Edilson Liberal: texto do card idêntico ao da /licitaexpo, sem destaque
       novo. NÃO citar o TCE-PR no card dele (pedido dele em 08/10/2026,
       reafirmado pelo Gustavo em 30/11/2026), mesmo que a fonte traga.
@@ -57,7 +58,7 @@ import { FOOTER_COMPANY } from "@/lib/lp/empresa";
    Exceção: `alt` de imagem é acessibilidade, não copy.
 
    NÃO reaproveitar da edição de novembro sem confirmação: programação, tema
-   "Blindagem…", gancho, 20 horas, 75 vagas, itens inclusos e prova social.
+   "Blindagem…", gancho, 20 horas, 75 vagas, itens inclusos (só os de `lots.included`) e prova social.
 
    LEAD: o n8n preenche `lp_slug` a partir de `produto`, que tem de ser
    exatamente "licitaexpo-2027" (SLUG).
@@ -455,6 +456,22 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     ],
     currentLabel: "Lote atual",
     endedLabel: "Encerrado",
+    /* Pedido do Paulo, alinhado com o Bruno (03/12/2026): texto literal, sem
+       datas e sem a mochila de couro. Vale para os três lotes. */
+    included: {
+      title: "Incluso em todos os lotes",
+      items: [
+        "Acesso aos 4 dias",
+        "Certificado",
+        "Kit escolar exclusivo",
+        "5 coffee-breaks gourmet",
+        "Coquetel de networking e jantar no Madalosso",
+        "Voucher churrascaria",
+        "Assinatura Premium",
+        "Semestre de graduação",
+        "Bolsa de pós-graduação",
+      ],
+    },
     note: GARANTIA_LOTE,
     cta: { href: "#inscricao", label: "Receber proposta" },
   },

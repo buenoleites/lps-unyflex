@@ -10,6 +10,8 @@ export interface LotsContent {
   items: Lot[];
   currentLabel: string;
   endedLabel: string;
+  /** O que o preço inclui, igual em todos os lotes. */
+  included?: { title: string; items: string[] };
   /** Condição do preço, entre os cards e o botão. */
   note?: string;
   cta: { href: string; label: string };
@@ -49,6 +51,16 @@ export default function Lots({ content, current }: { content: LotsContent; curre
           );
         })}
       </ul>
+      {content.included ? (
+        <div className="lp3-lots__incl" data-reveal style={{ "--reveal-i": 2 } as React.CSSProperties}>
+          <h3 className="lp3-lots__incl-title">{content.included.title}</h3>
+          <ul>
+            {content.included.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {content.note ? (
         <p className="lp3-lots__note" data-reveal style={{ "--reveal-i": 2 } as React.CSSProperties}>
           {content.note}
