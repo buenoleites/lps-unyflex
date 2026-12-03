@@ -205,6 +205,10 @@ export interface Lp3Content {
      *  não manda Orgao_Publico (lib/lp/lead.ts decide pela presença da chave;
      *  o n8n fechava como "Perdido" quem marcava "Não" no toggle). */
     vinculo?: { label: string; options: { value: string; label: string }[] };
+    /** Filtro de servidor (opt-in, 04/12): troca o rótulo do toggle Sim/Não e,
+     *  no "Não", envia o lead com `servidor: "nao"` mas mostra `naoMessage` no
+     *  lugar do formulário, sem ir ao /obrigado (sem Lead no Pixel). */
+    servidor?: { label: string; naoMessage: string };
     /** Exemplo do campo Órgão. Sem a chave, vale o texto padrão do Form. */
     orgaoPlaceholder?: string;
     submitLabel: string;

@@ -37,6 +37,9 @@ export default function Lots({ content, current }: { content: LotsContent; curre
             );
           })}
         </ol>
+        <p className="lx27-lots__min" data-reveal>
+          {content.minimum}
+        </p>
         <div className="lx27-lots__incl" data-reveal>
           <h3>{content.included.title}</h3>
           <ul>

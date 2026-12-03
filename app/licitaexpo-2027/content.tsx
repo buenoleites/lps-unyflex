@@ -112,6 +112,36 @@ export const FAIXAS = {
   ],
 };
 
+/* PRAZOS DOS LOTES: o ÚNICO lugar das datas (podem mudar por causa do recesso,
+   03/12/2026). Último dia de cada lote, que vale até as 23h59 de Brasília. Daqui
+   saem o prazo exibido nos lotes, a chamada do hero, o JSON-LD do layout e a
+   apresentação em PDF (apresentacao/). */
+export const PRAZOS_LOTES = {
+  lote1: "2026-12-30",
+  lote2: "2027-01-30",
+} as const;
+
+const brData = (iso: string) => iso.split("-").reverse().join("/");
+/** Meia-noite seguinte ao último dia, em -03:00. */
+const viraEm = (iso: string) => {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return `${d.toISOString().slice(0, 10)}T00:00:00-03:00`;
+};
+/** Janela de um lote entre o fim do anterior e o seu último dia. */
+function janela(depoisDe: string | undefined, ate: string | undefined) {
+  return {
+    period: ate ? `Até ${brData(ate)}` : `Após ${brData(depoisDe!)}`,
+    ...(depoisDe ? { validFrom: viraEm(depoisDe) } : {}),
+    ...(ate ? { endsAt: viraEm(ate) } : {}),
+  };
+}
+
+/* Doc do Bruno "LicitaExpo 2027 - Apresentação comercial" ("a partir de 3
+   matrículas"), na redação do Gustavo de 03/12/2026. Na LP (Investimento e FAQ)
+   e no PDF. */
+export const MINIMO_INSCRICOES = "Inscrições a partir de 3 servidores por órgão";
+
 export const DESCRICAO = `${TEMA}. Seminário presencial em Curitiba, de ${DATAS}.`;
 
 // `typeof window`: este módulo também vai para o bundle do navegador, onde a
@@ -196,6 +226,8 @@ export interface LotsContent {
   endedLabel: string;
   /** O que o preço inclui, igual em todos os lotes. */
   included: { title: string; items: string[]; footnote: string };
+  /** Regra comercial em destaque (doc do Bruno, 03/12/2026). */
+  minimum: string;
   note: string;
   cta: { href: string; label: string };
 }
@@ -215,6 +247,8 @@ export interface FormContent {
   paginaOrigem: string;
   campaignFallback: string;
   orgaoPlaceholder: string;
+  /** Filtro de servidor (04/12): rótulo do Sim/Não e mensagem para o "Não". */
+  servidor: { label: string; naoMessage: string };
   submitLabel: string;
   consent: { label: ReactNode; value: string; mode: "notice" };
   thankYou: { url: string; withPii: false };
@@ -531,34 +565,14 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     cta: { href: "#inscricao", label: "Receber proposta e documentos" },
   },
 
-  /* Cada lote vale até as 23h59 do prazo, no horário de Brasília (-03:00):
-     `endsAt` é a meia-noite seguinte. */
+  // Prazos: PRAZOS_LOTES, no topo do arquivo (o único lugar das datas).
   lots: {
     eyebrow: "Investimento",
     title: "Preço único por lote, sem planos.",
     items: [
-      {
-        name: "1º lote",
-        price: "R$ 2.490",
-        priceValue: "2490",
-        period: "Até 30/12/2026",
-        endsAt: "2026-12-31T00:00:00-03:00",
-      },
-      {
-        name: "2º lote",
-        price: "R$ 2.990",
-        priceValue: "2990",
-        period: "Até 30/01/2027",
-        validFrom: "2026-12-31T00:00:00-03:00",
-        endsAt: "2027-01-31T00:00:00-03:00",
-      },
-      {
-        name: "Padrão",
-        price: "R$ 3.490",
-        priceValue: "3490",
-        period: "Após 30/01/2027",
-        validFrom: "2027-01-31T00:00:00-03:00",
-      },
+      { name: "1º lote", price: "R$ 2.490", priceValue: "2490", ...janela(undefined, PRAZOS_LOTES.lote1) },
+      { name: "2º lote", price: "R$ 2.990", priceValue: "2990", ...janela(PRAZOS_LOTES.lote1, PRAZOS_LOTES.lote2) },
+      { name: "Padrão", price: "R$ 3.490", priceValue: "3490", ...janela(PRAZOS_LOTES.lote2, undefined) },
     ],
     currentLabel: "Lote atual",
     endedLabel: "Encerrado",
@@ -580,6 +594,7 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
       /* Ressalva aprovada pelo Gustavo (03/12/2026), igual à da v1. */
       footnote: "Benefícios são concedidos na confirmação da matrícula e não são convertidos em desconto.",
     },
+    minimum: MINIMO_INSCRICOES,
     note: GARANTIA_LOTE,
     cta: { href: "#inscricao", label: "Receber proposta" },
   },
@@ -599,6 +614,10 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
       {
         q: "O que garante o preço do lote?",
         a: GARANTIA_LOTE,
+      },
+      {
+        q: "Há número mínimo de inscrições por órgão?",
+        a: `Sim. ${MINIMO_INSCRICOES}.`,
       },
       {
         q: "Quais documentos a Unyflex envia para a contratação?",
@@ -637,6 +656,10 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     paginaOrigem: SLUG,
     campaignFallback: SLUG,
     orgaoPlaceholder: "Prefeitura, Câmara...",
+    servidor: {
+      label: "Você trabalha em prefeitura, câmara ou outro órgão público?",
+      naoMessage: "Esta proposta é para órgãos públicos. Obrigado pelo interesse!",
+    },
     submitLabel: "Receber proposta",
     consent: {
       label: (

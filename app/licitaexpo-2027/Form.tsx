@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { redirectToThankYou, submitLead } from "@/lib/lp/lead";
 import { getCampaign } from "@/lib/lp3/campaign";
+import ForaDoPerfil from "@/components/lp/ForaDoPerfil";
 import { FOTOS, type FormContent } from "./content";
 import { PhotoSlot } from "./parts";
 
@@ -12,7 +13,10 @@ import { PhotoSlot } from "./parts";
      Municipio separados em `extra`;
    - `c` (lib/lp3/campaign.ts), `consentimento` = content.consent.value;
    - webhook e /obrigado (withPii: false) de lib/lp/lead.ts. O redirect está no
-     finally: acontece mesmo se o webhook falhar. */
+     finally: acontece mesmo se o webhook falhar.
+   - Filtro de servidor (04/12): quem responde "Não" também é enviado ao
+     webhook, com `servidor: "nao"`, mas NÃO vai ao /obrigado (onde o Pixel
+     dispara o Lead): vê content.servidor.naoMessage no lugar do formulário. */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -75,6 +79,7 @@ export default function Form({ content }: { content: FormContent }) {
   });
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [foraDoPerfil, setForaDoPerfil] = useState(false);
   const submittingRef = useRef(false);
 
   const update = (field: keyof Values) => (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -125,12 +130,17 @@ export default function Form({ content }: { content: FormContent }) {
           Municipio: form.municipio.trim(),
           c,
           consentimento: content.consent.value,
+          servidor: form.servidorPublico === "Sim" ? "sim" : "nao",
         },
       });
     } catch (err) {
       console.error("Falha ao enviar lead:", err);
     } finally {
-      redirectToThankYou(lead, content.thankYou);
+      if (form.servidorPublico === "Sim") {
+        redirectToThankYou(lead, content.thankYou);
+      } else {
+        setForaDoPerfil(true);
+      }
     }
   }
 
@@ -189,73 +199,81 @@ export default function Form({ content }: { content: FormContent }) {
           </h2>
           <p className="lx27-lead">{meta}</p>
           {metaLine ? <p className="lx27-form__when">{metaLine}</p> : null}
-          <div className="lx27-steps">
-            <h3>{content.steps.title}</h3>
-            <ol>
-              {content.steps.items.map((s, i) => (
-                <li key={s}>
-                  <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  {s}
-                </li>
-              ))}
-            </ol>
-          </div>
+          {/* "Como funciona" promete contato pelo WhatsApp: some para quem respondeu "Não". */}
+          {foraDoPerfil ? null : (
+            <div className="lx27-steps">
+              <h3>{content.steps.title}</h3>
+              <ol>
+                {content.steps.items.map((s, i) => (
+                  <li key={s}>
+                    <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
         </div>
 
-        <form className="lx27-form__card" onSubmit={handleSubmit} noValidate>
-          <div className="lx27-form__fields">
-            {field("nome", "Nome completo", { full: true, autoComplete: "name" })}
-            {field("whatsapp", "WhatsApp", {
-              type: "tel",
-              inputMode: "numeric",
-              maxLength: 13,
-              autoComplete: "tel-national",
-              placeholder: "41 99999-9999",
-              hint: "Celular com DDD. O consultor liga por aqui.",
-            })}
-            {field("email", "E-mail", {
-              type: "email",
-              inputMode: "email",
-              autoComplete: "email",
-              placeholder: "nome@orgao.gov.br",
-            })}
-            {field("orgao", "Órgão", { autoComplete: "organization", placeholder: content.orgaoPlaceholder })}
-            {field("municipio", "Município", { autoComplete: "address-level2", placeholder: "Cidade – UF" })}
-            {field("cargo", "Cargo", { full: true, autoComplete: "organization-title" })}
+        {foraDoPerfil ? (
+          <ForaDoPerfil message={content.servidor.naoMessage} className="lx27-form__card lx27-form__fora" />
+        ) : (
+          <form className="lx27-form__card" onSubmit={handleSubmit} noValidate>
+            <div className="lx27-form__fields">
+              {field("nome", "Nome completo", { full: true, autoComplete: "name" })}
+              {field("whatsapp", "WhatsApp", {
+                type: "tel",
+                inputMode: "numeric",
+                maxLength: 13,
+                autoComplete: "tel-national",
+                placeholder: "41 99999-9999",
+                hint: "Celular com DDD. O consultor liga por aqui.",
+              })}
+              {field("email", "E-mail", {
+                type: "email",
+                inputMode: "email",
+                autoComplete: "email",
+                placeholder: "nome@orgao.gov.br",
+              })}
+              {field("orgao", "Órgão", { autoComplete: "organization", placeholder: content.orgaoPlaceholder })}
+              {field("municipio", "Município", { autoComplete: "address-level2", placeholder: "Cidade – UF" })}
+              {field("cargo", "Cargo", { full: true, autoComplete: "organization-title" })}
 
-            <div className={`lx27-field lx27-field--full${errors.servidorPublico ? " is-error" : ""}`}>
-              <span className="lx27-field__label" id="lbl-servidor">
-                É servidor público?<span aria-hidden="true"> *</span>
-              </span>
-              <div className="lx27-toggle" role="group" aria-labelledby="lbl-servidor">
-                {["Sim", "Não"].map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    id={opt === "Sim" ? "f-servidorPublico" : undefined}
-                    aria-pressed={form.servidorPublico === opt}
-                    onClick={() => {
-                      setForm((f) => ({ ...f, servidorPublico: opt }));
-                      setErrors((prev) => ({ ...prev, servidorPublico: undefined }));
-                    }}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-              {errors.servidorPublico ? (
-                <span className="lx27-field__err" role="alert">
-                  {errors.servidorPublico}
+              <div className={`lx27-field lx27-field--full${errors.servidorPublico ? " is-error" : ""}`}>
+                <span className="lx27-field__label" id="lbl-servidor">
+                  {content.servidor.label}
+                  <span aria-hidden="true"> *</span>
                 </span>
-              ) : null}
+                <div className="lx27-toggle" role="group" aria-labelledby="lbl-servidor">
+                  {["Sim", "Não"].map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      id={opt === "Sim" ? "f-servidorPublico" : undefined}
+                      aria-pressed={form.servidorPublico === opt}
+                      onClick={() => {
+                        setForm((f) => ({ ...f, servidorPublico: opt }));
+                        setErrors((prev) => ({ ...prev, servidorPublico: undefined }));
+                      }}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+                {errors.servidorPublico ? (
+                  <span className="lx27-field__err" role="alert">
+                    {errors.servidorPublico}
+                  </span>
+                ) : null}
+              </div>
             </div>
-          </div>
 
-          <p className="lx27-form__notice">{content.consent.label}</p>
-          <button type="submit" className="lx27-btn lx27-btn--cyan lx27-btn--block" disabled={submitting}>
-            {submitting ? "Enviando…" : content.submitLabel}
-          </button>
-        </form>
+            <p className="lx27-form__notice">{content.consent.label}</p>
+            <button type="submit" className="lx27-btn lx27-btn--cyan lx27-btn--block" disabled={submitting}>
+              {submitting ? "Enviando…" : content.submitLabel}
+            </button>
+          </form>
+        )}
       </div>
     </section>
   );

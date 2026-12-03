@@ -81,7 +81,7 @@ export const imersaoExecutivaContent: Lp3Content = {
   },
 
   hero: {
-    badge: "Reforma tributária · CBS em 2027 · Fim da escala 6x1",
+    badge: "Reforma tributária · CBS em 2027",
     title: TITULO,
     subtitle: DESCRICAO,
     dates: "Turma exclusiva, nas suas datas",
@@ -258,6 +258,10 @@ export const imersaoExecutivaContent: Lp3Content = {
     paginaOrigem: SLUG,
     campaignFallback: SLUG,
     planOptions: [PLANO],
+    servidor: {
+      label: "Você trabalha em prefeitura, câmara ou outro órgão público?",
+      naoMessage: "Esta proposta é para órgãos públicos. Obrigado pelo interesse!",
+    },
     submitLabel: CTA,
     consent: {
       label: (

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { TITULO } from "./content";
+import { TITULO, imersaoExecutivaContent } from "./content";
 
 export const dynamic = "force-static";
 export const alt = `${TITULO} · in company, 100% ao vivo · 22 horas · turma exclusiva`;
@@ -39,7 +39,7 @@ export default function OgImage() {
             marginBottom: "32px",
           }}
         >
-          Reforma tributária · Fim da escala 6x1
+          {imersaoExecutivaContent.hero.badge}
         </div>
         <div style={{ fontSize: "72px", fontWeight: 800, lineHeight: 1.05, letterSpacing: "-1px" }}>{TITULO}</div>
         <div style={{ fontSize: "28px", color: "rgba(247,245,240,0.8)", marginTop: "20px", maxWidth: "1000px" }}>

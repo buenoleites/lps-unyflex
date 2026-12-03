@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { submitLead, redirectToThankYou } from "@/lib/lp/lead";
 import { getCampaign } from "@/lib/lp3/campaign";
+import ForaDoPerfil from "@/components/lp/ForaDoPerfil";
 import Arrow from "./Arrow";
 import LiveText from "./LiveText";
 import Proof from "./Proof";
@@ -172,6 +173,11 @@ export default function Form({
     consent: false,
   });
   const [errors, setErrors] = useState<Errors>({});
+  /* Filtro de servidor (opt-in, `content.servidor`; hoje só a
+     /imersao-executiva): o "Não" é enviado ao webhook com `servidor: "nao"`,
+     mas NÃO vai ao /obrigado (onde o Pixel dispara o Lead): o formulário dá
+     lugar à mensagem. Sem a chave, nada muda. */
+  const [foraDoPerfil, setForaDoPerfil] = useState(false);
   const notice = content.consent.mode === "notice";
   const [submitting, setSubmitting] = useState(false);
   const submittingRef = useRef(false);
@@ -264,12 +270,17 @@ export default function Form({
           ...(content.planOptions ? { plano_interesse: plano || "Ainda não decidi" } : {}),
           c,
           consentimento: notice || form.consent ? content.consent.value : "nao",
+          ...(content.servidor ? { servidor: form.servidorPublico === "Sim" ? "sim" : "nao" } : {}),
         },
       });
     } catch (err) {
       console.error("Falha ao enviar lead:", err);
     } finally {
-      redirectToThankYou(lead, content.thankYou);
+      if (content.servidor && form.servidorPublico !== "Sim") {
+        setForaDoPerfil(true);
+      } else {
+        redirectToThankYou(lead, content.thankYou);
+      }
     }
   }
 
@@ -286,8 +297,12 @@ export default function Form({
           {proof ? <Proof content={proof} className="lp3-form__proof" /> : null}
         </div>
 
+        {foraDoPerfil && content.servidor ? (
+          <ForaDoPerfil message={content.servidor.naoMessage} className="lp3-form-card lp3-form__fora" />
+        ) : null}
         <form
           className="lp3-form-card"
+          hidden={foraDoPerfil || undefined}
           onSubmit={handleSubmit}
           noValidate
           data-reveal
@@ -431,7 +446,7 @@ export default function Form({
             ) : (
             <div className={`lp3-form__field lp3-form__field--full${errors.servidorPublico ? " is-error" : ""}`}>
               <span className="lp3-form__toggle-label" id="lbl-servidor">
-                É servidor público?{" "}
+                {content.servidor?.label ?? "É servidor público?"}{" "}
                 <span className="lp3-form__req" aria-hidden="true">
                   *
                 </span>

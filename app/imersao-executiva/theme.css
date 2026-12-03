@@ -126,3 +126,22 @@
 .lpie-theme .lp3-hero__facts li + li::before {
   content: none;
 }
+
+/* Filtro de servidor (04/12): mensagem do "Não" no lugar do formulário
+   (components/lp/ForaDoPerfil.tsx). */
+.lpie-theme .lp3-form__fora {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 240px;
+}
+.lpie-theme .lp3-form__fora p {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.lpie-theme .lp3-form__fora:focus {
+  outline: none;
+}
