@@ -1149,9 +1149,32 @@ details[open] > summary .lx27-plus::after {
   user-select: none;
 }
 
-/* ---------- Barra fixa (só no celular, sem preço) ---------- */
+/* ---------- Barra fixa (celular) e botão fixo (computador), sem preço ---------- */
 .lx27-bar {
   display: none;
+}
+@media (min-width: 800px) {
+  .lx27-bar {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    display: block;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s;
+  }
+  .lx27-bar.is-shown:not(.is-over-footer) {
+    opacity: 1;
+    visibility: visible;
+  }
+  .lx27-bar p {
+    display: none;
+  }
 }
 
 /* ================= CELULAR ================= */

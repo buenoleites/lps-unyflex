@@ -22,6 +22,7 @@ import Speakers from "./Speakers";
 export default function Licitaexpo2027Page() {
   const current = useCurrentLot(content.lots.items);
   const [showBar, setShowBar] = useState(false);
+  const [overFooter, setOverFooter] = useState(false);
   useReveal();
 
   useEffect(() => {
@@ -30,7 +31,8 @@ export default function Licitaexpo2027Page() {
     trackEvent("PageView");
   }, []);
 
-  // Barra do celular: aparece depois do hero e some sobre o formulário.
+  // Barra do celular e botão fixo do computador: aparecem depois do hero e
+  // somem sobre o formulário. No computador, somem também sobre o rodapé.
   useEffect(() => {
     const hero = document.getElementById("topo");
     const form = document.getElementById("inscricao");
@@ -45,7 +47,13 @@ export default function Licitaexpo2027Page() {
     });
     io.observe(hero);
     io.observe(form);
-    return () => io.disconnect();
+    const footer = document.querySelector(".lx27-footer");
+    const footerIo = new IntersectionObserver(([e]) => setOverFooter(e.isIntersecting));
+    if (footer) footerIo.observe(footer);
+    return () => {
+      io.disconnect();
+      footerIo.disconnect();
+    };
   }, []);
 
   // "1º lote até 30/12" (pedido do Paulo): sem preço; some no lote sem prazo.
@@ -75,7 +83,10 @@ export default function Licitaexpo2027Page() {
       </main>
       <Footer content={content.footer} wordmark="LicitaExpo" />
 
-      <div className={`lx27-bar${showBar ? " is-shown" : ""}`} aria-hidden={!showBar}>
+      <div
+        className={`lx27-bar${showBar ? " is-shown" : ""}${overFooter ? " is-over-footer" : ""}`}
+        aria-hidden={!showBar}
+      >
         <p>
           <strong>{content.stickyCta.priceAnchor}</strong>
           <span>{content.hero.place}</span>
