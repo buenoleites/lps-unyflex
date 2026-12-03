@@ -419,6 +419,13 @@
   background: var(--accent);
 }
 
+.lplx27-theme .lp3-lots__incl-foot {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tone-muted);
+}
+
 .lplx27-theme .lp3-lots__note {
   margin-top: 24px;
   font-weight: 600;

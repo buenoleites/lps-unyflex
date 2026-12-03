@@ -2,6 +2,12 @@
 import Section from "./Section";
 import type { Lp3Content } from "./types";
 
+/** Primeira letra do primeiro e do último nome. */
+function iniciais(nome: string) {
+  const partes = nome.trim().split(/\s+/);
+  return `${partes[0][0]}${partes.length > 1 ? partes[partes.length - 1][0] : ""}`.toUpperCase();
+}
+
 /** Professores: retrato 4:5 (quando existe), linha de instituição, nome e
  *  bio curta. Sem nota de avaliação. Lista com filete, sem cards. */
 export default function Speakers({ content }: { content: NonNullable<Lp3Content["speakers"]> }) {
@@ -20,6 +26,10 @@ export default function Speakers({ content }: { content: NonNullable<Lp3Content[
               <div className="lp3-speaker__photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={item.photoSrc} alt={item.name} width={640} height={800} loading="lazy" />
+              </div>
+            ) : content.initialsFallback ? (
+              <div className="lp3-speaker__photo lp3-speaker__photo--initials" aria-hidden="true">
+                {iniciais(item.name)}
               </div>
             ) : null}
             <div className="lp3-speaker__body">

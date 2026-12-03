@@ -4,7 +4,7 @@ import "../lp3.css";
 import "./theme.css";
 import { DESCRICAO, SLUG, TITULO } from "./content";
 
-/* Imersão Executiva — capacitação in company, 100% online e ao vivo (rota
+/* Imersão Executiva — capacitação in company, 100% ao vivo (rota
    /imersao-executiva). Template lp3 com o ciano das LPs de contratos
    (theme.css). Sem JSON-LD de evento: a turma não tem data fixa. */
 

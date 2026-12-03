@@ -471,6 +471,9 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
         "Semestre de graduação",
         "Bolsa de pós-graduação",
       ],
+      /* Ressalva aprovada pelo Gustavo (03/12/2026): a frase das outras LPs,
+         sem a lista do PremiumClass. */
+      footnote: "Benefícios são concedidos na confirmação da matrícula e não são convertidos em desconto.",
     },
     note: GARANTIA_LOTE,
     cta: { href: "#inscricao", label: "Receber proposta" },

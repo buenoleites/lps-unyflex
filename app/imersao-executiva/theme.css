@@ -14,8 +14,72 @@
   --accent-tint: rgba(0, 174, 239, 0.12);
 }
 
-/* A página do Paulo não traz bio dos docentes: o parágrafo vazio não ocupa
-   espaço. */
+/* "Quem ensina": cards com quadro 4:5 (foto ou iniciais) e nome; a bio curta
+   (2 linhas no computador) usa a largura toda, embaixo. 2×2 no computador. */
+.lpie-theme .lp3-speakers {
+  gap: 16px;
+  border-top: 0;
+}
+
+.lpie-theme .lp3-speaker {
+  grid-template-columns: 96px 1fr;
+  grid-template-areas:
+    "foto nome"
+    "bio bio";
+  gap: 0 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--tone-line);
+  border-radius: var(--radius-card);
+}
+
+.lpie-theme .lp3-speaker__photo {
+  grid-area: foto;
+  width: 96px;
+}
+
+.lpie-theme .lp3-speaker__body {
+  display: contents;
+}
+
+.lpie-theme .lp3-speaker__name {
+  grid-area: nome;
+}
+
+.lpie-theme .lp3-speaker__photo--initials {
+  display: grid;
+  place-items: center;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.lpie-theme .lp3-speaker__bio {
+  grid-area: bio;
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .lpie-theme .lp3-speakers {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .lpie-theme .lp3-speaker {
+    grid-template-columns: 128px 1fr;
+    gap: 0 24px;
+    align-content: start;
+    padding: 20px;
+  }
+  .lpie-theme .lp3-speaker__photo {
+    width: 128px;
+  }
+}
+
+/* Enquanto a bio não chega, o parágrafo vazio não ocupa espaço. */
 .lpie-theme .lp3-speaker__bio:empty {
   display: none;
 }
@@ -30,4 +94,35 @@
 /* Card único: o preço quebrava em "R$ / 14.990,00". */
 .lpie-theme .lp3-plan__price {
   white-space: nowrap;
+}
+
+/* Foto da professora em "O que é" (03/12). */
+.lpie-theme .lp3-about__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  margin-top: 8px;
+}
+
+.lpie-theme .lp3-about__figure {
+  margin: 0;
+}
+
+.lpie-theme .lp3-about__figure figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
+/* Linha de fatos do hero: com o texto do certificado por extenso, a quebra
+   automática deixava o "·" e o fim da frase soltos; um fato por linha. */
+.lpie-theme .lp3-hero__facts {
+  flex-direction: column;
+}
+
+.lpie-theme .lp3-hero__facts li + li::before {
+  content: none;
 }

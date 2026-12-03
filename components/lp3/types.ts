@@ -79,6 +79,8 @@ export interface Lp3Content {
     eyebrow: string;
     title: string;
     paragraphs: string[];
+    /** Foto abaixo do texto. Opcional (/imersao-executiva). */
+    photo?: { src: string; alt: string; width: number; height: number; caption?: string };
   };
 
   /** "O que muda": 4 resultados concretos (título + frase), lista com filete. */
@@ -96,6 +98,8 @@ export interface Lp3Content {
     eyebrow?: string;
     title: string;
     items: { name: string; institution?: string; photoSrc?: string; bio: string }[];
+    /** Sem `photoSrc`, mostra as iniciais no quadro da foto (opt-in). */
+    initialsFallback?: boolean;
   };
 
   /** Galeria de fotos reais da sala de aula. */

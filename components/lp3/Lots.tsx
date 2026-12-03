@@ -11,7 +11,7 @@ export interface LotsContent {
   currentLabel: string;
   endedLabel: string;
   /** O que o preço inclui, igual em todos os lotes. */
-  included?: { title: string; items: string[] };
+  included?: { title: string; items: string[]; footnote?: string };
   /** Condição do preço, entre os cards e o botão. */
   note?: string;
   cta: { href: string; label: string };
@@ -59,6 +59,9 @@ export default function Lots({ content, current }: { content: LotsContent; curre
               <li key={item}>{item}</li>
             ))}
           </ul>
+          {content.included.footnote ? (
+            <p className="lp3-lots__incl-foot">{content.included.footnote}</p>
+          ) : null}
         </div>
       ) : null}
       {content.note ? (

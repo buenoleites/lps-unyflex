@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { TITULO } from "./content";
 
 export const dynamic = "force-static";
-export const alt = `${TITULO} · in company, 100% online e ao vivo · 22 horas · turma exclusiva`;
+export const alt = `${TITULO} · in company, 100% ao vivo · 22 horas · turma exclusiva`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,7 +46,7 @@ export default function OgImage() {
           Uma turma exclusiva do seu órgão.
         </div>
         <div style={{ fontSize: "22px", fontWeight: 600, marginTop: "40px" }}>
-          In company · 100% online e ao vivo · 22 horas · Turma exclusiva · 1 CNPJ
+          In company · 100% ao vivo · 22 horas · Turma exclusiva · 1 CNPJ
         </div>
       </div>
     ),

@@ -4,7 +4,7 @@ import { FOOTER_COMPANY } from "@/lib/lp/empresa";
 /* TODA a copy e todos os paths de imagem desta LP vivem aqui — os componentes
    do template (components/lp3/) não têm texto próprio.
 
-   Imersão Executiva — capacitação in company, 100% online e ao vivo, 22 horas,
+   Imersão Executiva — capacitação in company, 100% ao vivo, 22 horas,
    turma exclusiva do órgão (1 CNPJ). Rota /imersao-executiva, template lp3.
    O Paulo faz o deploy.
 
@@ -18,13 +18,20 @@ import { FOOTER_COMPANY } from "@/lib/lp/empresa";
       lp-leads-unyflex com produto = "imersao-executiva", repassando as UTMs.
    3. Certificado: a página diz "instituição certificada pelo MEC"; aqui vai
       "credenciada", pela correção de 03/11/2026 que vale para todas as peças.
+      Pela mesma regra (reafirmada em 03/12/2026), a linha de fatos do hero diz
+      "certificado de instituição credenciada pelo MEC".
    4. Consentimento (aviso-v1), rodapé e o título "Quem ensina" dos
       professores: a base lp3 das outras LPs.
    5. AGENTE: "Turma com até 10 participantes" como opção do campo "Plano de
       interesse" (o template exige uma lista; é o nome do único plano da
       página).
+   6. 03/12/2026: "100% ao vivo" no lugar de "100% online e ao vivo" (regra do
+      Bruno, já nos anúncios), inclusive na pergunta "É 100% ao vivo?".
+      Uma foto do Drive ("FOTOS AGOSTO 4"), só da professora, sem plateia:
+      foto de sala cheia sugere curso presencial (Gustavo). Os cards dos
+      professores mostram as iniciais até o Paulo mandar foto e bio.
 
-   Ficaram de fora (a página não tem): datas fixas, foto, bios e fotos dos
+   Ficaram de fora (a página não tem): datas fixas, bios e fotos dos
    professores. Duas frases da página não cabem nos blocos do lp3 e saíram:
    "A hora de preparar a equipe é antes de os pedidos de reequilíbrio começarem
    a chegar." e "Os pedidos de reequilíbrio vão chegar em 2027. A pergunta é se
@@ -78,8 +85,12 @@ export const imersaoExecutivaContent: Lp3Content = {
     title: TITULO,
     subtitle: DESCRICAO,
     dates: "Turma exclusiva, nas suas datas",
-    place: "100% online e ao vivo",
-    facts: ["In company · 100% online e ao vivo", "22 horas · certificado MEC", "Turma exclusiva · 1 CNPJ"],
+    place: "100% ao vivo",
+    facts: [
+      "In company · 100% ao vivo",
+      "22 horas · certificado de instituição credenciada pelo MEC",
+      "Turma exclusiva · 1 CNPJ",
+    ],
     bgSrc: "", // sem foto: fundo escuro (Gustavo, 02/12)
     bgAlt: "",
     ctaPrimary: { href: "#inscricao", label: CTA },
@@ -109,6 +120,13 @@ export const imersaoExecutivaContent: Lp3Content = {
     paragraphs: [
       "Não é curso aberto sobre a regra geral. Os professores trabalham os contratos vigentes do próprio órgão e a equipe sai com planilhas revisadas e modelos prontos. Turma exclusiva, nas suas datas e horários.",
     ],
+    photo: {
+      src: `/${SLUG}/fotos/professora.jpg`,
+      alt: "Professora falando durante uma aula",
+      width: 1200,
+      height: 800,
+      caption: "Gabriela Lira, professora da Imersão",
+    },
   },
 
   modules: {
@@ -187,12 +205,15 @@ export const imersaoExecutivaContent: Lp3Content = {
     ],
   },
 
-  /* Corpo docente: a página só traz os nomes (sem bio, cargo nem foto). */
+  /* Corpo docente: a página só traz os nomes. Quando o Paulo mandar o material
+     (03/12), preencher `photoSrc` (/imersao-executiva/professores/<nome>.jpg,
+     4:5) e `bio` (2 linhas). */
   speakers: {
     // Sem eyebrow, o template mostra "Professores"; "Quem ensina" é o título
     // das outras LPs lp3 (FONTES item 4).
     eyebrow: "Corpo docente",
     title: "Quem ensina",
+    initialsFallback: true,
     items: [
       { name: "Marcos Vinícius Henrique", bio: "" },
       { name: "Willian Batista de Oliveira", bio: "" },
@@ -277,7 +298,7 @@ export const imersaoExecutivaContent: Lp3Content = {
         a: "Quem decide é o órgão. Se precisar de documentos para inexigibilidade, o atestado de capacidade técnica, os currículos dos docentes e o kit de habilitação já estão prontos.",
       },
       {
-        q: "É 100% online?",
+        q: "É 100% ao vivo?",
         a: "Sim, pelo Google Meet e ao vivo, com tudo gravado e 1 ano de acesso. O encontro de abertura pode ser presencial na Unyflex, em Curitiba, se o órgão preferir.",
       },
     ],
