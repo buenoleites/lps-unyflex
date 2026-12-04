@@ -46,5 +46,5 @@ export const DOC = {
    rodapé das LPs. O link vem de lib/lp/empresa.ts (fonte única); o rótulo é o
    número como deve aparecer no PDF. Sem e-mail: não há um confirmado. */
 export const COMERCIAL = {
-  whatsapp: { label: "(41) 9758-7226", href: WHATSAPP_COMERCIAL.href },
+  whatsapp: { label: "(41) 99758-7226", href: WHATSAPP_COMERCIAL.href },
 };

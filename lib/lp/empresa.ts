@@ -1,6 +1,7 @@
 /* Dados da empresa para o rodapé das LPs. O endereço é o mesmo do FAQ
    "Onde é o curso?" e bate com o CNPJ (confirmado em 15/10/2026). O wa.me do
-   comercial foi testado pelo Sistemas em 15/10/2026. O botão não mostra o
+   comercial foi testado pelo Sistemas em 15/10/2026 e corrigido para 9 dígitos
+   em 04/12/2026 (Gustavo). O botão não mostra o
    número: quem clica abre a conversa direto. No rodapé, espaços que não
    quebram mantêm a rua e o bairro/cidade inteiros no celular. */
 
@@ -14,7 +15,7 @@ export const EMPRESA = {
 } as const;
 
 export const WHATSAPP_COMERCIAL = {
-  href: "https://wa.me/554197587226",
+  href: "https://wa.me/5541997587226",
   label: "Falar no WhatsApp",
 } as const;
 
