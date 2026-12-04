@@ -1,6 +1,6 @@
 /* TV do hall: quadro fixo de 1920×1080. Tokens do theme.css (.lx27): navy,
-   ciano, Montserrat. Grade 5/7 do hero da v2; fotos dos professores em P&B,
-   como na LP. Corpo mínimo de 28 px (leitura a distância). */
+   ciano, Montserrat. Grade 5/7 do hero da v2; fotos dos professores coloridas,
+   como na LP (só o fundo é P&B). Corpo mínimo de 28 px (leitura a distância). */
 
 html,
 body {
@@ -145,7 +145,6 @@ body {
   width: 100%;
   object-fit: cover;
   object-position: 50% 22%;
-  filter: grayscale(1);
 }
 .hall__profs li p {
   margin-top: 16px;

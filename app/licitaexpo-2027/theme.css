@@ -744,7 +744,6 @@ details[open] > summary .lx27-plus::after {
   max-width: 400px;
   object-fit: cover;
   object-position: 50% 20%;
-  filter: grayscale(1);
 }
 .lx27-speaker.is-picked .lx27-speaker__photo {
   box-shadow: 0 0 0 4px var(--cyan);
