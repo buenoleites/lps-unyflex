@@ -138,8 +138,8 @@ function janela(depoisDe: string | undefined, ate: string | undefined) {
 }
 
 /* Doc do Bruno "LicitaExpo 2027 - Apresentação comercial" ("a partir de 3
-   matrículas"), na redação do Gustavo de 03/12/2026. Na LP (Investimento e FAQ)
-   e no PDF. */
+   matrículas"), na redação do Gustavo de 03/12/2026. Só no PDF da apresentação:
+   saiu da LP em 07/12/2026 (Paulo: quem vem do anúncio costuma vir sozinho). */
 export const MINIMO_INSCRICOES = "Inscrições a partir de 3 servidores por órgão";
 
 export const DESCRICAO = `${TEMA}. Seminário presencial em Curitiba, de ${DATAS}.`;
@@ -226,8 +226,6 @@ export interface LotsContent {
   endedLabel: string;
   /** O que o preço inclui, igual em todos os lotes. */
   included: { title: string; items: string[]; footnote: string };
-  /** Regra comercial em destaque (doc do Bruno, 03/12/2026). */
-  minimum: string;
   note: string;
   cta: { href: string; label: string };
 }
@@ -594,7 +592,6 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
       /* Ressalva aprovada pelo Gustavo (03/12/2026), igual à da v1. */
       footnote: "Benefícios são concedidos na confirmação da matrícula e não são convertidos em desconto.",
     },
-    minimum: MINIMO_INSCRICOES,
     note: GARANTIA_LOTE,
     cta: { href: "#inscricao", label: "Receber proposta" },
   },
@@ -614,10 +611,6 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
       {
         q: "O que garante o preço do lote?",
         a: GARANTIA_LOTE,
-      },
-      {
-        q: "Há número mínimo de inscrições por órgão?",
-        a: `Sim. ${MINIMO_INSCRICOES}.`,
       },
       {
         q: "Quais documentos a Unyflex envia para a contratação?",
