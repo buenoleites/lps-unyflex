@@ -657,15 +657,15 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     consent: {
       label: (
         <>
-          Ao enviar, você autoriza a Unyflex a entrar em contato sobre este seminário por WhatsApp, telefone e
-          e-mail, conforme a{" "}
+          Ao enviar, você autoriza a Unyflex a entrar em contato sobre este seminário e outras
+          capacitações por WhatsApp, telefone e e-mail, conforme a{" "}
           <a href="https://unyflex.com.br/lgpd" target="_blank" rel="noopener noreferrer">
             política de privacidade
           </a>
-          .
+          . Você pode sair quando quiser.
         </>
       ),
-      value: "aviso-v1",
+      value: "aviso-v2",
       mode: "notice",
     },
     thankYou: { url: "/obrigado", withPii: false },
