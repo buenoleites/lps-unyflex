@@ -81,27 +81,30 @@ export const TEMA = "Impactos das reformas com oficinas práticas";
 export const DATAS = "13 a 16 de abril de 2027";
 export const CERTIFICADO =
   "Certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC";
-// Fotos de nov/26 (fotógrafo do evento), escolhidas da seleção de 60 de 27/11,
-// sem nome legível em crachá. `position` é o object-position do recorte.
-// JAQ_5207, 5187, 5067, 5176 e 5174, nesta ordem.
+// Fotos de nov/26 (fotógrafo do evento), sem nome legível em crachá.
+// `position` é o object-position do recorte. Em 08/12 o Gustavo trocou as
+// fotos de para quem, plateia, kit e atenção (e o topo e três faixas) por
+// fotos do fotógrafo sem funcionários da Unyflex, em WebP: JAQ_5194 (recorte
+// acima do crachá), 5272, 5196 e 5067. A sala (formulário) continua a de
+// antes, JAQ_5174, que agora também está na faixa "fala" (pedido de 08/12).
 export const FOTOS = {
-  paraQuem: { src: `/${SLUG}/evento-para-quem.jpg`, alt: "Participante acompanha a palestra na LicitaExpo de novembro de 2026", position: "50% 30%" },
-  plateia: { src: `/${SLUG}/evento-plateia.jpg`, alt: "Participante acompanha a LicitaExpo de novembro de 2026", position: "62% 30%" },
-  kit: { src: `/${SLUG}/evento-kit.jpg`, alt: "Dois participantes leem o material na mesa", position: "50% 48%" },
-  atencao: { src: `/${SLUG}/evento-atencao.jpg`, alt: "Participantes atentos à palestra", position: "50% 40%" },
+  paraQuem: { src: `/${SLUG}/evento-para-quem.webp`, alt: "Participante de cabelo grisalho preso, com a mão no queixo, acompanha a palestra", position: "50% 45%" },
+  plateia: { src: `/${SLUG}/evento-plateia.webp`, alt: "Professor de terno fala ao microfone e aponta para a turma, diante do telão", position: "50% 30%" },
+  kit: { src: `/${SLUG}/evento-kit.webp`, alt: "Participante de braços cruzados e colega ao lado acompanham a palestra", position: "50% 30%" },
+  atencao: { src: `/${SLUG}/evento-atencao.webp`, alt: "Dois participantes leem o material na mesa, ao lado do kit do evento", position: "50% 40%" },
   sala: { src: `/${SLUG}/evento-sala.jpg`, alt: "", position: "55% 42%" },
 };
 
 // Faixas de fotos, só no computador (pedido do Paulo, 03/12/2026): quem usa o
 // PC é a maioria do público. Mesmo acervo de nov/26; nada de nome legível.
-const faixa = (n: string, alt: string) => ({ src: `/${SLUG}/faixa-${n}.jpg`, alt, position: "50% 30%" });
+const faixa = (n: string, alt: string, ext = "jpg") => ({ src: `/${SLUG}/faixa-${n}.${ext}`, alt, position: "50% 30%" });
 export const LEGENDA_FAIXA = "LicitaExpo, novembro de 2026";
 export const FAIXAS = {
-  // JAQ_5194, 5250 e 5211
+  // JAQ_5185, 5174 e 5536 (fotógrafo, sem funcionários da Unyflex; 08/12)
   sala: [
-    faixa("atenta", "Participante acompanha a palestra"),
-    faixa("fala", "Participante fala durante a sessão"),
-    faixa("ouvindo", "Participante atento à palestra"),
+    faixa("atenta", "Participante de cabelo loiro trabalha no notebook, com colegas de boné ao lado", "webp"),
+    faixa("fala", "Participante de óculos ouve a palestra com a mão no queixo", "webp"),
+    faixa("ouvindo", "Professor aponta para a turma sentada nas mesas da sala", "webp"),
   ],
   // JAQ_5290, 5036, 5382 e 5559
   evento: [
@@ -308,8 +311,8 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     subtitle:
       "Reforma Tributária nos contratos, fase interna, SICX e fiscalização, com oficinas práticas. Para quem autoriza a despesa, documentos de apoio à contratação.",
     facts: ["4 dias", "6 professores", CERTIFICADO],
-    bgSrc: `/${SLUG}/hero-nov26.jpg`,
-    bgAlt: "Palestrante de costas diante da plateia no LicitaExpo de novembro de 2026",
+    bgSrc: `/${SLUG}/hero-nov26.webp`,
+    bgAlt: "Professor de costas, ao microfone, diante da turma sentada nas mesas da LicitaExpo de novembro de 2026",
     ctaPrimary: { href: "#inscricao", label: "Receber proposta" },
     ctaSecondary: { href: "#como-contratar", label: "Veja como contratar" },
     note: "Aceitamos nota de empenho.",

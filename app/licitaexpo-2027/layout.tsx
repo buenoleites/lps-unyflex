@@ -76,7 +76,7 @@ export default function Licitaexpo2027Layout({ children }: { children: React.Rea
   return (
     <>
       {/* A foto do hero é o maior elemento acima da dobra no desktop. */}
-      <link rel="preload" as="image" href={`/${SLUG}/hero-nov26.jpg`} fetchPriority="high" />
+      <link rel="preload" as="image" href={`/${SLUG}/hero-nov26.webp`} fetchPriority="high" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
