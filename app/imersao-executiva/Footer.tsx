@@ -4,7 +4,8 @@ import type { FooterContent } from "./content";
 const SOCIAL_LABEL = { linkedin: "LinkedIn", instagram: "Instagram", youtube: "YouTube" } as const;
 
 /* Rodapé da /licitaexpo-2027: claro (ciano), com o nome gigante cortado na
-   borda (decorativo). */
+   borda (decorativo). Sem o link "Falar no WhatsApp" (Gustavo, 08/12): os
+   botões da página levam ao formulário. */
 export default function Footer({ content, wordmark }: { content: FooterContent; wordmark: string }) {
   return (
     <footer className="lx27-footer">
@@ -22,11 +23,6 @@ export default function Footer({ content, wordmark }: { content: FooterContent; 
         <div className="lx27-footer__row">
           <p className="lx27-footer__company">{content.company.line}</p>
           <ul className="lx27-footer__links">
-            <li>
-              <a href={content.company.whatsapp.href} target="_blank" rel="noopener noreferrer">
-                {content.company.whatsapp.label}
-              </a>
-            </li>
             {content.legal.map((l) => (
               <li key={l.href}>
                 <a href={l.href} target="_blank" rel="noopener noreferrer">
