@@ -86,7 +86,7 @@ export const CERTIFICADO =
 // fotos de para quem, plateia, kit e atenção (e o topo e três faixas) por
 // fotos do fotógrafo sem funcionários da Unyflex, em WebP: JAQ_5194 (recorte
 // acima do crachá), 5272, 5196 e 5067. A sala (formulário) continua a de
-// antes, JAQ_5174, que agora também está na faixa "fala" (pedido de 08/12).
+// antes, JAQ_5174.
 export const FOTOS = {
   paraQuem: { src: `/${SLUG}/evento-para-quem.webp`, alt: "Participante de cabelo grisalho preso, com a mão no queixo, acompanha a palestra", position: "50% 45%" },
   plateia: { src: `/${SLUG}/evento-plateia.webp`, alt: "Professor de terno fala ao microfone e aponta para a turma, diante do telão", position: "50% 30%" },
@@ -100,10 +100,10 @@ export const FOTOS = {
 const faixa = (n: string, alt: string, ext = "jpg") => ({ src: `/${SLUG}/faixa-${n}.${ext}`, alt, position: "50% 30%" });
 export const LEGENDA_FAIXA = "LicitaExpo, novembro de 2026";
 export const FAIXAS = {
-  // JAQ_5185, 5174 e 5536 (fotógrafo, sem funcionários da Unyflex; 08/12)
+  // JAQ_5185, 5263 e 5536 (fotógrafo, sem funcionários da Unyflex; 08/12)
   sala: [
     faixa("atenta", "Participante de cabelo loiro trabalha no notebook, com colegas de boné ao lado", "webp"),
-    faixa("fala", "Participante de óculos ouve a palestra com a mão no queixo", "webp"),
+    faixa("fala", "Participante de camisa xadrez sorri e gesticula durante a aula", "webp"),
     faixa("ouvindo", "Professor aponta para a turma sentada nas mesas da sala", "webp"),
   ],
   // JAQ_5290, 5036, 5382 e 5559
