@@ -106,12 +106,12 @@ export const FAIXAS = {
     faixa("fala", "Participante de camisa xadrez sorri e gesticula durante a aula", "webp"),
     faixa("ouvindo", "Professor aponta para a turma sentada nas mesas da sala", "webp"),
   ],
-  // JAQ_5290, 5036, 5382 e 5559
+  // JAQ_5290, 5036, 5545 e 5308 (as duas últimas do fotógrafo, 08/12)
   evento: [
     faixa("coffee", "Mesa do coffee break com frutas e petiscos"),
     faixa("kits", "Participante abre o kit do evento"),
-    faixa("painel", "Participante posa diante do painel da Unyflex"),
-    faixa("equipe", "Integrante da equipe da Unyflex no evento"),
+    faixa("aula", "Professor de terno fala ao microfone para a turma sentada nas mesas", "webp"),
+    faixa("turma", "Participante de cabelo escuro, com as mãos entrelaçadas, acompanha a aula entre colegas", "webp"),
   ],
 };
 
