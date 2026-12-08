@@ -97,8 +97,8 @@ export interface Lp3Content {
   speakers?: {
     eyebrow?: string;
     title: string;
-    items: { name: string; institution?: string; photoSrc?: string; bio: string }[];
-    /** Sem `photoSrc`, mostra as iniciais no quadro da foto (opt-in). */
+    items: { name: string; institution?: string; photoSrc?: string; photoAlt?: string; bio: string }[];
+    /** `photoAlt` substitui o alt da foto (padrão: o nome). Sem `photoSrc`, mostra as iniciais no quadro da foto (opt-in). */
     initialsFallback?: boolean;
   };
 

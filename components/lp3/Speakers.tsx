@@ -25,7 +25,7 @@ export default function Speakers({ content }: { content: NonNullable<Lp3Content[
             {item.photoSrc ? (
               <div className="lp3-speaker__photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.photoSrc} alt={item.name} width={640} height={800} loading="lazy" />
+                <img src={item.photoSrc} alt={item.photoAlt ?? item.name} width={640} height={800} loading="lazy" />
               </div>
             ) : content.initialsFallback ? (
               <div className="lp3-speaker__photo lp3-speaker__photo--initials" aria-hidden="true">

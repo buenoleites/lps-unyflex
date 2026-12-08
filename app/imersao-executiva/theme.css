@@ -1,147 +1,1753 @@
-/* Tema da LP Imersão Executiva no lp3 — o ÚNICO bloco de cor da rota; só os
-   tokens --accent* são sobrescritos.
+/* Imersão Executiva — layout da /licitaexpo-2027 v2 (08/12/2026).
+   Até o bloco "IMERSÃO EXECUTIVA" no fim, este arquivo é CÓPIA de
+   app/licitaexpo-2027/theme.css (diff entre os dois mostra só este
+   cabeçalho e o bloco final). Mesmo prefixo lx27- e mesmo escopo .lx27: as
+   duas rotas nunca estão na mesma página. */
 
-   Ciano #00AEEF: o mesmo da /fiscais-contratos-dez26 (contratos e reforma
-   tributária são ciano; ver cores por vertical). Variantes já medidas lá:
-     accent  sobre --bg-0 (#0a0e14) 7,64:1 · sobre --bg-1 (#141a23) 6,91:1
-     ink     (#0a0e14) sobre accent (botão)  7,64:1
-     deep    (#006a96) sobre --paper (#f5f2ec) 5,37:1 · sobre --paper-2 (#ebe5d9) 4,78:1 */
-.lpie-theme .lp3-root {
-  --accent: #00aeef;
-  --accent-ink: #0a0e14;
-  --accent-deep: #006a96;
-  --accent-ring: rgba(0, 174, 239, 0.32);
-  --accent-tint: rgba(0, 174, 239, 0.12);
+/* LicitaExpo 2027 — v2, layout editorial (etapa 3, 02/12/2026).
+   CSS próprio da rota, todo sob .lx27 (o wrapper do layout.tsx). Sem lp.css e
+   sem lp3.css. Fonte: Montserrat do root layout (--font-montserrat).
+
+   Cor como texto (AA medido):
+   - ciano #00aeef / #5fd0ff só sobre azul-marinho;
+   - sobre fundo claro, o ciano de texto é --cyan-ink (#00658e). */
+
+.lx27 {
+  --navy: #0b1a2b;
+  --navy-2: #10263a;
+  --paper: #f4f3ef;
+  --white: #ffffff;
+  --ink: #0c1a28;
+  --mute: #4a5663;
+  --mute-d: #b4c2cf;
+  --cyan: #00aeef;
+  --cyan-l: #5fd0ff;
+  --cyan-ink: #00658e;
+  --line-l: #d6d1c6;
+  --line-d: rgba(255, 255, 255, 0.2);
+  --pad: clamp(20px, 5.5vw, 80px);
+  --font: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+.lx27 *,
+.lx27 *::before,
+.lx27 *::after {
+  box-sizing: border-box;
+}
+.lx27 :where(h1, h2, h3, p, ol, ul, figure) {
+  margin: 0;
+  padding: 0;
+}
+.lx27 :where(ol, ul) {
+  list-style: none;
+}
+/* Etapa 4: sem palavra sozinha na última linha dos parágrafos e itens. */
+.lx27 :where(p, li) {
+  text-wrap: pretty;
+}
+.lx27-nowrap {
+  white-space: nowrap;
+}
+.lx27 img {
+  display: block;
+  max-width: 100%;
+}
+/* :where() deixa a especificidade baixa, para a cor dos botões vencer. */
+.lx27 :where(a) {
+  color: inherit;
+}
+.lx27 :focus-visible {
+  outline: 3px solid var(--cyan-ink);
+  outline-offset: 3px;
+}
+.lx27 :where(.lx27-hero, .lx27-sec--navy, .lx27-numbers, .lx27-bar) :focus-visible {
+  outline-color: var(--cyan-l);
 }
 
-/* "Quem ensina": cards com quadro 4:5 (foto ou iniciais) e nome; a bio curta
-   (2 linhas no computador) usa a largura toda, embaixo. 2×2 no computador. */
-.lpie-theme .lp3-speakers {
+.lx27-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* ---------- tipografia ---------- */
+.lx27-h1 {
+  font: 800 clamp(56px, 7vw, 104px) / 1 var(--font);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lx27-h1 em {
+  font-style: normal;
+  color: var(--cyan-l);
+}
+.lx27-h2 {
+  font: 800 clamp(38px, 5vw, 76px) / 1.05 var(--font);
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.lx27-lead {
+  color: var(--mute);
+  max-width: 52ch;
+}
+/* Rótulo de seção com linha pontilhada até a borda (#2). */
+.lx27-kicker {
+  display: flex;
+  align-items: center;
   gap: 16px;
+  font: 700 13px / 1.4 var(--font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan-ink);
+}
+.lx27-kicker::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dotted currentColor;
+  opacity: 0.6;
+}
+.lx27-head--dark .lx27-kicker,
+.lx27-form .lx27-kicker {
+  color: var(--cyan-l);
+}
+.lx27-head--dark .lx27-lead,
+.lx27-sec--navy .lx27-lead {
+  color: var(--mute-d);
+}
+.lx27-head__row {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 48px;
+  align-items: end;
+  margin-top: 24px;
+}
+.lx27-head__row .lx27-h2:only-child {
+  grid-column: 1 / -1;
+}
+
+/* ---------- botões ---------- */
+.lx27-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 16px 28px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: 700 16px / 1.2 var(--font);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.lx27-btn--sm {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 15px;
+}
+.lx27-btn--block {
+  width: 100%;
+}
+.lx27-btn--cyan {
+  background: var(--cyan);
+  color: #03131c;
+}
+.lx27-btn--cyan:hover {
+  background: var(--cyan-l);
+}
+.lx27-btn--line {
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #fff;
+}
+.lx27-btn--line:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.lx27-btn--navy {
+  background: var(--navy);
+  color: #fff;
+}
+.lx27-btn--navy:hover {
+  background: var(--navy-2);
+}
+.lx27-btn[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* ---------- marcador de foto (até 03/12) ---------- */
+.lx27-slot {
+  position: relative;
+  background:
+    repeating-linear-gradient(135deg, rgba(12, 26, 40, 0.05) 0 2px, transparent 2px 14px),
+    #dcd8ce;
+  min-height: 120px;
+}
+.lx27-slot--face {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Ccircle cx='50' cy='44' r='19' fill='%23bdb5a6'/%3E%3Cpath d='M10 120c0-25 18-42 40-42s40 17 40 42z' fill='%23bdb5a6'/%3E%3C/svg%3E")
+      center 100% / 52% no-repeat,
+    #dcd8ce;
+}
+.lx27-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lx27-sec--navy .lx27-slot {
+  background: #1b3247;
+}
+
+/* ---------- faixas de fotos (só a partir de 800px) ---------- */
+.lx27-band {
+  display: none;
+}
+@media (min-width: 800px) {
+  .lx27-band {
+    display: block;
+  }
+}
+.lx27-band--navy {
+  background: var(--navy);
+  color: var(--mute-d);
+}
+.lx27-band--paper {
+  background: var(--paper);
+  color: var(--mute);
+}
+.lx27-band__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.lx27-band__grid[data-n="4"] {
+  grid-template-columns: repeat(4, 1fr);
+}
+.lx27-band__grid .lx27-slot {
+  aspect-ratio: 1;
+}
+.lx27-band__grid[data-n="4"] .lx27-slot {
+  aspect-ratio: 4 / 5;
+}
+.lx27-band figcaption {
+  padding-top: 12px;
+  padding-bottom: 16px;
+  font-size: 16px;
+}
+
+/* ---------- movimento ao rolar ----------
+   .lx27-motion só existe sem "reduzir movimento" (script do layout). */
+.lx27-motion .lx27 [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lx27-motion .lx27 [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx27-motion .lx27 [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .lx27 * {
+    transition: none !important;
+  }
+}
+
+/* ================= HERO (direção B) ================= */
+.lx27-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(920px, 100svh);
+  overflow: hidden;
+  background: var(--navy);
+  color: #fff;
+}
+.lx27-hero__photo {
+  position: absolute;
+  inset: 0;
+}
+.lx27-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% 30%;
+  filter: grayscale(1) contrast(1.05);
+}
+.lx27-hero__photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--cyan);
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+.lx27-hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(11, 26, 43, 0.92) 0%, rgba(11, 26, 43, 0.62) 45%, rgba(11, 26, 43, 0.55) 100%),
+    linear-gradient(0deg, rgba(11, 26, 43, 0.96) 0%, rgba(11, 26, 43, 0) 62%);
+}
+.lx27-hero > :not(.lx27-hero__photo) {
+  position: relative;
+  z-index: 3;
+}
+.lx27-hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+}
+.lx27-hero__unyflex {
+  height: 22px;
+  width: auto;
+}
+.lx27-hero__main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: end;
+  padding-top: clamp(56px, 8vw, 120px);
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+.lx27-hero__logo {
+  height: clamp(48px, 4.8vw, 72px);
+  width: auto;
+}
+.lx27-hero__logo-text {
+  font: 800 48px / 1 var(--font);
+}
+.lx27-hero__badge {
+  margin-top: 28px;
+  color: var(--cyan-l);
+}
+.lx27-hero__place {
+  margin-top: 12px;
+  font: 700 20px / 1.3 var(--font);
+}
+.lx27-hero__pitch {
+  text-align: right;
+}
+/* A data é a chamada principal (h1). */
+.lx27-hero__date {
+  font-size: clamp(56px, 7.4vw, 112px);
+}
+.lx27-hero__theme {
+  max-width: 24ch;
+  margin: 24px 0 0 auto;
+  font: 700 clamp(24px, 2.4vw, 36px) / 1.2 var(--font);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.lx27-hero__theme em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--cyan-l);
+}
+.lx27-hero__sub {
+  max-width: 46ch;
+  margin: 20px 0 0 auto;
+  color: #dde5ec;
+}
+.lx27-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.lx27-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}
+.lx27-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 18px;
+  min-height: 40px;
+}
+/* Lote: etiqueta secundária, sem preço. Vazia até a hidratação. */
+.lx27-hero__lot {
+  padding: 4px 12px;
+  border: 1px solid var(--line-d);
+  border-radius: 999px;
+  background: rgba(11, 26, 43, 0.75);
+  font: 600 15px / 1.4 var(--font);
+  color: #dde5ec;
+}
+.lx27-hero__lot:empty {
+  display: none;
+}
+.lx27-hero__note {
+  color: var(--mute-d);
+  font-size: 16px;
+  font-weight: 600;
+}
+.lx27-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line-d);
+}
+.lx27-hero__facts li {
+  padding: 18px 32px 22px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #dde5ec;
+}
+
+/* ================= NÚMEROS ================= */
+.lx27-numbers {
+  background: var(--navy);
+  color: #fff;
+}
+.lx27-numbers__inner {
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+.lx27-numbers__title {
+  font: 700 16px / 1.4 var(--font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute-d);
+}
+.lx27-numbers__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.lx27-numbers__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 24px;
+  border-left: 1px solid var(--line-d);
+}
+.lx27-numbers__value {
+  font: 800 clamp(44px, 4.6vw, 68px) / 1 var(--font);
+  letter-spacing: -0.03em;
+  color: var(--cyan-l);
+  /* "49 mil+" numa linha só (antes quebrava em 1440). */
+  white-space: nowrap;
+}
+.lx27-numbers__label {
+  font-weight: 600;
+  color: #dde5ec;
+}
+
+/* ================= SEÇÕES ================= */
+.lx27-sec {
+  padding: clamp(80px, 9vw, 144px) 0;
+}
+.lx27-sec--paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+.lx27-sec--white {
+  background: var(--white);
+  color: var(--ink);
+}
+.lx27-sec--navy {
+  background: var(--navy);
+  color: #fff;
+}
+.lx27-index {
+  font: 700 14px / 1.6 var(--font);
+  color: var(--cyan-ink);
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Para quem ---------- */
+.lx27-audience__grid {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: clamp(40px, 5vw, 80px);
+  margin-top: clamp(40px, 5vw, 72px);
+  align-items: start;
+}
+.lx27-audience__list {
+  border-top: 1px solid var(--ink);
+}
+.lx27-audience__list li {
+  display: grid;
+  grid-template-columns: 48px minmax(160px, 220px) 1fr;
+  gap: 8px 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line-l);
+}
+.lx27-audience__label {
+  font: 800 24px / 1.25 var(--font);
+  letter-spacing: -0.01em;
+}
+.lx27-audience__roles {
+  font-weight: 600;
+}
+.lx27-audience__more {
+  margin-top: 8px;
+  color: var(--mute);
+  font-size: 16px;
+}
+.lx27-audience__aside {
+  position: sticky;
+  top: 32px;
+}
+.lx27-audience__photo {
+  aspect-ratio: 4 / 5;
+}
+.lx27-audience__note {
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+/* ---------- O desafio ---------- */
+.lx27-mosaic {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  height: clamp(320px, 34vw, 500px);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.lx27-mosaic__a {
+  grid-row: 1 / 3;
+}
+.lx27-challenge__list {
+  display: grid;
+  /* 3 situações + o bloco de quem autoriza: 3 colunas, sem item órfão. */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 clamp(32px, 4vw, 64px);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.lx27-challenge__list li {
+  padding: 32px 0 40px;
+  border-top: 1px solid var(--ink);
+}
+.lx27-challenge__n {
+  display: block;
+  font: 800 clamp(48px, 4.4vw, 64px) / 1 var(--font);
+  letter-spacing: -0.03em;
+  color: var(--cyan-ink);
+}
+.lx27-challenge__title {
+  margin-top: 16px;
+  font: 800 24px / 1.3 var(--font);
+  letter-spacing: -0.01em;
+}
+.lx27-challenge__list p {
+  margin-top: 10px;
+  color: var(--mute);
+  max-width: 52ch;
+}
+.lx27-challenge__list li.is-authorizer {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 120px 4fr 7fr;
+  gap: 8px 32px;
+  align-items: baseline;
+  padding: 40px clamp(24px, 3vw, 48px);
+  background: var(--navy);
+  color: #fff;
   border-top: 0;
 }
-
-.lpie-theme .lp3-speaker {
-  grid-template-columns: 96px 1fr;
-  grid-template-areas:
-    "foto nome"
-    "bio bio";
-  gap: 0 16px;
-  align-items: center;
-  padding: 16px;
-  border: 1px solid var(--tone-line);
-  border-radius: var(--radius-card);
+.lx27-challenge__list li.is-authorizer .lx27-challenge__n {
+  color: var(--cyan-l);
+}
+.lx27-challenge__list li.is-authorizer .lx27-challenge__title {
+  margin-top: 0;
+}
+.lx27-challenge__list li.is-authorizer p {
+  margin-top: 0;
+  color: #dde5ec;
+  max-width: 62ch;
 }
 
-.lpie-theme .lp3-speaker__photo {
-  grid-area: foto;
-  width: 96px;
+/* ---------- Programação ---------- */
+.lx27-agenda__days {
+  margin-top: clamp(40px, 5vw, 72px);
 }
-
-.lpie-theme .lp3-speaker__body {
-  display: contents;
-}
-
-.lpie-theme .lp3-speaker__name {
-  grid-area: nome;
-}
-
-.lpie-theme .lp3-speaker__photo--initials {
+.lx27-agenda__day {
   display: grid;
-  place-items: center;
-  background: var(--accent-tint);
-  color: var(--accent);
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  grid-template-columns: minmax(200px, 3fr) 9fr;
+  gap: 48px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line-d);
 }
-
-.lpie-theme .lp3-speaker__bio {
-  grid-area: bio;
-  margin-top: 12px;
+.lx27-agenda__date {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lx27-agenda__num {
+  font: 800 clamp(96px, 11vw, 168px) / 0.85 var(--font);
+  letter-spacing: -0.05em;
+  color: var(--cyan-l);
+}
+.lx27-agenda__wd {
+  font: 700 14px / 1.4 var(--font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute-d);
+}
+.lx27-agenda__blocks > li {
+  border-bottom: 1px solid var(--line-d);
+}
+.lx27-agenda__blocks > li:first-child {
+  border-top: 1px solid var(--line-d);
+}
+.lx27-agenda__block {
+  padding: 32px 0 36px;
+}
+.lx27-agenda__time {
+  font: 700 14px / 1.4 var(--font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan-l);
+}
+.lx27-agenda__title {
+  margin-top: 10px;
+  max-width: 34ch;
+  font: 800 clamp(22px, 2.1vw, 30px) / 1.2 var(--font);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.lx27-agenda__topics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  margin-top: 20px;
+}
+.lx27-agenda__topics li {
+  position: relative;
+  padding: 10px 0 10px 22px;
+  border-top: 1px solid var(--line-d);
+  color: #dde5ec;
   font-size: 16px;
   line-height: 1.5;
 }
-
-@media (min-width: 900px) {
-  .lpie-theme .lp3-speakers {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-  .lpie-theme .lp3-speaker {
-    grid-template-columns: 128px 1fr;
-    gap: 0 24px;
-    align-content: start;
-    padding: 20px;
-  }
-  .lpie-theme .lp3-speaker__photo {
-    width: 128px;
-  }
-}
-
-/* Enquanto a bio não chega, o parágrafo vazio não ocupa espaço. */
-.lpie-theme .lp3-speaker__bio:empty {
+.lx27-agenda__toggle {
   display: none;
 }
-
-/* Sem foto no hero (Gustavo, 02/12): a camada de mídia some e fica o fundo
-   escuro (--bg-0) com o scrim. Sem background-image, o navegador não pede
-   imagem nenhuma. */
-.lpie-theme .lp3-hero__media {
-  display: none;
+.lx27-agenda__topics li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 10px;
+  border-top: 2px solid var(--cyan-l);
 }
 
-/* Card único: o preço quebrava em "R$ / 14.990,00". */
-.lpie-theme .lp3-plan__price {
+/* "+" das listas abertas (programação e FAQ) */
+.lx27-plus {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  align-self: center;
+  justify-self: end;
+}
+.lx27-plus::before,
+.lx27-plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  border-top: 2px solid currentColor;
+  transition: transform 0.25s;
+}
+.lx27-plus::after {
+  transform: rotate(90deg);
+}
+details[open] > summary .lx27-plus::after {
+  transform: rotate(0deg);
+}
+
+/* ---------- Professores (direção B) ---------- */
+.lx27-names {
+  margin-top: clamp(40px, 5vw, 72px);
+  padding: 28px 0;
+  border-top: 1px solid var(--line-l);
+  border-bottom: 1px solid var(--line-l);
+}
+.lx27-names ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+}
+.lx27-names li {
+  font: 700 clamp(26px, 3vw, 44px) / 1.25 var(--font);
+  letter-spacing: -0.02em;
+}
+.lx27-names li:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.4em;
+  color: #6b655a;
+  font-weight: 400;
+}
+.lx27-names a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: var(--cyan);
+}
+.lx27-names a:hover {
+  color: var(--cyan-ink);
+}
+/* 6 grandes nomes: um bloco largo por professor, lado alternado. */
+.lx27-greats {
+  margin-top: clamp(48px, 6vw, 88px);
+}
+/* Etapa 4: retrato de até 400 px e menos respiro; o nome segue no tamanho de título. */
+.lx27-speaker {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: clamp(32px, 4vw, 72px);
+  align-items: center;
+  padding: clamp(36px, 4vw, 56px) 0;
+  border-top: 1px solid var(--ink);
+  scroll-margin-top: 24px;
+  outline-offset: 8px;
+}
+.lx27-speaker:nth-child(even) {
+  grid-template-columns: 8fr 4fr;
+}
+.lx27-speaker:nth-child(even) .lx27-speaker__photo {
+  order: 2;
+  justify-self: end;
+}
+.lx27-speaker__photo {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 400px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.lx27-speaker.is-picked .lx27-speaker__photo {
+  box-shadow: 0 0 0 4px var(--cyan);
+}
+.lx27-speaker__n {
+  display: block;
+  font: 800 clamp(20px, 1.8vw, 26px) / 1 var(--font);
+  letter-spacing: 0.04em;
+  color: var(--cyan-ink);
+}
+.lx27-speaker__name {
+  margin-top: 16px;
+  font: 800 clamp(40px, 4.6vw, 68px) / 1.02 var(--font);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lx27-speaker__hl {
+  margin-top: 18px;
+  font: 700 20px / 1.4 var(--font);
+  color: var(--cyan-ink);
+}
+.lx27-speaker__inst {
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.lx27-speaker__bio {
+  margin-top: 10px;
+  max-width: 58ch;
+  color: var(--mute);
+  font-size: 16px;
+}
+
+/* ---------- Como contratar ---------- */
+.lx27-procurement__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: clamp(40px, 5vw, 72px) 0 48px;
+  border-top: 1px solid var(--line-d);
+}
+.lx27-procurement__list li {
+  padding: 32px 32px 40px 0;
+}
+.lx27-procurement__list li + li {
+  padding-left: 32px;
+  border-left: 1px solid var(--line-d);
+}
+.lx27-procurement__n {
+  display: block;
+  font: 800 56px / 1 var(--font);
+  letter-spacing: -0.03em;
+  color: var(--cyan-l);
+}
+.lx27-procurement__list h3 {
+  margin-top: 20px;
+  font: 800 24px / 1.3 var(--font);
+}
+.lx27-procurement__list p {
+  margin-top: 12px;
+  color: #dde5ec;
+  font-size: 17px;
+}
+
+/* ---------- Investimento (direção C, sem riscado) ---------- */
+.lx27-lots__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(40px, 5vw, 72px);
+  border-top: 1px solid #bdb7aa;
+  border-left: 1px solid #bdb7aa;
+}
+.lx27-lot {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  padding: clamp(24px, 2.4vw, 36px);
+  border-right: 1px solid #bdb7aa;
+  border-bottom: 1px solid #bdb7aa;
+}
+.lx27-lot__head {
+  display: flex;
+  /* em card estreito (800 px) o selo desce inteiro em vez de partir o texto */
+  flex-wrap: wrap;
+  row-gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font: 700 15px / 1.3 var(--font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lx27-lot__name,
+.lx27-lot__tag {
   white-space: nowrap;
 }
-
-/* Foto da professora em "O que é" (03/12). */
-.lpie-theme .lp3-about__photo {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: var(--radius-card);
-  margin-top: 8px;
+.lx27-lot__tag {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #03131c;
+  font-size: 12px;
+  letter-spacing: 0.1em;
 }
-
-.lpie-theme .lp3-about__figure {
-  margin: 0;
+.lx27-lot__tag--ended {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: var(--mute);
 }
-
-.lpie-theme .lp3-about__figure figcaption {
-  margin-top: 8px;
+.lx27-lot__price {
+  margin-top: auto;
+  padding-top: 56px;
+  font: 800 clamp(64px, 7vw, 112px) / 0.9 var(--font);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.lx27-lot__cur {
+  font-size: 0.3em;
+  letter-spacing: 0;
+  vertical-align: 1.4em;
+  margin-right: 8px;
+}
+.lx27-lot__per {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #bdb7aa;
+  font-weight: 600;
+  color: var(--mute);
+}
+.lx27-lot.is-current {
+  background: var(--navy);
+  color: #fff;
+}
+.lx27-lot.is-current .lx27-lot__per {
+  border-color: var(--line-d);
+  color: var(--mute-d);
+}
+.lx27-lot.is-next .lx27-lot__price {
+  color: #34404c;
+}
+.lx27-lot.is-ended .lx27-lot__price,
+.lx27-lot.is-ended .lx27-lot__name {
+  color: #56616c;
+}
+.lx27-lots__incl {
+  margin-top: 40px;
+}
+.lx27-lots__incl h3 {
+  font: 800 24px / 1.3 var(--font);
+}
+.lx27-lots__incl ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: clamp(24px, 2.4vw, 36px);
+  margin-top: 16px;
+  border-top: 1px solid #bdb7aa;
+}
+.lx27-lots__incl li {
+  padding: 14px 0;
+  border-bottom: 1px solid #bdb7aa;
+  font-weight: 600;
+}
+.lx27-lots__incl-foot {
+  margin-top: 12px;
   font-size: 14px;
-  line-height: 1.4;
-  opacity: 0.75;
+  line-height: 1.5;
+}
+.lx27-lots__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+.lx27-lots__note {
+  max-width: 48ch;
+  font: 700 20px / 1.4 var(--font);
 }
 
-/* Linha de fatos do hero: com o texto do certificado por extenso, a quebra
-   automática deixava o "·" e o fim da frase soltos; um fato por linha. */
-.lpie-theme .lp3-hero__facts {
+/* ---------- FAQ ---------- */
+.lx27-faq__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(32px, 4vw, 64px);
+  margin-top: clamp(40px, 5vw, 64px);
+  align-items: start;
+}
+.lx27-faq__item {
+  border-top: 1px solid var(--ink);
+}
+.lx27-faq__item summary {
+  display: grid;
+  grid-template-columns: 1fr 24px;
+  gap: 24px;
+  padding: 24px 0;
+  font: 700 20px / 1.35 var(--font);
+  cursor: pointer;
+  list-style: none;
+}
+.lx27-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+.lx27-faq__item p {
+  padding: 0 48px 28px 0;
+  color: var(--mute);
+}
+
+/* ---------- Formulário ---------- */
+.lx27-form {
+  position: relative;
+  overflow: hidden;
+}
+.lx27-form__photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+}
+.lx27-form__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--navy) 0%, rgba(11, 26, 43, 0.35) 60%, rgba(11, 26, 43, 0.2) 100%);
+}
+.lx27-form__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(40px, 5vw, 80px);
+  align-items: start;
+}
+.lx27-form__intro .lx27-h2 {
+  margin-top: 24px;
+}
+.lx27-form__intro .lx27-lead {
+  margin-top: 28px;
+}
+.lx27-form__when {
+  margin-top: 16px;
+  font-weight: 700;
+  color: var(--cyan-l);
+}
+.lx27-steps {
+  margin-top: 40px;
+}
+.lx27-steps h3 {
+  font: 700 13px / 1.4 var(--font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute-d);
+  margin-bottom: 12px;
+}
+.lx27-steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-d);
+  color: #dde5ec;
+}
+.lx27-steps li span {
+  font-weight: 800;
+  color: var(--cyan-l);
+}
+.lx27-form__card {
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--white);
+  color: var(--ink);
+}
+.lx27-form__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+}
+.lx27-field {
+  display: flex;
   flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.lx27-field--full {
+  grid-column: 1 / -1;
+}
+.lx27-field label,
+.lx27-field__label {
+  font: 700 15px / 1.3 var(--font);
+}
+.lx27-field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid #77818c;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 500 17px / 1 var(--font);
+}
+.lx27-field input::placeholder {
+  color: #5f6a75;
+  opacity: 1;
+}
+.lx27-field input:focus-visible {
+  outline: 3px solid var(--cyan-ink);
+  outline-offset: 0;
+  border-color: var(--ink);
+}
+.lx27-field.is-error input {
+  border-color: #b00020;
+}
+.lx27-field__hint {
+  font-size: 14px;
+  color: var(--mute);
+}
+.lx27-field__err {
+  font-size: 14px;
+  font-weight: 600;
+  color: #b00020;
+}
+.lx27-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.lx27-toggle button {
+  height: 52px;
+  border: 1px solid #77818c;
+  background: #fff;
+  color: var(--ink);
+  font: 700 16px / 1 var(--font);
+  cursor: pointer;
+}
+.lx27-toggle button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.lx27-form__notice {
+  margin: 24px 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+.lx27-form__notice a {
+  color: var(--cyan-ink);
+  font-weight: 600;
 }
 
-.lpie-theme .lp3-hero__facts li + li::before {
-  content: none;
+/* ---------- Rodapé ---------- */
+/* Ciano de Licitações (Paulo, 03/12: "sem cor ficou esquisito"). Sobre ele só
+   azul-marinho: o --mute e o --cyan-ink não passam em contraste. */
+.lx27-footer {
+  overflow: hidden;
+  padding-top: 64px;
+  background: var(--cyan);
+  color: var(--navy);
+}
+.lx27 .lx27-footer :focus-visible {
+  outline-color: var(--navy);
+}
+.lx27-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(11, 26, 43, 0.35);
+}
+.lx27-footer__logo {
+  height: 40px;
+  width: auto;
+}
+.lx27-footer__partners {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.lx27-footer__partners img {
+  height: 40px;
+  width: auto;
+}
+.lx27-footer__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px 32px;
+  padding: 28px 0;
+  font-size: 15px;
+}
+.lx27-footer__company,
+.lx27-footer__copy {
+  color: var(--navy);
+}
+.lx27-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-weight: 700;
+}
+.lx27-footer__links a {
+  text-underline-offset: 3px;
+}
+.lx27-footer__wordmark {
+  font: 800 20vw / 0.78 var(--font);
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: var(--navy);
+  margin: 8px 0 -0.1em -0.04em;
+  user-select: none;
 }
 
-/* Filtro de servidor (04/12): mensagem do "Não" no lugar do formulário
-   (components/lp/ForaDoPerfil.tsx). */
-.lpie-theme .lp3-form__fora {
+/* ---------- Barra fixa (celular) e botão fixo (computador), sem preço ---------- */
+.lx27-bar {
+  display: none;
+}
+@media (min-width: 800px) {
+  .lx27-bar {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    display: block;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s;
+  }
+  .lx27-bar.is-shown:not(.is-over-footer) {
+    opacity: 1;
+    visibility: visible;
+  }
+  .lx27-bar p {
+    display: none;
+  }
+}
+
+/* ================= CELULAR ================= */
+@media (max-width: 799px) {
+  .lx27 {
+    font-size: 17px;
+  }
+  .lx27-head__row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Hero: logo e tema antes da foto. */
+  .lx27-hero {
+    min-height: 0;
+  }
+  .lx27-hero__top {
+    order: 1;
+    padding-top: 20px;
+  }
+  .lx27-hero__main {
+    order: 2;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+  .lx27-hero__photo {
+    order: 3;
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .lx27-hero__photo::after {
+    background: linear-gradient(0deg, rgba(11, 26, 43, 1) 0%, rgba(11, 26, 43, 0) 40%),
+      linear-gradient(180deg, rgba(11, 26, 43, 0.6) 0%, rgba(11, 26, 43, 0) 30%);
+  }
+  .lx27-hero__facts {
+    order: 4;
+    border-top: 0;
+  }
+  .lx27-hero__facts li {
+    padding: 0 20px 14px 0;
+    font-size: 15px;
+  }
+  .lx27-hero__facts li:last-child {
+    padding-bottom: 28px;
+  }
+  .lx27-hero__logo {
+    height: 44px;
+  }
+  .lx27-hero__badge {
+    margin-top: 20px;
+  }
+  .lx27-hero__pitch,
+  .lx27-hero__ctas,
+  .lx27-hero__meta {
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .lx27-hero__sub,
+  .lx27-hero__theme {
+    margin-left: 0;
+  }
+  .lx27-hero__theme {
+    margin-top: 18px;
+  }
+  .lx27-hero__date {
+    font-size: clamp(52px, 15vw, 72px);
+  }
+  .lx27-hero__ctas {
+    margin-top: 24px;
+  }
+  .lx27-hero__ctas .lx27-btn {
+    width: 100%;
+  }
+
+  .lx27-numbers__inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+  .lx27-numbers__list li {
+    padding-left: 12px;
+  }
+  .lx27-numbers__label {
+    font-size: 15px;
+  }
+
+  .lx27-audience__grid {
+    grid-template-columns: 1fr;
+  }
+  .lx27-audience__list li {
+    grid-template-columns: 36px 1fr;
+  }
+  .lx27-audience__list li > div {
+    grid-column: 2;
+  }
+  .lx27-audience__aside {
+    position: static;
+  }
+  .lx27-audience__photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  .lx27-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 2fr 1fr;
+    height: 360px;
+  }
+  .lx27-mosaic__a {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+  .lx27-challenge__list {
+    grid-template-columns: 1fr;
+  }
+  .lx27-challenge__list li.is-authorizer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .lx27-agenda__day {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 32px 0;
+  }
+  .lx27-agenda__date {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .lx27-agenda__num {
+    font-size: 88px;
+  }
+  .lx27-agenda__block {
+    padding: 24px 0 28px;
+  }
+  .lx27-agenda__topics {
+    grid-template-columns: 1fr;
+    margin-top: 14px;
+  }
+  .lx27-agenda__topics li {
+    font-size: 15px;
+  }
+  /* Celular: só o 1º bloco de cada dia abre sozinho (Gustavo, 02/12). */
+  .lx27-agenda__block.is-collapsible:not([data-open]) .lx27-agenda__topics {
+    display: none;
+  }
+  .lx27-agenda__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cyan-l);
+    font: 700 15px / 1.4 var(--font);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .lx27-speaker,
+  .lx27-speaker:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 36px 0 44px;
+  }
+  .lx27-speaker:nth-child(even) .lx27-speaker__photo {
+    order: 0;
+    justify-self: stretch;
+  }
+  .lx27-speaker__photo {
+    aspect-ratio: 1 / 1;
+  }
+  .lx27-speaker__name {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .lx27-procurement__list {
+    grid-template-columns: 1fr;
+  }
+  .lx27-procurement__list li,
+  .lx27-procurement__list li + li {
+    padding: 28px 0 32px;
+    border-left: 0;
+  }
+  .lx27-procurement__list li + li {
+    border-top: 1px solid var(--line-d);
+  }
+  .lx27-procurement .lx27-btn {
+    width: 100%;
+  }
+
+  .lx27-lots__grid {
+    grid-template-columns: 1fr;
+  }
+  .lx27-lots__incl ul {
+    grid-template-columns: 1fr;
+  }
+  .lx27-lot {
+    min-height: 0;
+  }
+  .lx27-lot__price {
+    padding-top: 36px;
+  }
+  .lx27-lots__foot .lx27-btn {
+    width: 100%;
+  }
+
+  .lx27-faq__list {
+    grid-template-columns: 1fr;
+  }
+  .lx27-faq__item summary {
+    font-size: 18px;
+  }
+  .lx27-faq__item p {
+    padding-right: 0;
+  }
+
+  .lx27-form {
+    padding-top: 0;
+  }
+  .lx27-form__photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 48px;
+  }
+  .lx27-form__photo::after {
+    background: linear-gradient(0deg, var(--navy) 0%, rgba(11, 26, 43, 0) 45%);
+  }
+  .lx27-form__grid {
+    grid-template-columns: 1fr;
+  }
+  .lx27-form__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .lx27-footer {
+    padding-bottom: 76px;
+  }
+  .lx27-footer__row {
+    grid-template-columns: 1fr;
+  }
+
+  .lx27-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.2);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s;
+  }
+  .lx27-bar.is-shown {
+    transform: none;
+    visibility: visible;
+  }
+  .lx27-bar p {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+  .lx27-bar strong {
+    font-size: 15px;
+  }
+  .lx27-bar span {
+    font-size: 14px;
+    color: var(--mute-d);
+  }
+}
+
+/* Até 479px os três números ficam um embaixo do outro (em 320px estouravam).
+   Etapa 4: cada um numa linha só, rótulo ao lado do número, para a faixa
+   não crescer (antes ~290 px de pilha). */
+@media (max-width: 479px) {
+  .lx27-numbers__list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .lx27-numbers__list li {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .lx27-numbers__value {
+    font-size: 40px;
+    /* largura de "49 mil+" (148 px a 40 px), para os rótulos alinharem */
+    min-width: 3.8em;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1099px) {
+  .lx27-hero__main {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .lx27-hero__pitch,
+  .lx27-hero__ctas,
+  .lx27-hero__meta {
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .lx27-hero__sub,
+  .lx27-hero__theme {
+    margin-left: 0;
+  }
+  .lx27-hero__photo::after {
+    background: linear-gradient(0deg, rgba(11, 26, 43, 0.95) 0%, rgba(11, 26, 43, 0.7) 60%, rgba(11, 26, 43, 0.55) 100%);
+  }
+  .lx27-audience__list li {
+    grid-template-columns: 40px 1fr;
+  }
+  .lx27-audience__list li > div {
+    grid-column: 2;
+  }
+  .lx27-procurement__list {
+    grid-template-columns: 1fr;
+  }
+  .lx27-procurement__list li,
+  .lx27-procurement__list li + li {
+    padding: 28px 0 32px;
+    border-left: 0;
+  }
+  .lx27-procurement__list li + li {
+    border-top: 1px solid var(--line-d);
+  }
+  .lx27-lot__price {
+    font-size: clamp(48px, 6vw, 64px);
+  }
+}
+
+/* Filtro de servidor (04/12): mensagem do "Não" no lugar do formulário. */
+.lx27-form__fora {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 16px;
   min-height: 240px;
 }
-.lpie-theme .lp3-form__fora p {
+.lx27-form__fora p {
   margin: 0;
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 700;
   line-height: 1.35;
+  color: var(--ink);
 }
-.lpie-theme .lp3-form__fora:focus {
+.lx27-form__fora:focus {
   outline: none;
+}
+
+/* ================= IMERSÃO EXECUTIVA (só desta rota) ================= */
+
+/* Hero: a logo da Imersão é um lockup largo (4695×322): a altura do lx27
+   (48–72 px) passaria de 1.000 px de largura. Aqui manda a largura. */
+.lx27-hero__logo {
+  width: min(100%, 520px);
+  height: auto;
+}
+.lx27-hero__photo {
+  margin: 0;
+}
+.lx27-hero__photo img {
+  object-position: 62% 30%;
+}
+/* Desktop: a professora está a ~58% da foto, atrás do texto da direita. A
+   imagem fica 35% mais larga que o hero e ancorada à direita, o que leva o
+   rosto para ~40% da largura, entre os dois blocos de texto. */
+@media (min-width: 800px) {
+  .lx27-hero__photo {
+    overflow: hidden;
+  }
+  .lx27-hero__photo img {
+    width: 135%;
+    max-width: none;
+    margin-left: -35%;
+    object-position: 50% 30%;
+  }
+}
+.lx27-hero__cap {
+  position: absolute;
+  right: var(--pad);
+  bottom: 12px;
+  z-index: 3;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute-d);
+}
+/* A chamada é uma frase, não uma data: menor que o h1 do LicitaExpo. */
+.lx27-hero__date {
+  font-size: clamp(44px, 5.2vw, 80px);
+}
+.lx27-hero__offer {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #03131c;
+  font: 700 16px / 1.35 var(--font);
+}
+
+/* Listas numeradas (Por que agora, trilhas, Na prática, O que recebe): as
+   colunas seguem o número de itens. */
+.lx27-points .lx27-challenge__list[data-n="2"],
+.lx27-points .lx27-challenge__list[data-n="4"] {
+  grid-template-columns: repeat(2, 1fr);
+}
+.lx27-points .lx27-challenge__list li.is-text p {
+  margin-top: 16px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.lx27-sec--navy.lx27-points .lx27-challenge__list li {
+  border-top-color: var(--line-d);
+}
+.lx27-sec--navy.lx27-points .lx27-challenge__list p {
+  color: #dde5ec;
+}
+.lx27-sec--navy.lx27-points .lx27-challenge__n {
+  color: var(--cyan-l);
+}
+.lx27-sec--paper.lx27-points .lx27-challenge__list li {
+  border-top-color: var(--ink);
+}
+
+/* O que é: um parágrafo largo, no peso do subtítulo. */
+.lx27-about__body {
+  margin-top: clamp(32px, 4vw, 56px);
+  max-width: 62ch;
+}
+.lx27-about__body p {
+  font: 600 clamp(20px, 1.8vw, 26px) / 1.5 var(--font);
+}
+
+/* Quatro momentos: carga horária no lugar do dia; tudo aberto. */
+.lx27-agenda__topics--one {
+  grid-template-columns: 1fr;
+}
+
+/* Para quem é: só os nomes, em duas colunas. */
+.lx27-audience__list--short {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(32px, 4vw, 64px);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.lx27-audience__list--short li {
+  grid-template-columns: 48px 1fr;
+  align-items: baseline;
+}
+
+/* Investimento: um card (a turma) e a condição ao lado. */
+.lx27-lots__grid--one {
+  grid-template-columns: 5fr 7fr;
+  border: 0;
+}
+.lx27-lots__grid--one .lx27-lot {
+  min-height: 320px;
+  border: 0;
+}
+.lx27-lots__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 28px;
+  padding: clamp(24px, 2.4vw, 36px);
+  border: 1px solid #bdb7aa;
+  border-left: 0;
+}
+.lx27-lot__price {
+  font-size: clamp(56px, 5.6vw, 96px);
+}
+
+/* Formulário sem foto: a coluna do texto alinha pelo topo do card. */
+.lx27-form__intro .lx27-h2 {
+  max-width: 14ch;
+}
+
+/* Rodapé: "Imersão Executiva" é mais longo que "LicitaExpo". */
+.lx27-footer__wordmark {
+  font-size: 11.5vw;
+}
+
+/* Retratos 4:5 (o recorte das fotos) também no celular, onde o lx27 usa 1:1. */
+.lx27-speaker__photo {
+  height: auto;
+}
+
+@media (max-width: 799px) {
+  .lx27-hero__logo {
+    width: min(100%, 360px);
+  }
+  .lx27-speaker__photo {
+    aspect-ratio: 4 / 5;
+  }
+  /* Barra fixa: preço em cima, plano embaixo, botão numa linha só. */
+  .lx27-bar .lx27-btn {
+    flex: none;
+    white-space: nowrap;
+  }
+  .lx27-bar span {
+    font-size: 13px;
+  }
+  .lx27-hero__date {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+  .lx27-hero__cap {
+    right: 16px;
+    bottom: 8px;
+  }
+  .lx27-hero__offer {
+    margin-top: 18px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+  .lx27-points .lx27-challenge__list[data-n] {
+    grid-template-columns: 1fr;
+  }
+  .lx27-audience__list--short {
+    grid-template-columns: 1fr;
+  }
+  .lx27-audience__list--short li {
+    grid-template-columns: 36px 1fr;
+    padding: 20px 0;
+  }
+  .lx27-lots__grid--one {
+    grid-template-columns: 1fr;
+  }
+  .lx27-lots__side {
+    border-left: 1px solid #bdb7aa;
+    border-top: 0;
+  }
+  .lx27-lots__side .lx27-btn {
+    width: 100%;
+  }
+  .lx27-lot__price {
+    font-size: clamp(48px, 14vw, 64px);
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1099px) {
+  .lx27-points .lx27-challenge__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
