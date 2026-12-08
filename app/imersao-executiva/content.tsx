@@ -30,6 +30,10 @@ import { FOOTER_COMPANY } from "@/lib/lp/empresa";
       Uma foto do Drive ("FOTOS AGOSTO 4"), só da professora, sem plateia:
       foto de sala cheia sugere curso presencial (Gustavo). Os cards dos
       professores mostram as iniciais até o Paulo mandar foto e bio.
+   7. 08/12/2026: fotos reais dos 4 professores nos cards (recorte 4:5 no rosto
+      e tronco, WebP até 800 px; a do Willian veio com 540×960 e não foi
+      ampliada). Alt "Nome, professor(a) da Imersão Executiva". Bio segue
+      pendente.
 
    Ficaram de fora (a página não tem): datas fixas, bios e fotos dos
    professores. Duas frases da página não cabem nos blocos do lp3 e saíram:
@@ -205,9 +209,9 @@ export const imersaoExecutivaContent: Lp3Content = {
     ],
   },
 
-  /* Corpo docente: a página só traz os nomes. Quando o Paulo mandar o material
-     (03/12), preencher `photoSrc` (/imersao-executiva/professores/<nome>.jpg,
-     4:5) e `bio` (2 linhas). */
+  /* Corpo docente: fotos de 08/12 (FONTES item 7) em
+     /imersao-executiva/professores/<nome>.webp, 4:5. A `bio` (2 linhas) segue
+     vazia até o Paulo mandar. */
   speakers: {
     // Sem eyebrow, o template mostra "Professores"; "Quem ensina" é o título
     // das outras LPs lp3 (FONTES item 4).
@@ -215,10 +219,30 @@ export const imersaoExecutivaContent: Lp3Content = {
     title: "Quem ensina",
     initialsFallback: true,
     items: [
-      { name: "Marcos Vinícius Henrique", bio: "" },
-      { name: "Willian Batista de Oliveira", bio: "" },
-      { name: "Rafael Costa Santos", bio: "" },
-      { name: "Gabriela Lira", bio: "" },
+      {
+        name: "Marcos Vinícius Henrique",
+        photoSrc: "/imersao-executiva/professores/marcos-vinicius-henrique.webp",
+        photoAlt: "Marcos Vinícius Henrique, professor da Imersão Executiva",
+        bio: "",
+      },
+      {
+        name: "Willian Batista de Oliveira",
+        photoSrc: "/imersao-executiva/professores/willian-batista-de-oliveira.webp",
+        photoAlt: "Willian Batista de Oliveira, professor da Imersão Executiva",
+        bio: "",
+      },
+      {
+        name: "Rafael Costa Santos",
+        photoSrc: "/imersao-executiva/professores/rafael-costa-santos.webp",
+        photoAlt: "Rafael Costa Santos, professor da Imersão Executiva",
+        bio: "",
+      },
+      {
+        name: "Gabriela Lira",
+        photoSrc: "/imersao-executiva/professores/gabriela-lira.webp",
+        photoAlt: "Gabriela Lira, professora da Imersão Executiva",
+        bio: "",
+      },
     ],
   },
 
