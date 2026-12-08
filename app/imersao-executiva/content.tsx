@@ -1,12 +1,17 @@
-import type { Lp3Content } from "@/components/lp3/types";
+import type { ReactNode } from "react";
 import { FOOTER_COMPANY } from "@/lib/lp/empresa";
 
-/* TODA a copy e todos os paths de imagem desta LP vivem aqui — os componentes
-   do template (components/lp3/) não têm texto próprio.
+/* TODA a copy e todos os paths de imagem desta LP vivem aqui.
 
    Imersão Executiva — capacitação in company, 100% ao vivo, 22 horas,
-   turma exclusiva do órgão (1 CNPJ). Rota /imersao-executiva, template lp3.
+   turma exclusiva do órgão (1 CNPJ). Rota /imersao-executiva.
    O Paulo faz o deploy.
+
+   LAYOUT (08/12/2026): o da /licitaexpo-2027 v2 — componentes próprios desta
+   rota (Hero, Sections, Speakers, Investment, Form, Footer, parts), copiados
+   dos de app/licitaexpo-2027 e adaptados; CSS em theme.css, cópia do da
+   /licitaexpo-2027 (prefixo lx27-, escopo .lx27) mais um bloco final só da
+   Imersão. Nada de components/lp3.
 
    FONTES (nada aqui é de autoria do agente, salvo o marcado AGENTE):
    1. Página institucional do Paulo, lida em 02/12/2026:
@@ -16,36 +21,44 @@ import { FOOTER_COMPANY } from "@/lib/lp/empresa";
       investimento, "Para quem é", perguntas frequentes e a chamada final.
    2. Gustavo, 02/12/2026: formulário igual ao das outras LPs, POST no
       lp-leads-unyflex com produto = "imersao-executiva", repassando as UTMs.
-   3. Certificado: a página diz "instituição certificada pelo MEC"; aqui vai
-      "credenciada", pela correção de 03/11/2026 que vale para todas as peças.
-      Pela mesma regra (reafirmada em 03/12/2026), a linha de fatos do hero diz
-      "certificado de instituição credenciada pelo MEC".
-   4. Consentimento (aviso-v1), rodapé e o título "Quem ensina" dos
-      professores: a base lp3 das outras LPs.
-   5. AGENTE: "Turma com até 10 participantes" como opção do campo "Plano de
-      interesse" (o template exige uma lista; é o nome do único plano da
-      página).
+   3. Certificado: texto padrão de 03/11/2026, "Certificado emitido pela
+      Faculdade Unypública, instituição credenciada pelo MEC", em todos os
+      lugares (pedido de 08/12/2026).
+   4. Consentimento (aviso-v2), rodapé e o título "Quem ensina" dos
+      professores: a base das outras LPs.
+   5. (08/12/2026) O campo "Plano de interesse" saiu do formulário.
    6. 03/12/2026: "100% ao vivo" no lugar de "100% online e ao vivo" (regra do
-      Bruno, já nos anúncios), inclusive na pergunta "É 100% ao vivo?".
+      Bruno, já nos anúncios), inclusive na pergunta "É 100% ao vivo?". A
+      palavra "online" não aparece na página (reafirmado em 08/12).
       Uma foto do Drive ("FOTOS AGOSTO 4"), só da professora, sem plateia:
-      foto de sala cheia sugere curso presencial (Gustavo). Os cards dos
-      professores mostram as iniciais até o Paulo mandar foto e bio.
-   7. 08/12/2026: fotos reais dos 4 professores nos cards (recorte 4:5 no rosto
-      e tronco, WebP até 800 px; a do Willian veio com 540×960 e não foi
+      foto de sala cheia sugere curso presencial (Gustavo).
+   7. 08/12/2026: fotos reais dos 4 professores (recorte 4:5 no rosto e
+      tronco, WebP até 800 px; a do Willian veio com 540×960 e não foi
       ampliada). Alt "Nome, professor(a) da Imersão Executiva". Bio segue
       pendente.
+   8. 08/12/2026 (pedido do layout novo):
+      - logo oficial da Imersão (SVG do Gustavo, sem alteração): a versão de
+        fundo escuro no topo, no lugar da logo do LicitaExpo; a logo Unyflex
+        fica na barra do topo e no rodapé, como na /licitaexpo-2027 (Gustavo
+        decidiu manter as duas, mesmo com o UNYFLEX dentro do lockup). A
+        versão de fundo claro fica em public/ para uso: o único fundo claro
+        com logo, o rodapé, é ciano, onde a metade ciano do símbolo some;
+        ali vai o nome em texto, como o "LicitaExpo".
+      - topo: sem "e da nova jornada" no subtítulo e sem 6x1/escala; selo
+        "15% de desconto com empenho ainda em 2026" junto do botão. O bloco
+        da jornada continua em "Por que agora".
+      - formulário: sem Município e sem Plano de interesse (ver Form.tsx).
+      - a foto da professora vai para o topo (WebP); a legenda dela vai junto.
 
-   Ficaram de fora (a página não tem): datas fixas, bios e fotos dos
-   professores. Duas frases da página não cabem nos blocos do lp3 e saíram:
-   "A hora de preparar a equipe é antes de os pedidos de reequilíbrio começarem
-   a chegar." e "Os pedidos de reequilíbrio vão chegar em 2027. A pergunta é se
-   a sua equipe vai estar preparada para analisar — ou se vai aceitar o valor
-   que a empresa pedir."
+   Ficaram de fora (a página não tem): datas fixas e bios dos professores.
+   Duas frases da página não cabem nos blocos e saíram: "A hora de preparar a
+   equipe é antes de os pedidos de reequilíbrio começarem a chegar." e "Os
+   pedidos de reequilíbrio vão chegar em 2027. A pergunta é se a sua equipe
+   vai estar preparada para analisar — ou se vai aceitar o valor que a
+   empresa pedir."
 
    02/12/2026 (Gustavo): a chave imersao-executiva está no n8n (ie6 e solução
-   5334698264, nas duas versões); o hero fica com fundo escuro, sem foto, para
-   não travar a publicação (o .lp3-hero__media está escondido em theme.css).
-   PENDENTE esvaziado.
+   5334698264, nas duas versões).
 
    PENDENTE (sem fonte; NÃO inventar). Enquanto a lista não estiver vazia, o
    build de produção FALHA de propósito. Para ver a página: npm run dev, ou
@@ -56,7 +69,7 @@ export const PENDENTE: string[] = [];
 export const SLUG = "imersao-executiva";
 export const TITULO = "Imersão Executiva";
 export const DESCRICAO =
-  "Uma turma exclusiva do seu órgão. Em 22h ao vivo, sua equipe revisa os contratos vigentes e sai com os modelos prontos para os pedidos de reequilíbrio da reforma tributária e da nova jornada.";
+  "Uma turma exclusiva do seu órgão. Em 22h ao vivo, sua equipe revisa os contratos vigentes e sai com os modelos prontos para os pedidos de reequilíbrio da reforma tributária.";
 
 // `typeof window`: este módulo também vai para o bundle do navegador, onde a
 // variável de preview não existe.
@@ -71,41 +84,161 @@ if (
   );
 }
 
+/* ---------- tipos (só desta rota) ---------- */
+
+export interface HeroContent {
+  badge: string;
+  /** Nome do produto: alt da logo. */
+  name: string;
+  logoSrc: string;
+  /** Chamada principal (h1). */
+  dates: string;
+  place: string;
+  subtitle: string;
+  /** Selo logo abaixo do subtítulo, junto do botão. */
+  offer: string;
+  facts: string[];
+  photo: { src: string; alt: string; caption: string };
+  ctaPrimary: { href: string; label: string };
+  ctaSecondary: { href: string; label: string };
+}
+
+export interface PointsContent {
+  id: string;
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  tone: "white" | "paper" | "navy";
+  /** Lista numerada (01, 02…) ou só com título. */
+  numbered?: boolean;
+  items: { title?: string; text: string }[];
+}
+
+export interface AboutContent {
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+}
+
+export interface MomentsContent {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  /** `result` = carga horária do momento ("2h"). */
+  items: { title: string; result: string; topics: string[] }[];
+}
+
+export interface SpeakersContent {
+  eyebrow: string;
+  title: string;
+  /** `photoWidth` = largura do arquivo: o retrato nunca passa dela (a foto
+   *  do Willian tem 389 px e não é ampliada). */
+  items: { name: string; photoSrc: string; photoAlt: string; photoWidth: number; bio: string }[];
+}
+
+export interface InvestmentContent {
+  eyebrow: string;
+  title: string;
+  plan: { name: string; price: string; sub: string };
+  note: string;
+  cta: { href: string; label: string };
+}
+
+export interface AudienceContent {
+  eyebrow: string;
+  title: string;
+  items: string[];
+}
+
+export interface FaqContent {
+  eyebrow: string;
+  title: string;
+  items: { q: string; a: string }[];
+}
+
+export interface FormContent {
+  eyebrow: string;
+  title: string;
+  formId: string;
+  produto: string;
+  paginaOrigem: string;
+  campaignFallback: string;
+  orgaoPlaceholder: string;
+  /** Filtro de servidor: rótulo do Sim/Não e mensagem para o "Não". */
+  servidor: { label: string; naoMessage: string };
+  submitLabel: string;
+  consent: { label: ReactNode; value: string; mode: "notice" };
+  thankYou: { url: string; withPii: false };
+}
+
+export interface FooterContent {
+  logoSrc: string;
+  logoAlt: string;
+  partners: { src: string; alt: string }[];
+  legal: { href: string; label: string }[];
+  social: { kind: "linkedin" | "instagram" | "youtube"; href: string }[];
+  copyright: string;
+  company: typeof FOOTER_COMPANY;
+}
+
+type ImersaoExecutivaContent = {
+  nav: { logoSrc: string; logoAlt: string };
+  hero: HeroContent;
+  problem: PointsContent;
+  about: AboutContent;
+  modules: MomentsContent;
+  procurement: PointsContent;
+  highlight: PointsContent;
+  outcomes: PointsContent;
+  speakers: SpeakersContent;
+  plans: InvestmentContent;
+  audience: AudienceContent;
+  form: FormContent;
+  faq: FaqContent;
+  footer: FooterContent;
+  stickyCta: { priceAnchor: string; sub: string; label: string; href: string };
+};
+
+/* ---------- textos ---------- */
+
 const CTA = "Solicitar proposta";
-const CERTIFICADO_22H = "22 horas · certificado único de instituição credenciada pelo MEC";
+const CERTIFICADO = "Certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC";
 const PLANO = "Turma com até 10 participantes";
+const PRECO = "R$ 14.990,00";
+const DESCONTO = "15% de desconto com empenho ainda em 2026";
 const PAGAMENTO =
   "Por empenho, à vista em até 30 dias após a emissão da nota, emitida pela UNYFLEX - UNYGOV. Com empenho ainda em 2026, há 15% de desconto.";
 
-export const imersaoExecutivaContent: Lp3Content = {
+export const imersaoExecutivaContent: ImersaoExecutivaContent = {
   nav: {
-    logoSrc: "/logo.png",
+    logoSrc: `/${SLUG}/logo-unyflex.png`, // o mesmo da /licitaexpo-2027
     logoAlt: "Unyflex",
-    cta: { href: "#inscricao", label: CTA },
   },
 
   hero: {
     badge: "Reforma tributária · CBS em 2027",
-    title: TITULO,
-    subtitle: DESCRICAO,
+    name: TITULO,
+    logoSrc: `/${SLUG}/logo-imersao-fundo-escuro.svg`,
     dates: "Turma exclusiva, nas suas datas",
     place: "100% ao vivo",
-    facts: [
-      "In company · 100% ao vivo",
-      "22 horas · certificado de instituição credenciada pelo MEC",
-      "Turma exclusiva · 1 CNPJ",
-    ],
-    bgSrc: "", // sem foto: fundo escuro (Gustavo, 02/12)
-    bgAlt: "",
+    subtitle: DESCRICAO,
+    offer: DESCONTO,
+    facts: ["In company · 100% ao vivo", `22 horas · ${CERTIFICADO}`, "Turma exclusiva · 1 CNPJ"],
+    photo: {
+      src: `/${SLUG}/fotos/professora.webp`,
+      alt: "Professora falando durante uma aula",
+      caption: "Gabriela Lira, professora da Imersão",
+    },
     ctaPrimary: { href: "#inscricao", label: CTA },
-    ctaSecondary: { href: "#planos", label: "Ver investimento" },
+    ctaSecondary: { href: "#investimento", label: "Ver investimento" },
   },
 
   problem: {
     id: "por-que-agora",
     eyebrow: "Por que agora",
     title: "Duas mudanças já aprovadas mexem nos contratos do seu órgão",
-    tone: "elevated",
+    tone: "white",
+    numbered: true,
     items: [
       {
         title: "Reforma tributária: a CBS entra em vigor em 2027",
@@ -124,19 +257,12 @@ export const imersaoExecutivaContent: Lp3Content = {
     paragraphs: [
       "Não é curso aberto sobre a regra geral. Os professores trabalham os contratos vigentes do próprio órgão e a equipe sai com planilhas revisadas e modelos prontos. Turma exclusiva, nas suas datas e horários.",
     ],
-    photo: {
-      src: `/${SLUG}/fotos/professora.jpg`,
-      alt: "Professora falando durante uma aula",
-      width: 1200,
-      height: 800,
-      caption: "Gabriela Lira, professora da Imersão",
-    },
   },
 
   modules: {
     eyebrow: "Como funciona",
     title: "Os quatro momentos da jornada",
-    lead: `Carga horária total por participante: ${CERTIFICADO_22H}.`,
+    lead: `Carga horária total por participante: 22 horas. ${CERTIFICADO}.`,
     items: [
       {
         title: "Conhecer",
@@ -165,7 +291,8 @@ export const imersaoExecutivaContent: Lp3Content = {
     id: "trilhas",
     eyebrow: "Quem colocar na turma",
     title: "Três trilhas, uma turma só do órgão",
-    tone: "paper",
+    tone: "white",
+    numbered: true,
     items: [
       {
         title: "Governança e conformidade",
@@ -183,14 +310,19 @@ export const imersaoExecutivaContent: Lp3Content = {
   },
 
   highlight: {
+    id: "na-pratica",
     eyebrow: "Na prática",
     title: "Um contrato de limpeza terceirizada",
     lead: "Um pedido de reequilíbrio passa por várias áreas — e todas precisam falar a mesma língua.",
+    tone: "paper",
+    numbered: true,
     items: [
-      "A Fiscalização reúne as informações sobre escalas e execução do serviço.",
-      "Finanças e Contabilidade conferem os efeitos na planilha de custos.",
-      "O Jurídico e o Controle Interno avaliam a documentação e a instrução do pedido.",
-      "Na oficina, as áreas trabalham juntas os instrumentos que vão orientar a análise e o encaminhamento do caso.",
+      { text: "A Fiscalização reúne as informações sobre escalas e execução do serviço." },
+      { text: "Finanças e Contabilidade conferem os efeitos na planilha de custos." },
+      { text: "O Jurídico e o Controle Interno avaliam a documentação e a instrução do pedido." },
+      {
+        text: "Na oficina, as áreas trabalham juntas os instrumentos que vão orientar a análise e o encaminhamento do caso.",
+      },
     ],
   },
 
@@ -198,9 +330,9 @@ export const imersaoExecutivaContent: Lp3Content = {
     id: "o-que-recebe",
     eyebrow: "O que está incluso",
     title: "O que o órgão recebe",
-    tone: "dark",
+    tone: "navy",
     items: [
-      { title: "Certificado único de 22h", text: "De instituição credenciada pelo MEC." },
+      { title: "Certificado único de 22h", text: `${CERTIFICADO}.` },
       { title: "Aulas gravadas", text: "Pelo Google Meet, com 1 ano de acesso." },
       { title: "Materiais em Word, Excel e PDF", text: "Checklists, protocolos e modelos de fiscalização." },
       { title: "90 dias de apoio", text: "Por WhatsApp e e-mail, para dúvidas na aplicação." },
@@ -210,40 +342,49 @@ export const imersaoExecutivaContent: Lp3Content = {
   },
 
   /* Corpo docente: fotos de 08/12 (FONTES item 7) em
-     /imersao-executiva/professores/<nome>.webp, 4:5. A `bio` (2 linhas) segue
-     vazia até o Paulo mandar. */
+     /imersao-executiva/professores/<nome>.webp, 4:5. A `bio` segue vazia até
+     o Paulo mandar (sem bio, o card não mostra a linha). */
   speakers: {
-    // Sem eyebrow, o template mostra "Professores"; "Quem ensina" é o título
-    // das outras LPs lp3 (FONTES item 4).
     eyebrow: "Corpo docente",
     title: "Quem ensina",
-    initialsFallback: true,
     items: [
       {
         name: "Marcos Vinícius Henrique",
-        photoSrc: "/imersao-executiva/professores/marcos-vinicius-henrique.webp",
+        photoSrc: `/${SLUG}/professores/marcos-vinicius-henrique.webp`,
+        photoWidth: 800,
         photoAlt: "Marcos Vinícius Henrique, professor da Imersão Executiva",
         bio: "",
       },
       {
         name: "Willian Batista de Oliveira",
-        photoSrc: "/imersao-executiva/professores/willian-batista-de-oliveira.webp",
+        photoSrc: `/${SLUG}/professores/willian-batista-de-oliveira.webp`,
+        photoWidth: 389,
         photoAlt: "Willian Batista de Oliveira, professor da Imersão Executiva",
         bio: "",
       },
       {
         name: "Rafael Costa Santos",
-        photoSrc: "/imersao-executiva/professores/rafael-costa-santos.webp",
+        photoSrc: `/${SLUG}/professores/rafael-costa-santos.webp`,
+        photoWidth: 800,
         photoAlt: "Rafael Costa Santos, professor da Imersão Executiva",
         bio: "",
       },
       {
         name: "Gabriela Lira",
-        photoSrc: "/imersao-executiva/professores/gabriela-lira.webp",
+        photoSrc: `/${SLUG}/professores/gabriela-lira.webp`,
+        photoWidth: 800,
         photoAlt: "Gabriela Lira, professora da Imersão Executiva",
         bio: "",
       },
     ],
+  },
+
+  plans: {
+    eyebrow: "Investimento",
+    title: "O preço é por turma, não por pessoa",
+    plan: { name: PLANO, price: PRECO, sub: "1 CNPJ por turma" },
+    note: PAGAMENTO,
+    cta: { href: "#inscricao", label: CTA },
   },
 
   audience: {
@@ -259,21 +400,6 @@ export const imersaoExecutivaContent: Lp3Content = {
     ],
   },
 
-  plans: {
-    eyebrow: "Investimento",
-    title: "O preço é por turma, não por pessoa",
-    items: [
-      {
-        name: PLANO,
-        price: "R$ 14.990,00",
-        sub: "1 CNPJ por turma",
-        features: [],
-        ctaLabel: CTA,
-      },
-    ],
-    paymentNote: PAGAMENTO,
-  },
-
   form: {
     eyebrow: "Turma exclusiva do seu órgão",
     title: "Traga os contratos do seu órgão para uma imersão exclusiva.",
@@ -281,7 +407,7 @@ export const imersaoExecutivaContent: Lp3Content = {
     produto: SLUG,
     paginaOrigem: SLUG,
     campaignFallback: SLUG,
-    planOptions: [PLANO],
+    orgaoPlaceholder: "Prefeitura, Câmara...", // o da /licitaexpo-2027
     servidor: {
       label: "Você trabalha em prefeitura, câmara ou outro órgão público?",
       naoMessage: "Esta proposta é para órgãos públicos. Obrigado pelo interesse!",
@@ -310,7 +436,7 @@ export const imersaoExecutivaContent: Lp3Content = {
     items: [
       {
         q: "É curso ou consultoria?",
-        a: "É uma capacitação in company com consultoria aplicada aos contratos do próprio órgão, com certificado de 22h de instituição credenciada pelo MEC. Os professores trabalham os seus contratos e planilhas — não a regra geral.",
+        a: `É uma capacitação in company com consultoria aplicada aos contratos do próprio órgão, com certificado de 22h. ${CERTIFICADO}. Os professores trabalham os seus contratos e planilhas — não a regra geral.`,
       },
       {
         q: "Precisa de quantos participantes?",
@@ -335,7 +461,6 @@ export const imersaoExecutivaContent: Lp3Content = {
   footer: {
     logoSrc: `/${SLUG}/logo-escura.png`,
     logoAlt: "Unyflex",
-    partnersLabel: "Certificação",
     partners: [{ src: `/${SLUG}/faculdade-unypublica.png`, alt: "Faculdade Unypública" }],
     legal: [{ href: "https://unyflex.com.br/lgpd", label: "Política de privacidade" }],
     social: [
@@ -347,8 +472,11 @@ export const imersaoExecutivaContent: Lp3Content = {
     company: FOOTER_COMPANY,
   },
 
+  // Barra fixa: o preço e o plano da turma (os textos da barra da versão lp3,
+  // "Turma com até 10 participantes: R$ 14.990,00", em duas linhas).
   stickyCta: {
-    priceAnchor: `${PLANO}: R$ 14.990,00`,
+    priceAnchor: PRECO,
+    sub: PLANO,
     label: CTA,
     href: "#inscricao",
   },

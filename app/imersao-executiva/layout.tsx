@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import "../lp3.css";
 import "./theme.css";
-import { DESCRICAO, SLUG, TITULO } from "./content";
+import { DESCRICAO, SLUG, TITULO, imersaoExecutivaContent } from "./content";
 
 /* Imersão Executiva — capacitação in company, 100% ao vivo (rota
-   /imersao-executiva). Template lp3 com o ciano das LPs de contratos
-   (theme.css). Sem JSON-LD de evento: a turma não tem data fixa. */
+   /imersao-executiva). Desde 08/12/2026 no layout da /licitaexpo-2027 v2:
+   CSS próprio da rota (theme.css, escopo .lx27), sem lp3.css. Montserrat do
+   root layout. Sem JSON-LD de evento: a turma não tem data fixa. */
 
 const PAGE_TITLE = `${TITULO} | Unyflex`;
 
@@ -31,9 +31,17 @@ export const metadata: Metadata = {
   },
 };
 
+/* Movimento ao rolar (o mesmo da /licitaexpo-2027): liga ANTES do primeiro
+   paint, só sem "reduzir movimento" e sem ?print. Se o JS da página não subir
+   em 3 s, desliga e mostra tudo. */
+const MOTION_BOOT = `(function(){try{var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]print\\b/.test(location.search))return;d.classList.add("lx27-motion");setTimeout(function(){if(!d.hasAttribute("data-reveal-ready"))d.classList.remove("lx27-motion")},3000)}catch(e){}})();`;
+
 export default function ImersaoExecutivaLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      {/* A foto do topo é o maior elemento acima da dobra no desktop. */}
+      <link rel="preload" as="image" href={imersaoExecutivaContent.hero.photo.src} fetchPriority="high" />
+      <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
       {/* id único por rota: next/script deduplica silenciosamente por id. */}
       <Script id="meta-pixel-imersao-executiva" strategy="afterInteractive">{`
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -43,8 +51,8 @@ export default function ImersaoExecutivaLayout({ children }: { children: React.R
         document,'script','https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '1168799437651546');
       `}</Script>
-      {/* .lpie-theme: o accent ciano da LP (theme.css) vale só sob este wrapper. */}
-      <div className="lpie-theme">{children}</div>
+      {/* .lx27: todo o CSS desta rota (theme.css) vale só sob este wrapper. */}
+      <div className="lx27">{children}</div>
     </>
   );
 }
