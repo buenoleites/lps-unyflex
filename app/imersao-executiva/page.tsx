@@ -10,12 +10,12 @@ import Form from "./Form";
 import Hero from "./Hero";
 import Investment from "./Investment";
 import { useReveal } from "./parts";
-import { About, Audience, Faq, Moments, Points } from "./Sections";
+import { About, Audience, Faq, Gallery, Moments, Points } from "./Sections";
 import Speakers from "./Speakers";
 
 /* Imersão Executiva no layout da /licitaexpo-2027 v2 (08/12/2026). Ordem da
    página institucional, a mesma da versão lp3: topo → por que agora → o que é
-   → os quatro momentos → trilhas → na prática → o que o órgão recebe → corpo
+   → por que a Imersão → nossas turmas (09/12) → os quatro momentos → trilhas → na prática → o que o órgão recebe → corpo
    docente → investimento → para quem é → proposta (formulário) → perguntas →
    rodapé. Todo botão leva a #inscricao (ou a #investimento), nunca ao
    WhatsApp. */
@@ -63,6 +63,8 @@ export default function ImersaoExecutivaPage() {
         <Hero content={content.hero} topLogo={{ src: content.nav.logoSrc, alt: content.nav.logoAlt }} />
         <Points content={content.problem} />
         <About content={content.about} />
+        <Points content={content.why} />
+        <Gallery content={content.gallery} />
         <Moments content={content.modules} />
         <Points content={content.procurement} />
         <Points content={content.highlight} />

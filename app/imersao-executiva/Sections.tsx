@@ -1,4 +1,5 @@
-import type { AboutContent, AudienceContent, FaqContent, MomentsContent, PointsContent } from "./content";
+/* eslint-disable @next/next/no-img-element */
+import type { AboutContent, AudienceContent, FaqContent, GalleryContent, MomentsContent, PointsContent } from "./content";
 import { SectionHead } from "./parts";
 
 /* Seções de texto, no visual da /licitaexpo-2027 (08/12/2026). Toda a copy
@@ -90,21 +91,37 @@ export function Moments({ content }: { content: MomentsContent }) {
   );
 }
 
+/** Faixa de fotos de turmas (09/12/2026): 4 fotos, 2×2 no celular. */
+export function Gallery({ content }: { content: GalleryContent }) {
+  return (
+    <section className="lx27-sec lx27-sec--paper lx27-gallery" aria-labelledby="turmas-title" id="turmas">
+      <div className="lx27-wrap">
+        <SectionHead id="turmas-title" eyebrow={content.eyebrow} title={content.title} lead={content.lead} />
+        <ul className="lx27-gallery__grid">
+          {content.items.map((it) => (
+            <li key={it.src} data-reveal>
+              <img src={it.src} alt={it.alt} width={it.width} height={it.height} loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function Audience({ content }: { content: AudienceContent }) {
   return (
     <section className="lx27-sec lx27-sec--paper lx27-audience" aria-labelledby="para-quem-title" id="para-quem">
       <div className="lx27-wrap">
         <SectionHead id="para-quem-title" eyebrow={content.eyebrow} title={content.title} />
-        <ol className="lx27-audience__list lx27-audience__list--short">
-          {content.items.map((label, i) => (
+        {/* Sem a numeração 01, 02… (pedido do Gustavo, 09/12/2026). */}
+        <ul className="lx27-audience__list lx27-audience__list--short lx27-audience__list--plain">
+          {content.items.map((label) => (
             <li key={label} data-reveal>
-              <span className="lx27-index" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <h3 className="lx27-audience__label">{label}</h3>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

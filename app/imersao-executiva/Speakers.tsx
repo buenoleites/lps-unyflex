@@ -72,6 +72,7 @@ export default function Speakers({ content }: { content: SpeakersContent }) {
                 <h3 className="lx27-speaker__name" id={`prof-${slugify(s.name)}-name`}>
                   {s.name}
                 </h3>
+                {s.role ? <p className="lx27-speaker__role">{s.role}</p> : null}
                 {s.bio ? <p className="lx27-speaker__bio">{s.bio}</p> : null}
               </div>
             </article>
