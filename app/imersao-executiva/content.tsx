@@ -50,6 +50,23 @@ import { FOOTER_COMPANY } from "@/lib/lp/empresa";
       - formulário: sem Município e sem Plano de interesse (ver Form.tsx).
       - a foto da professora vai para o topo (WebP); a legenda dela vai junto.
 
+   9. 09/12/2026 (Gustavo, revisão da LP):
+      - topo: foto de turma em sala no lugar da professora (galeria 2026 do
+        site, unyflex.com.br/galeria/2026, álbum 470); chamada com o gancho do
+        AD4 ("Quem do seu órgão vai conferir...") e o público nomeado no
+        subtítulo.
+      - mais fotos: faixa "Nossas turmas" com 4 fotos da galeria 2026
+        (álbuns 470, 482 e 483). Uso de imagem coberto pelo contrato dos
+        alunos.
+      - seção nova "Por que a Imersão": o que um curso aberto não entrega
+        (estudo de concorrentes de 09/12: 9+ anunciantes de reforma
+        tributária nos contratos; nenhum nome de concorrente na página).
+      - professores: cargo e bio resumidos do "Currículo completo" de
+        unyflex.com.br/professores (lido em 09/12).
+      - preço por servidor (pedido do Bruno): POR_SERVIDOR, valor confirmado
+        pelo Gustavo.
+      - "Para quem é" sem a numeração 01, 02...
+
    Ficaram de fora (a página não tem): datas fixas e bios dos professores.
    Duas frases da página não cabem nos blocos e saíram: "A hora de preparar a
    equipe é antes de os pedidos de reequilíbrio começarem a chegar." e "Os
@@ -69,7 +86,7 @@ export const PENDENTE: string[] = [];
 export const SLUG = "imersao-executiva";
 export const TITULO = "Imersão Executiva";
 export const DESCRICAO =
-  "Uma turma exclusiva do seu órgão. Em 22h ao vivo, sua equipe revisa os contratos vigentes e sai com os modelos prontos para os pedidos de reequilíbrio da reforma tributária.";
+  "Para prefeituras, câmaras e autarquias: em 22 h ao vivo, até 10 servidores do seu órgão revisam com os professores os contratos vigentes e saem com os modelos prontos para os pedidos de reequilíbrio da reforma tributária.";
 
 // `typeof window`: este módulo também vai para o bundle do navegador, onde a
 // variável de preview não existe.
@@ -133,7 +150,15 @@ export interface SpeakersContent {
   title: string;
   /** `photoWidth` = largura do arquivo: o retrato nunca passa dela (a foto
    *  do Willian tem 389 px e não é ampliada). */
-  items: { name: string; photoSrc: string; photoAlt: string; photoWidth: number; bio: string }[];
+  items: {
+    name: string;
+    /** Cargo atual, uma linha. */
+    role: string;
+    photoSrc: string;
+    photoAlt: string;
+    photoWidth: number;
+    bio: string;
+  }[];
 }
 
 export interface InvestmentContent {
@@ -142,6 +167,13 @@ export interface InvestmentContent {
   plan: { name: string; price: string; sub: string };
   note: string;
   cta: { href: string; label: string };
+}
+
+export interface GalleryContent {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  items: { src: string; alt: string; width: number; height: number }[];
 }
 
 export interface AudienceContent {
@@ -186,6 +218,8 @@ type ImersaoExecutivaContent = {
   hero: HeroContent;
   problem: PointsContent;
   about: AboutContent;
+  why: PointsContent;
+  gallery: GalleryContent;
   modules: MomentsContent;
   procurement: PointsContent;
   highlight: PointsContent;
@@ -205,6 +239,9 @@ const CTA = "Solicitar proposta";
 const CERTIFICADO = "Certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC";
 const PLANO = "Turma com até 10 participantes";
 const PRECO = "R$ 14.990,00";
+/** Preço por servidor numa turma cheia (10). Pedido do Bruno, 09/12/2026;
+ *  valor confirmado pelo Gustavo. */
+const POR_SERVIDOR = "R$ 1.499";
 const DESCONTO = "15% de desconto com empenho ainda em 2026";
 const PAGAMENTO =
   "Por empenho, à vista em até 30 dias após a emissão da nota, emitida pela UNYFLEX - UNYGOV. Com empenho ainda em 2026, há 15% de desconto.";
@@ -219,15 +256,20 @@ export const imersaoExecutivaContent: ImersaoExecutivaContent = {
     badge: "Reforma tributária · CBS em 2027",
     name: TITULO,
     logoSrc: `/${SLUG}/logo-imersao-fundo-escuro.svg`,
-    dates: "Turma exclusiva, nas suas datas",
+    dates: "Quem do seu órgão vai conferir os pedidos de reequilíbrio da CBS?",
     place: "100% ao vivo",
     subtitle: DESCRICAO,
     offer: DESCONTO,
-    facts: ["In company · 100% ao vivo", `22 horas · ${CERTIFICADO}`, "Turma exclusiva · 1 CNPJ"],
+    facts: [
+      "Turma exclusiva · até 10 servidores · 100% ao vivo",
+      `22 horas · ${CERTIFICADO}`,
+      `${POR_SERVIDOR} por servidor`,
+    ],
     photo: {
-      src: `/${SLUG}/fotos/professora.webp`,
-      alt: "Professora falando durante uma aula",
-      caption: "Gabriela Lira, professora da Imersão",
+      src: `/${SLUG}/fotos/turma-em-aula.webp`,
+      alt: "Professor apresenta para uma turma de servidores sentados às mesas",
+      // Sem legenda: na faixa de baixo do topo ela colidia com os selos.
+      caption: "",
     },
     ctaPrimary: { href: "#inscricao", label: CTA },
     ctaSecondary: { href: "#investimento", label: "Ver investimento" },
@@ -256,6 +298,63 @@ export const imersaoExecutivaContent: ImersaoExecutivaContent = {
     title: "Uma capacitação in company com consultoria aplicada aos seus contratos",
     paragraphs: [
       "Não é curso aberto sobre a regra geral. Os professores trabalham os contratos vigentes do próprio órgão e a equipe sai com planilhas revisadas e modelos prontos. Turma exclusiva, nas suas datas e horários.",
+    ],
+  },
+
+  why: {
+    id: "por-que",
+    eyebrow: "Por que a Imersão",
+    title: "O que um curso aberto não entrega",
+    tone: "white",
+    items: [
+      {
+        title: "Os contratos do seu órgão na mesa",
+        text: "Nada de caso genérico: os professores analisam com a equipe as planilhas e os contratos vigentes do próprio órgão.",
+      },
+      {
+        title: "Professores que vivem o setor público",
+        text: "Procurador-chefe da PGE-PR, auditor fiscal de tributos da Prefeitura de Curitiba, analista de finanças e parecerista em licitações.",
+      },
+      {
+        title: "Todas as áreas na mesma turma",
+        text: "Governança, Finanças e Contratações aprendem juntas, porque o pedido de reequilíbrio passa pelas três.",
+      },
+      {
+        title: `${POR_SERVIDOR} por servidor`,
+        text: `Turma de até 10 servidores por ${PRECO}, com 22 horas e 90 dias de apoio. ${CERTIFICADO}.`,
+      },
+    ],
+  },
+
+  gallery: {
+    eyebrow: "Nossas turmas",
+    title: "Servidores em sala, com professores do setor público",
+    lead: "Turmas da Unyflex em 2026.",
+    items: [
+      {
+        src: `/${SLUG}/fotos/servidores-atentos.webp`,
+        alt: "Servidoras acompanham a aula sentadas às mesas",
+        width: 1000,
+        height: 750,
+      },
+      {
+        src: `/${SLUG}/fotos/professor-em-sala.webp`,
+        alt: "Professor apresenta gráfico na tela para a turma",
+        width: 1000,
+        height: 750,
+      },
+      {
+        src: `/${SLUG}/fotos/turma-mesa.webp`,
+        alt: "Turma pequena em mesa em U, com o professor de pé",
+        width: 1000,
+        height: 567,
+      },
+      {
+        src: `/${SLUG}/fotos/turma-reunida.webp`,
+        alt: "Turma reunida em frente à tela ao fim da aula",
+        width: 1000,
+        height: 750,
+      },
     ],
   },
 
@@ -342,47 +441,51 @@ export const imersaoExecutivaContent: ImersaoExecutivaContent = {
   },
 
   /* Corpo docente: fotos de 08/12 (FONTES item 7) em
-     /imersao-executiva/professores/<nome>.webp, 4:5. A `bio` segue vazia até
-     o Paulo mandar (sem bio, o card não mostra a linha). */
+     /imersao-executiva/professores/<nome>.webp, 4:5. Cargo e bio (09/12):
+     resumo do "Currículo completo" de cada um em unyflex.com.br/professores. */
   speakers: {
     eyebrow: "Corpo docente",
     title: "Quem ensina",
     items: [
       {
         name: "Marcos Vinícius Henrique",
+        role: "Analista de Finanças da Fundação de Ação Social de Curitiba",
         photoSrc: `/${SLUG}/professores/marcos-vinicius-henrique.webp`,
         photoWidth: 800,
         photoAlt: "Marcos Vinícius Henrique, professor da Imersão Executiva",
-        bio: "",
+        bio: "Mestre em Desenvolvimento Econômico pela UFPR e especialista em Licitações e Contratos. Atua em contratos e orçamento, com ampla experiência em fiscalização de contratos e capacitação de servidores.",
       },
       {
         name: "Willian Batista de Oliveira",
+        role: "Auditor Fiscal de Tributos Municipais na Prefeitura de Curitiba",
         photoSrc: `/${SLUG}/professores/willian-batista-de-oliveira.webp`,
         photoWidth: 389,
         photoAlt: "Willian Batista de Oliveira, professor da Imersão Executiva",
-        bio: "",
+        bio: "Gerente de Fiscalização do Departamento de Rendas Mobiliárias (ISS), membro do Conselho Municipal de Contribuintes e suplente na Câmara Técnica Permanente da ABRASF.",
       },
       {
         name: "Rafael Costa Santos",
+        role: "Procurador-Chefe na Procuradoria-Geral do Estado do Paraná",
         photoSrc: `/${SLUG}/professores/rafael-costa-santos.webp`,
         photoWidth: 800,
         photoAlt: "Rafael Costa Santos, professor da Imersão Executiva",
-        bio: "",
+        bio: "Chefia a Procuradoria Consultiva de Obras e Serviços de Engenharia. Doutorando e Mestre em Direito pela UFPR, presidiu os grupos que elaboraram o regulamento paranaense da Lei 14.133/2021 para obras e serviços de engenharia.",
       },
       {
         name: "Gabriela Lira",
+        role: "Consultora jurídica e parecerista",
         photoSrc: `/${SLUG}/professores/gabriela-lira.webp`,
         photoWidth: 800,
         photoAlt: "Gabriela Lira, professora da Imersão Executiva",
-        bio: "",
+        bio: "Mestre em Governança e Planejamento Público pela UTFPR e especialista em Direito Constitucional e Tributário, com experiência em licitações, contratos e como Procuradora do Estado do Acre.",
       },
     ],
   },
 
   plans: {
     eyebrow: "Investimento",
-    title: "O preço é por turma, não por pessoa",
-    plan: { name: PLANO, price: PRECO, sub: "1 CNPJ por turma" },
+    title: `${POR_SERVIDOR} por servidor, numa turma só do seu órgão`,
+    plan: { name: PLANO, price: PRECO, sub: `1 CNPJ por turma · ${POR_SERVIDOR} por servidor` },
     note: PAGAMENTO,
     cta: { href: "#inscricao", label: CTA },
   },
@@ -472,11 +575,10 @@ export const imersaoExecutivaContent: ImersaoExecutivaContent = {
     company: FOOTER_COMPANY,
   },
 
-  // Barra fixa: o preço e o plano da turma (os textos da barra da versão lp3,
-  // "Turma com até 10 participantes: R$ 14.990,00", em duas linhas).
+  // Barra fixa: o preço por servidor (pedido do Bruno, 09/12) e a turma.
   stickyCta: {
-    priceAnchor: PRECO,
-    sub: PLANO,
+    priceAnchor: `${POR_SERVIDOR} por servidor`,
+    sub: `Turma de até 10: ${PRECO}`,
     label: CTA,
     href: "#inscricao",
   },

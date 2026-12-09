@@ -12,7 +12,7 @@ export default function Hero({ content, topLogo }: { content: HeroContent; topLo
     <section className="lx27-hero" aria-labelledby="hero-title" id="topo">
       <figure className="lx27-hero__photo">
         <img src={content.photo.src} alt={content.photo.alt} width={1200} height={800} fetchPriority="high" />
-        <figcaption className="lx27-hero__cap">{content.photo.caption}</figcaption>
+        {content.photo.caption ? <figcaption className="lx27-hero__cap">{content.photo.caption}</figcaption> : null}
       </figure>
 
       <div className="lx27-wrap lx27-hero__top">

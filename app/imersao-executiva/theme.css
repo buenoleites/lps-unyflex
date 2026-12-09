@@ -1751,3 +1751,64 @@ details[open] > summary .lx27-plus::after {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ================= Revisão de 09/12/2026 ================= */
+
+/* Topo: a chamada agora é uma pergunta longa; a foto é de turma em sala. */
+.lx27-hero__date {
+  font-size: clamp(36px, 3.6vw, 60px);
+  line-height: 1.08;
+}
+.lx27-hero__photo img {
+  object-position: 50% 40%;
+}
+@media (min-width: 800px) {
+  .lx27-hero__photo img {
+    width: 100%;
+    margin-left: 0;
+    object-position: 50% 40%;
+  }
+}
+
+/* Para quem é: sem a numeração. */
+.lx27-audience__list--plain {
+  list-style: none;
+  padding: 0;
+}
+.lx27-audience__list--plain li {
+  grid-template-columns: 1fr;
+}
+
+/* Professores: cargo logo abaixo do nome. */
+.lx27-speaker__role {
+  margin: 8px 0 0;
+  font: 700 16px / 1.4 var(--font);
+  color: var(--cyan-d, #0077a8);
+}
+
+/* Nossas turmas: 4 fotos lado a lado; 2×2 no celular. */
+.lx27-gallery__grid {
+  list-style: none;
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.lx27-gallery__grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+@media (max-width: 799px) {
+  .lx27-hero__date {
+    font-size: clamp(30px, 8.4vw, 42px);
+  }
+  .lx27-gallery__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}
