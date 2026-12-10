@@ -310,7 +310,7 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     place: "Presencial em Curitiba",
     subtitle:
       "Reforma Tributária nos contratos, fase interna, SICX e fiscalização, com oficinas práticas. Para quem autoriza a despesa, documentos de apoio à contratação.",
-    facts: ["4 dias", "6 professores", CERTIFICADO],
+    facts: ["4 dias", "5 professores", CERTIFICADO],
     bgSrc: `/${SLUG}/hero-nov26.webp`,
     bgAlt: "Professor de costas, ao microfone, diante da turma sentada nas mesas da LicitaExpo de novembro de 2026",
     ctaPrimary: { href: "#inscricao", label: "Receber proposta" },
@@ -494,7 +494,7 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
   // FONTES itens 4 e 5. Fotos: pasta do Drive de 03/12, um arquivo por nome.
   speakers: {
     eyebrow: "Professores",
-    title: "6 professores. Do pregão à advocacia pública.",
+    title: "5 professores. Do pregão à advocacia pública.",
     lead: "Para quem participa, a experiência de quem atua com contratações públicas. Para quem autoriza, currículos para consultar ao analisar a contratação.",
     items: [
       {
@@ -511,13 +511,6 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
         photoSrc: `/${SLUG}/prof-raphael-icaro.jpg`,
         institution: "Executivo e consultor sênior em contratações públicas",
         bio: "Graduado em Gestão Pública, com 20 anos de atuação. Histórico de mais de R$\u00a01\u00a0bilhão em faturamento suportado em projetos de licitações públicas. Professor e mentor em pós-graduação (UNYBOSS e UNEED), com mais de 5.000 alunos capacitados em todo o Brasil.",
-      },
-      {
-        highlight: "Pregoeira por 9 anos",
-        name: "Nadia Aparecida Dall Agnol",
-        photoSrc: `/${SLUG}/prof-nadia-dall-agnol.jpg`,
-        institution: "Consultora na área de Compras Públicas no SEBRAE/PR",
-        bio: "Pregoeira por 9 anos, especialista em Direito Administrativo e Municipal, com tópicos especiais em licitações compliance e eleitoral pela Universidade Paranaense – UNIPAR. Membro e coordenadora do Subcomitê Seleção do Fornecedor da Rede Governança Brasil – RGB. Coautora da obra \"A Nova Lei de Licitações e Contratos: Onde estamos? E para onde vamos?\" (CONSULTRE, 2021).",
       },
       {
         // NÃO citar o TCE-PR neste card (FONTES item 5).
@@ -638,7 +631,7 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     eyebrow: "Proposta",
     title: "Participe. Ou leve a proposta para quem autoriza.",
     // Dois parágrafos: o theme.css respeita a quebra de linha (pre-line).
-    meta: `São 4 dias presenciais, 6 professores e certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC. Para o órgão, proposta e documentos de apoio à contratação.\n\n${DATAS} · presencial em Curitiba`,
+    meta: `São 4 dias presenciais, 5 professores e certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC. Para o órgão, proposta e documentos de apoio à contratação.\n\n${DATAS} · presencial em Curitiba`,
     steps: {
       title: "Como funciona",
       items: [
