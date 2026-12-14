@@ -38,7 +38,7 @@ export default function Footer({ content, wordmark }: { content: FooterContent; 
               </li>
             ))}
           </ul>
-          <p className="lx27-footer__copy">{content.copyright}</p>
+          <p className="lx27-footer__copy" data-virada>{content.copyright}</p>
         </div>
       </div>
       <p className="lx27-footer__wordmark" aria-hidden="true">
