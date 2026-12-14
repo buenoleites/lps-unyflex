@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Matrícula na graduação · Unyflex + Faculdade Unypública</title>
+<!--
+  /graduacao-matricula: formulario INTERNO de matricula (14/12/2026). O link e
+  enviado pela equipe; nao linkar de nenhuma pagina.
+  Recebe CPF, RG e filiacao. Por isso: SEM Pixel nem qualquer script de terceiros,
+  nada em localStorage/sessionStorage, nada na URL, e NUNCA apontar para o webhook
+  das LPs (lib/lp/lead.ts), que cria lead no OMIE.
+  Visual e assets: os de /graduacao-gestao-publica.
+-->
+<style>
+@font-face{font-family:"Montserrat";src:url(/graduacao-gestao-publica/assets/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";src:url(/graduacao-gestao-publica/assets/montserrat-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+:root{--navy:#0b1a2b;--cyan:#00aeef;--cyan-d:#006c94;--cyan-l:#5fd0ff;--soft:#dde5ec;--mute:#b4c2cf;--paper:#f4f7fa;--ink:#0b1a2b;--ink2:#41556a;--borda:#8497a9;--erro:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.topo{background:radial-gradient(900px 600px at 90% 10%,rgba(0,174,239,.25),transparent 70%),var(--navy);color:#fff;padding:28px 0 130px}
+.collab{display:flex;align-items:center;gap:16px;margin-bottom:52px}
+.collab img{display:block;height:26px;filter:brightness(0) invert(1)}
+.collab img.fac{height:38px}
+.collab span{color:var(--mute);font-weight:700}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan-l)}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:12px 0 14px}
+.topo p.sub{font-size:18px;color:var(--soft);max-width:600px}
+main{margin-top:-84px;padding-bottom:72px}
+.painel{background:#fff;border-radius:28px;box-shadow:0 20px 60px rgba(11,26,43,.12);padding:44px}
+fieldset{border:0;min-width:0}
+fieldset.bloco{padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid #d7e0e8}
+fieldset.bloco>legend{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.grade{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}
+label.rot,legend.rot{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.opc{font-weight:500;color:var(--ink2)}
+input[type=text],input[type=tel],input[type=email],input[type=date],select{width:100%;height:52px;padding:0 16px;border:1px solid var(--borda);border-radius:14px;background:#fff;color:var(--ink);font:500 16px "Montserrat",system-ui,sans-serif}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.escolhas{display:grid;gap:10px}
+.escolhas.duas{grid-template-columns:1fr 1fr}
+.escolhas.tres{grid-template-columns:repeat(3,1fr)}
+.escolha{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1px solid var(--borda);border-radius:14px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.35}
+.escolha input,.aceite input{flex:none;width:20px;height:20px;accent-color:var(--cyan-d)}
+.escolha:has(input:checked){border-color:var(--cyan-d);box-shadow:inset 0 0 0 1px var(--cyan-d);background:#e5f7fe}
+.escolha small{display:block;font-weight:500;font-size:13px;color:var(--ink2)}
+.dica{font-size:14px;color:var(--ink2);margin-top:10px}
+.erro{color:var(--erro);font-size:14px;font-weight:600;margin-top:6px}
+.erro:empty{display:none}
+[aria-invalid=true]:not(fieldset){border-color:var(--erro)!important;box-shadow:inset 0 0 0 1px var(--erro)}
+fieldset[aria-invalid=true] .escolha{border-color:var(--erro)}
+.aviso{background:var(--paper);border-radius:16px;padding:20px;font-size:14px;color:var(--ink2);margin-bottom:18px}
+.aceite{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:600;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:26px;padding:14px 30px;border:0;border-radius:999px;background:var(--cyan);color:#03131c;font:800 17px "Montserrat",system-ui,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.falha{margin-top:16px;padding:16px 18px;border-radius:14px;background:#fdecea;color:#7d1a14;font-weight:600;font-size:15px}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok{text-align:center;padding:40px 0}
+.ok h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:20px 0 10px}
+.ok h2:focus{outline:none}
+.ok svg{width:72px;height:72px}
+.ok p{font-size:18px;color:var(--ink2)}
+footer{background:var(--navy);color:var(--mute);padding:36px 0;font-size:14px}
+@media (max-width:640px){
+ .collab{margin-bottom:38px}.collab img{height:20px}.collab img.fac{height:30px}
+ .wrap{padding:0 16px}.painel{padding:28px 20px;border-radius:22px}
+ .c4,.c3,.c2{grid-column:span 6}.m3{grid-column:span 3}
+ .escolhas.duas,.escolhas.tres{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <div class="collab"><img src="/graduacao-gestao-publica/assets/logo-unyflex.png" alt="Unyflex"><span>+</span><img class="fac" src="/graduacao-gestao-publica/assets/faculdade-unypublica.png" alt="Faculdade Unypública"></div>
+  <span class="eyebrow">Graduação · Faculdade Unypública</span>
+  <h1>Dados para a sua matrícula</h1>
+  <p class="sub">Preencha com os dados dos seus documentos. Só os campos marcados como opcionais podem ficar em branco.</p>
+</div></header>
+
+<main><div class="wrap"><div class="painel">
+<noscript><p class="falha">Ative o JavaScript do navegador para preencher o formulário ou fale com a equipe pelo WhatsApp: (41) 99758-7226.</p></noscript>
+
+<!-- method=post e botao desligado ate o JS subir: sem isso, um envio nativo poria o CPF na URL. -->
+<form id="matricula" method="post" novalidate>
+  <fieldset class="bloco"><legend>Curso</legend>
+    <fieldset data-grupo="curso" data-msg="Escolha o curso."><legend class="rot">Em qual curso você vai se matricular?</legend>
+      <div class="escolhas duas">
+        <label class="escolha"><input type="radio" name="curso" value="Gestão Pública"><span>Gestão Pública<small>Tecnólogo, a distância</small></span></label>
+        <label class="escolha"><input type="radio" name="curso" value="Pedagogia"><span>Pedagogia<small>Licenciatura, semipresencial</small></span></label>
+      </div></fieldset>
+  </fieldset>
+
+  <fieldset class="bloco"><legend>Dados pessoais</legend><div class="grade">
+    <div class="c6"><label class="rot" for="nome">Nome completo</label><input type="text" id="nome" name="nome" autocomplete="name" maxlength="120" data-req></div>
+    <div class="c3"><label class="rot" for="cpf">CPF</label><input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" data-req></div>
+    <div class="c3"><label class="rot" for="nascimento">Data de nascimento</label><input type="date" id="nascimento" name="nascimento" autocomplete="bday" min="1920-01-01" data-req></div>
+    <div class="c3"><label class="rot" for="rg">RG</label><input type="text" id="rg" name="rg" autocomplete="off" maxlength="20" data-req></div>
+    <div class="c3"><label class="rot" for="rg_orgao">Órgão emissor do RG</label><input type="text" id="rg_orgao" name="rg_orgao" autocomplete="off" placeholder="SSP/PR" maxlength="30" data-req></div>
+    <div class="c3"><label class="rot" for="telefone">Telefone com DDD</label><input type="tel" id="telefone" name="telefone" autocomplete="tel-national" placeholder="(41) 90000-0000" maxlength="15" data-req></div>
+    <div class="c3"><label class="rot" for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" maxlength="120" data-req></div>
+    <div class="c6"><label class="rot" for="nome_mae">Nome da mãe</label><input type="text" id="nome_mae" name="nome_mae" autocomplete="off" maxlength="120" data-req></div>
+    <div class="c6"><label class="rot" for="nome_pai">Nome do pai <span class="opc">(opcional)</span></label><input type="text" id="nome_pai" name="nome_pai" autocomplete="off" maxlength="120"></div>
+  </div></fieldset>
+
+  <fieldset class="bloco"><legend>Endereço</legend><div class="grade">
+    <div class="c2"><label class="rot" for="cep">CEP</label><input type="text" id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" data-req></div>
+    <div class="c4"><label class="rot" for="rua">Rua</label><input type="text" id="rua" name="rua" autocomplete="off" maxlength="120" data-req></div>
+    <div class="c2"><label class="rot" for="numero">Número</label><input type="text" id="numero" name="numero" autocomplete="off" placeholder="Ou S/N" maxlength="10" data-req></div>
+    <div class="c4"><label class="rot" for="complemento">Complemento <span class="opc">(opcional)</span></label><input type="text" id="complemento" name="complemento" autocomplete="off" maxlength="60"></div>
+    <div class="c6"><label class="rot" for="bairro">Bairro</label><input type="text" id="bairro" name="bairro" autocomplete="off" maxlength="80" data-req></div>
+    <div class="c4"><label class="rot" for="cidade">Cidade</label><input type="text" id="cidade" name="cidade" autocomplete="address-level2" maxlength="80" data-req></div>
+    <div class="c2"><label class="rot" for="uf">UF</label><select id="uf" name="uf" autocomplete="address-level1" data-req><option value="">Escolha</option></select></div>
+  </div></fieldset>
+
+  <fieldset class="bloco"><legend>Formação e ingresso</legend><div class="grade">
+    <div class="c6"><fieldset data-grupo="formacao" data-msg="Escolha a sua formação."><legend class="rot">Sua formação</legend><div class="escolhas tres">
+      <label class="escolha"><input type="radio" name="formacao" value="Ensino médio completo"><span>Ensino médio completo</span></label>
+      <label class="escolha"><input type="radio" name="formacao" value="Graduação completa"><span>Graduação completa</span></label>
+      <label class="escolha"><input type="radio" name="formacao" value="Outra"><span>Outra</span></label>
+    </div></fieldset></div>
+    <div class="c4"><label class="rot" for="formacao_instituicao">Instituição onde concluiu</label><input type="text" id="formacao_instituicao" name="formacao_instituicao" autocomplete="off" maxlength="120" data-req></div>
+    <div class="c2"><label class="rot" for="formacao_ano">Ano de conclusão</label><input type="text" id="formacao_ano" name="formacao_ano" inputmode="numeric" autocomplete="off" placeholder="2010" maxlength="4" data-req></div>
+    <div class="c6"><fieldset data-grupo="ingresso" data-msg="Escolha a forma de ingresso."><legend class="rot">Forma de ingresso</legend><div class="escolhas tres">
+      <label class="escolha"><input type="radio" name="ingresso" value="Vestibular on-line com redação"><span>Vestibular on-line com redação</span></label>
+      <label class="escolha"><input type="radio" name="ingresso" value="Nota do Enem"><span>Nota do Enem</span></label>
+      <label class="escolha"><input type="radio" name="ingresso" value="Transferência"><span>Transferência</span></label>
+    </div></fieldset></div>
+    <div class="c6"><fieldset data-grupo="polo" data-msg="Escolha o polo."><legend class="rot">Polo das provas presenciais</legend><div class="escolhas duas">
+      <label class="escolha"><input type="radio" name="polo" value="Curitiba"><span>Curitiba (PR)</span></label>
+      <label class="escolha"><input type="radio" name="polo" value="Cascavel"><span>Cascavel (PR)</span></label>
+    </div></fieldset></div>
+  </div></fieldset>
+
+  <fieldset class="bloco"><legend>Pagamento</legend><div class="grade">
+    <div class="c6"><fieldset data-grupo="pagamento" data-msg="Escolha a forma de pagamento."><legend class="rot">Forma de pagamento</legend><div class="escolhas duas">
+      <label class="escolha"><input type="radio" name="pagamento" value="À vista"><span>À vista<small data-preco>R$ 2.399</small></span></label>
+      <label class="escolha"><input type="radio" name="pagamento" value="6x sem juros no cartão"><span>6x sem juros no cartão<small data-preco>Total de R$ 2.399</small></span></label>
+    </div></fieldset><p class="dica" id="dica-preco" hidden>A equipe confirma com você o valor de Pedagogia pelo WhatsApp.</p></div>
+    <div class="c6"><fieldset data-grupo="orgao_publico" data-opcional><legend class="rot">Você trabalha em órgão público? <span class="opc">(opcional)</span></legend><div class="escolhas duas">
+      <label class="escolha"><input type="radio" name="orgao_publico" value="Sim"><span>Sim</span></label>
+      <label class="escolha"><input type="radio" name="orgao_publico" value="Não"><span>Não</span></label>
+    </div></fieldset></div>
+  </div></fieldset>
+
+  <div class="isca" aria-hidden="true"><label>Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <p class="aviso">Seus dados são tratados pela Faculdade Unypública (UNYEDUCACAO ENSINO PROFISSIONAL LTDA, CNPJ 45.597.714/0001-67) e pela Unyflex apenas para a sua matrícula, o contrato, a gestão acadêmica e financeira e as obrigações legais, como o Censo da Educação Superior, nos termos da Lei nº 13.709/2018 (LGPD). Não usamos esses dados para propaganda nem os repassamos a terceiros fora dessas finalidades. Para pedir acesso, correção ou exclusão, fale com a nossa equipe pelo <a href="https://wa.me/5541997587226" target="_blank" rel="noopener noreferrer">WhatsApp (41) 99758-7226</a>.</p>
+  <label class="aceite"><input type="checkbox" id="consentimento" name="consentimento" data-req><span>Li o aviso acima e concordo com o uso dos meus dados para a matrícula.</span></label>
+
+  <button class="btn" type="submit" disabled>Enviar dados da matrícula</button>
+  <p class="falha" id="falha" role="alert" hidden></p>
+</form>
+
+<div class="ok" id="ok" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#00aeef"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#03131c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2 tabindex="-1">Recebemos seus dados!</h2>
+  <p>Nossa equipe confirma sua matrícula pelo WhatsApp.</p>
+</div>
+</div></div></main>
+
+<footer><div class="wrap">Faculdade Unypública · mantida por UNYEDUCACAO ENSINO PROFISSIONAL LTDA · CNPJ 45.597.714/0001-67</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  // UNICO lugar da URL de envio. Vazia = nada sai do navegador e a pagina manda
+  // falar no WhatsApp. Usar um webhook https SO da matricula, nunca o das LPs (OMIE).
+  var MATRICULA_WEBHOOK_URL = "";
+
+  var VERSAO_AVISO = "2026-12-14"; // trocar quando o texto do aviso de privacidade mudar
+  var VALOR_GESTAO_PUBLICA = 2399;
+  var TEMPO_MINIMO_MS = 3000, LIMITE_ENVIO_MS = 30000;
+  var MSG_INDISPONIVEL = "Envio indisponível, fale com a equipe pelo WhatsApp: (41) 99758-7226.";
+  var MSG_FALHA = "Não conseguimos confirmar o envio. Seus dados continuam nesta página: tente de novo ou fale com a equipe pelo WhatsApp: (41) 99758-7226.";
+
+  var form = document.getElementById("matricula"), falha = document.getElementById("falha");
+  var botao = form.querySelector("button"), rotulo = botao.textContent;
+  var carregouEm = performance.now(), enviando = false;
+  var $ = function(id){ return document.getElementById(id); };
+  var digitos = function(s){ return s.replace(/\D/g, ""); };
+  var texto = function(nome){ return form.elements[nome].value.trim().replace(/\s+/g, " "); };
+  var hoje = function(){ var d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+
+  "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ").forEach(function(uf){ $("uf").add(new Option(uf, uf)); });
+  $("nascimento").max = hoje();
+
+  var mascaras = {
+    cpf: function(d){ return d.slice(0, 11).replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3}\.\d{3})(\d)/, "$1-$2"); },
+    cep: function(d){ return d.slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2"); },
+    telefone: function(d){
+      if (d.length > 11 && d.slice(0, 2) === "55") d = d.slice(2);
+      d = d.slice(0, 11);
+      return d.length > 10 ? d.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3") : d.replace(/^(\d{2})(\d)/, "($1) $2").replace(/^(\(\d{2}\) \d{4})(\d)/, "$1-$2");
+    },
+    formacao_ano: function(d){ return d.slice(0, 4); }
+  };
+  // O maxlength cortaria um valor colado com +55 antes de a mascara tratar.
+  $("telefone").removeAttribute("maxlength");
+  Object.keys(mascaras).forEach(function(id){
+    $(id).addEventListener("input", function(){
+      var el = this, noFim = el.selectionStart === el.value.length, novo = mascaras[id](digitos(el.value));
+      if (novo === el.value) return;
+      var antes = digitos(el.value.slice(0, el.selectionStart)).length;
+      el.value = novo;
+      if (noFim) return;
+      var pos = 0; while (antes > 0 && pos < novo.length) { if (/\d/.test(novo[pos])) antes--; pos++; }
+      el.setSelectionRange(pos, pos);
+    });
+  });
+
+  function cpfValido(c){
+    if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false;
+    return [9, 10].every(function(n){
+      for (var s = 0, i = 0; i < n; i++) s += c[i] * (n + 1 - i);
+      return (s * 10) % 11 % 10 === +c[n];
+    });
+  }
+  var regras = {
+    nome: function(v){ return /\S+\s+\S+/.test(v) || "Escreva o nome completo."; },
+    nome_mae: function(v){ return /\S+\s+\S+/.test(v) || "Escreva o nome completo da mãe."; },
+    cpf: function(v){ return cpfValido(digitos(v)) || "CPF inválido. Confira os números."; },
+    nascimento: function(v){ return (v >= "1920-01-01" && v < hoje()) || "Confira a data de nascimento."; },
+    telefone: function(v){ return /^[1-9][1-9](9\d{8}|[2-8]\d{7})$/.test(digitos(v)) || "Confira o telefone com DDD."; },
+    email: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Confira o e-mail."; },
+    cep: function(v){ return digitos(v).length === 8 || "O CEP tem 8 números."; },
+    formacao_ano: function(v){ return (/^\d{4}$/.test(v) && +v >= 1940 && +v <= new Date().getFullYear()) || "Confira o ano, com 4 números."; }
+  };
+
+  function marcar(alvo, id, msg){
+    var p = $("erro-" + id);
+    if (!p) {
+      p = document.createElement("p"); p.className = "erro"; p.id = "erro-" + id;
+      (alvo.type === "checkbox" ? alvo.parentNode : alvo).insertAdjacentElement("afterend", p);
+      alvo.setAttribute("aria-describedby", p.id);
+    }
+    p.textContent = msg;
+    if (msg) alvo.setAttribute("aria-invalid", "true"); else alvo.removeAttribute("aria-invalid");
+    return !msg;
+  }
+  function validarCampo(el){
+    if (el.type === "checkbox") return marcar(el, el.id, el.checked ? "" : "Marque para continuar.");
+    var v = el.value.trim(), r = !v ? (el.type === "date" ? "Preencha uma data válida." : "Preencha este campo.") : regras[el.id] ? regras[el.id](v) : true;
+    return marcar(el, el.id, r === true ? "" : r);
+  }
+  function validarGrupo(g){ return marcar(g, g.dataset.grupo, g.querySelector("input:checked") ? "" : g.dataset.msg); }
+
+  var alvos = [].slice.call(form.querySelectorAll("[data-req],[data-grupo]:not([data-opcional])"));
+  var validar = function(a){ return a.dataset.grupo ? validarGrupo(a) : validarCampo(a); };
+  alvos.forEach(function(a){
+    // So corrige o erro que ja apareceu; nao reclama enquanto a pessoa digita.
+    ["input", "change"].forEach(function(ev){ a.addEventListener(ev, function(){ if (a.getAttribute("aria-invalid")) validar(a); }); });
+    if (!a.dataset.grupo && a.type !== "checkbox") a.addEventListener("blur", function(){ if (a.value.trim()) validar(a); });
+  });
+
+  // O preco so esta definido para Gestao Publica.
+  form.addEventListener("change", function(e){
+    if (e.target.name !== "curso") return;
+    var ped = e.target.value === "Pedagogia";
+    form.querySelectorAll("[data-preco]").forEach(function(s){ s.hidden = ped; });
+    $("dica-preco").hidden = !ped;
+  });
+
+  function montar(){
+    var gp = form.elements.curso.value === "Gestão Pública";
+    return {
+      formulario: "graduacao-matricula",
+      enviado_em: new Date().toISOString(),
+      curso: form.elements.curso.value,
+      modalidade: gp ? "Tecnólogo a distância" : "Licenciatura semipresencial",
+      nome: texto("nome"),
+      cpf: digitos(texto("cpf")),
+      rg: texto("rg"),
+      rg_orgao_emissor: texto("rg_orgao"),
+      data_nascimento: form.elements.nascimento.value,
+      telefone: digitos(texto("telefone")),
+      email: texto("email").toLowerCase(),
+      nome_mae: texto("nome_mae"),
+      nome_pai: texto("nome_pai"),
+      cep: digitos(texto("cep")),
+      rua: texto("rua"),
+      numero: texto("numero"),
+      complemento: texto("complemento"),
+      bairro: texto("bairro"),
+      cidade: texto("cidade"),
+      uf: form.elements.uf.value,
+      formacao: form.elements.formacao.value,
+      formacao_instituicao: texto("formacao_instituicao"),
+      formacao_ano_conclusao: +texto("formacao_ano"),
+      forma_ingresso: form.elements.ingresso.value,
+      polo_provas: form.elements.polo.value,
+      forma_pagamento: form.elements.pagamento.value,
+      valor_total: gp ? VALOR_GESTAO_PUBLICA : null,
+      trabalha_orgao_publico: form.elements.orgao_publico.value,
+      consentimento: true,
+      consentimento_versao_aviso: VERSAO_AVISO,
+      website: form.elements.website.value // isca: o n8n descarta se vier preenchida
+    };
+  }
+  function mostrarFalha(msg){ falha.textContent = msg; falha.hidden = false; }
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    if (enviando) return;
+    falha.hidden = true;
+    var ruins = alvos.filter(function(a){ return !validar(a); });
+    if (ruins.length) {
+      mostrarFalha(ruins.length === 1 ? "Falta corrigir 1 campo." : "Falta corrigir " + ruins.length + " campos.");
+      (ruins[0].dataset.grupo ? ruins[0].querySelector("input") : ruins[0]).focus();
+      return;
+    }
+    if (!MATRICULA_WEBHOOK_URL) return mostrarFalha(MSG_INDISPONIVEL);
+    // Antirrobo das LPs (lib/lp/antirrobo.ts), mas com erro visivel: aqui uma
+    // matricula real nunca pode ser descartada com tela de sucesso.
+    if (form.elements.website.value || performance.now() - carregouEm < TEMPO_MINIMO_MS) return mostrarFalha(MSG_FALHA);
+
+    enviando = true; botao.disabled = true; botao.textContent = "Enviando…";
+    var corte = new AbortController(), relogio = setTimeout(function(){ corte.abort(); }, LIMITE_ENVIO_MS);
+    try {
+      var r = await fetch(MATRICULA_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(montar()), credentials: "omit", cache: "no-store", signal: corte.signal });
+      // Sucesso so com a confirmacao do fluxo: 200 e { ok: true }.
+      if (r.status !== 200 || (await r.json()).ok !== true) throw new Error("sem confirmacao");
+      form.reset(); form.hidden = true; $("ok").hidden = false;
+      $("ok").scrollIntoView({ block: "center" }); $("ok").querySelector("h2").focus({ preventScroll: true });
+    } catch (_) {
+      mostrarFalha(MSG_FALHA);
+    } finally {
+      clearTimeout(relogio); enviando = false; botao.disabled = false; botao.textContent = rotulo;
+    }
+  });
+  botao.disabled = false;
+})();
+</script>
+</body>
+</html>
