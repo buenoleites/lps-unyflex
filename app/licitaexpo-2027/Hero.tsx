@@ -27,8 +27,8 @@ export default function Hero({
 }: {
   content: HeroContent;
   topLogo: { src: string; alt: string };
-  /** "1º lote até 30/12": só depois da hidratação (o lote é do relógio do visitante). */
-  lotCall: string | null;
+  /** "1º lote até 30/12" ou, no valor padrão, "Inscrições abertas". */
+  lotCall: string;
 }) {
   return (
     <section className="lx27-hero" aria-labelledby="hero-title" id="topo">
@@ -78,7 +78,7 @@ export default function Hero({
           <div className="lx27-hero__meta">
             <p className="lx27-hero__note">{content.note}</p>
             {/* Lote: informação secundária, sem preço. */}
-            <p className="lx27-hero__lot" aria-live="polite">
+            <p className="lx27-hero__lot" aria-live="polite" data-virada>
               {lotCall}
             </p>
           </div>

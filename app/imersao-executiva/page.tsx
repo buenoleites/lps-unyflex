@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/lp/meta";
+import { anoEmBrasilia, useNoRelogio } from "@/lib/lp/relogio";
 import { handleAnchorClick } from "@/lib/lp/scroll";
 import { captureTracking } from "@/lib/lp/utm";
 import { captureCampaign } from "@/lib/lp3/campaign";
-import { imersaoExecutivaContent as content, TITULO } from "./content";
+import { FIM_DO_DESCONTO, TITULO, conteudoNaData } from "./content";
 import Footer from "./Footer";
 import Form from "./Form";
 import Hero from "./Hero";
@@ -21,6 +22,9 @@ import Speakers from "./Speakers";
    WhatsApp. */
 
 export default function ImersaoExecutivaPage() {
+  const comDesconto = useNoRelogio((ms) => ms < Date.parse(FIM_DO_DESCONTO));
+  const ano = useNoRelogio(anoEmBrasilia);
+  const content = conteudoNaData(comDesconto, ano);
   const [showBar, setShowBar] = useState(false);
   const [overFooter, setOverFooter] = useState(false);
   useReveal();

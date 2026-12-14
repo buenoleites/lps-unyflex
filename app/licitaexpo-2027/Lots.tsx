@@ -3,23 +3,22 @@ import type { LotsContent } from "./content";
 import { SectionHead } from "./parts";
 
 /* Investimento (direção C, sem preço riscado): grade de 3 colunas, preço como
-   protagonista e o lote vigente em bloco azul-marinho. O lote vigente vem do
-   relógio do visitante (lib/lp/lots.ts): `current` é null no HTML estático, e
-   aí nenhum lote é marcado. ÚNICA seção da página com preço. */
+   protagonista e o lote vigente em bloco azul-marinho. O lote vigente vem de
+   lib/lp/lots.ts: a data do build no HTML, a do visitante depois. ÚNICA seção da página com preço. */
 
 function splitPrice(price: string) {
   const m = price.match(/^(R\$)\s*(.+)$/);
   return m ? { currency: m[1], value: m[2] } : { currency: "", value: price };
 }
 
-export default function Lots({ content, current }: { content: LotsContent; current: number | null }) {
+export default function Lots({ content, current }: { content: LotsContent; current: number }) {
   return (
     <section className="lx27-sec lx27-sec--paper lx27-lots" aria-labelledby="investimento-title" id="investimento">
       <div className="lx27-wrap">
         <SectionHead id="investimento-title" eyebrow={content.eyebrow} title={content.title} />
-        <ol className="lx27-lots__grid">
+        <ol className="lx27-lots__grid" data-virada>
           {content.items.map((lot, i) => {
-            const state = current === null ? "" : i < current ? "is-ended" : i === current ? "is-current" : "is-next";
+            const state = i < current ? "is-ended" : i === current ? "is-current" : "is-next";
             const { currency, value } = splitPrice(lot.price);
             return (
               <li key={lot.name} className={`lx27-lot ${state}`} data-reveal>

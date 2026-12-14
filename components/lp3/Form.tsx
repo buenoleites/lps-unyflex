@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { submitLead, redirectToThankYou } from "@/lib/lp/lead";
 import { getCampaign } from "@/lib/lp3/campaign";
+import CampoIsca from "@/components/lp/CampoIsca";
+import { irParaObrigadoSemLead, pareceRobo } from "@/lib/lp/antirrobo";
 import ForaDoPerfil from "@/components/lp/ForaDoPerfil";
 import Arrow from "./Arrow";
 import LiveText from "./LiveText";
@@ -236,6 +238,8 @@ export default function Form({
       return;
     }
 
+    // Robô: mesma tela de sucesso, sem n8n e sem Lead (lib/lp/antirrobo.ts).
+    const robo = pareceRobo(e.currentTarget);
     submittingRef.current = true;
     setSubmitting(true);
 
@@ -257,7 +261,7 @@ export default function Form({
     };
 
     try {
-      await submitLead(lead, content.formId, {
+      if (!robo) await submitLead(lead, content.formId, {
         produto: content.produto,
         paginaOrigem: content.paginaOrigem,
         tituloProduto: content.tituloProduto,
@@ -279,7 +283,8 @@ export default function Form({
       if (content.servidor && form.servidorPublico !== "Sim") {
         setForaDoPerfil(true);
       } else {
-        redirectToThankYou(lead, content.thankYou);
+        if (robo) irParaObrigadoSemLead(content.thankYou.url);
+        else redirectToThankYou(lead, content.thankYou);
       }
     }
   }
@@ -308,6 +313,7 @@ export default function Form({
           data-reveal
           style={{ "--reveal-i": 1 } as React.CSSProperties}
         >
+          <CampoIsca />
           <div className="lp3-form__grid">
             <Field
               id="nome"

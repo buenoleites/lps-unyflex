@@ -243,8 +243,15 @@ const PRECO = "R$ 14.990,00";
  *  valor confirmado pelo Gustavo. */
 const POR_SERVIDOR = "R$ 1.499";
 const DESCONTO = "15% de desconto com empenho ainda em 2026";
-const PAGAMENTO =
-  "Por empenho, à vista em até 30 dias após a emissão da nota, emitida pela UNYFLEX - UNYGOV. Com empenho ainda em 2026, há 15% de desconto.";
+const PAGAMENTO_BASE =
+  "Por empenho, à vista em até 30 dias após a emissão da nota, emitida pela UNYFLEX - UNYGOV.";
+const PAGAMENTO = `${PAGAMENTO_BASE} Com empenho ainda em 2026, há 15% de desconto.`;
+
+/* Virada de ano sem deploy (Gustavo, 14/12/2026): a partir deste instante o
+   desconto sai do topo, do investimento e do FAQ (conteudoNaData, no fim do
+   arquivo). */
+export const FIM_DO_DESCONTO = "2027-01-01T00:00:00-03:00";
+const SELO_SEM_DESCONTO = "Turma do seu órgão nas datas que a equipe puder";
 
 export const imersaoExecutivaContent: ImersaoExecutivaContent = {
   nav: {
@@ -583,3 +590,18 @@ export const imersaoExecutivaContent: ImersaoExecutivaContent = {
     href: "#inscricao",
   },
 };
+
+/** O conteúdo na data do visitante: com ou sem o desconto de 2026, e o ano do
+ *  rodapé. */
+export function conteudoNaData(comDesconto: boolean, ano: number): ImersaoExecutivaContent {
+  const c = imersaoExecutivaContent;
+  const footer = { ...c.footer, copyright: `© Unyflex ${ano}` };
+  if (comDesconto) return { ...c, footer };
+  return {
+    ...c,
+    footer,
+    hero: { ...c.hero, offer: SELO_SEM_DESCONTO },
+    plans: { ...c.plans, note: PAGAMENTO_BASE },
+    faq: { ...c.faq, items: c.faq.items.map((it) => (it.a === PAGAMENTO ? { ...it, a: PAGAMENTO_BASE } : it)) },
+  };
+}

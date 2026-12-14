@@ -38,7 +38,7 @@ export default function Hero({ content, topLogo }: { content: HeroContent; topLo
             {content.dates}
           </h1>
           <p className="lx27-hero__sub">{content.subtitle}</p>
-          <p className="lx27-hero__offer">{content.offer}</p>
+          <p className="lx27-hero__offer" data-virada>{content.offer}</p>
           <div className="lx27-hero__ctas">
             <a className="lx27-btn lx27-btn--cyan" href={content.ctaPrimary.href} onClick={handleAnchorClick}>
               {content.ctaPrimary.label}

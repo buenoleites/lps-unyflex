@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Relogio } from "@/lib/lp/relogio";
+import { AntesDaHidratacao } from "@/lib/lp/virada";
 import "./theme.css";
 import { DESCRICAO, SLUG, TITULO, licitaexpo2027Content } from "./content";
 
 /* LicitaExpo 2027 — seminário presencial em Curitiba, 13 a 16/04/2027.
    v2: layout editorial próprio da rota (theme.css), sem lp/lp3. Montserrat do
    root layout. */
+
+/** Hora do build: o HTML sai com o lote vigente nesta data. */
+const BUILD = Date.now();
+const VIRADAS = licitaexpo2027Content.lots.items.flatMap((lot) => lot.endsAt ?? []);
 
 const PAGE_TITLE = `${TITULO} | Unyflex`;
 const PAGE_URL = `https://mkt.unyflex.com.br/${SLUG}`;
@@ -82,6 +88,7 @@ export default function Licitaexpo2027Layout({ children }: { children: React.Rea
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
+      <AntesDaHidratacao build={BUILD} viradas={VIRADAS} />
       {/* id único por rota: next/script deduplica silenciosamente por id (o /obrigado usa "meta-pixel"). */}
       <Script id="meta-pixel-licitaexpo-2027" strategy="afterInteractive">{`
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -92,7 +99,9 @@ export default function Licitaexpo2027Layout({ children }: { children: React.Rea
         fbq('init', '1168799437651546');
       `}</Script>
       {/* .lx27: todo o CSS desta rota (theme.css) vale só sob este wrapper. */}
-      <div className="lx27">{children}</div>
+      <div className="lx27">
+        <Relogio build={BUILD}>{children}</Relogio>
+      </div>
     </>
   );
 }

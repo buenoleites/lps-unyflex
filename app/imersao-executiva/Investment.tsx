@@ -29,7 +29,7 @@ export default function Investment({ content }: { content: InvestmentContent }) 
             <p className="lx27-lot__per">{content.plan.sub}</p>
           </div>
           <div className="lx27-lots__side" data-reveal>
-            <p className="lx27-lots__note">{content.note}</p>
+            <p className="lx27-lots__note" data-virada>{content.note}</p>
             <a className="lx27-btn lx27-btn--navy" href={content.cta.href} onClick={handleAnchorClick}>
               {content.cta.label}
             </a>

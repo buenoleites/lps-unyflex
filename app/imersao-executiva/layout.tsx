@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Relogio } from "@/lib/lp/relogio";
+import { AntesDaHidratacao } from "@/lib/lp/virada";
 import "./theme.css";
-import { DESCRICAO, SLUG, TITULO, imersaoExecutivaContent } from "./content";
+import { DESCRICAO, FIM_DO_DESCONTO, SLUG, TITULO, imersaoExecutivaContent } from "./content";
 
 /* Imersão Executiva — capacitação in company, 100% ao vivo (rota
    /imersao-executiva). Desde 08/12/2026 no layout da /licitaexpo-2027 v2:
    CSS próprio da rota (theme.css, escopo .lx27), sem lp3.css. Montserrat do
    root layout. Sem JSON-LD de evento: a turma não tem data fixa. */
+
+/** Hora do build: o HTML sai com o texto desta data. */
+const BUILD = Date.now();
 
 const PAGE_TITLE = `${TITULO} | Unyflex`;
 
@@ -42,6 +47,7 @@ export default function ImersaoExecutivaLayout({ children }: { children: React.R
       {/* A foto do topo é o maior elemento acima da dobra no desktop. */}
       <link rel="preload" as="image" href={imersaoExecutivaContent.hero.photo.src} fetchPriority="high" />
       <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
+      <AntesDaHidratacao build={BUILD} viradas={[FIM_DO_DESCONTO]} />
       {/* id único por rota: next/script deduplica silenciosamente por id. */}
       <Script id="meta-pixel-imersao-executiva" strategy="afterInteractive">{`
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -52,7 +58,9 @@ export default function ImersaoExecutivaLayout({ children }: { children: React.R
         fbq('init', '1168799437651546');
       `}</Script>
       {/* .lx27: todo o CSS desta rota (theme.css) vale só sob este wrapper. */}
-      <div className="lx27">{children}</div>
+      <div className="lx27">
+        <Relogio build={BUILD}>{children}</Relogio>
+      </div>
     </>
   );
 }

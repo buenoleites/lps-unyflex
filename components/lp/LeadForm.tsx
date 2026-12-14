@@ -6,6 +6,8 @@ import {
   type LeadForm as LeadFormValues,
   type ThankYouOptions,
 } from "@/lib/lp/lead";
+import { irParaObrigadoSemLead, pareceRobo } from "@/lib/lp/antirrobo";
+import CampoIsca from "./CampoIsca";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -270,19 +272,23 @@ export default function LeadForm({
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
+    // Robô: mesma tela de sucesso, sem n8n e sem Lead (lib/lp/antirrobo.ts).
+    const robo = pareceRobo(e.currentTarget);
     submittingRef.current = true;
     setSubmitting(true);
     try {
-      await submitLead(form, formId, { produto, paginaOrigem, tituloProduto });
+      if (!robo) await submitLead(form, formId, { produto, paginaOrigem, tituloProduto });
     } catch (err) {
       console.error("Falha ao enviar lead:", err);
     } finally {
-      redirectToThankYou(form, thankYou);
+      if (robo) irParaObrigadoSemLead(thankYou?.url);
+      else redirectToThankYou(form, thankYou);
     }
   }
 
   return (
     <form className="lp-form" onSubmit={handleSubmit} noValidate>
+      <CampoIsca />
       <div className="lp-form__grid">
         <Field
           id="nome"
