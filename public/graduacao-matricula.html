@@ -170,13 +170,21 @@ footer{background:var(--navy);color:var(--mute);padding:36px 0;font-size:14px}
   "use strict";
   // UNICO lugar da URL de envio. Vazia = nada sai do navegador e a pagina manda
   // falar no WhatsApp. Usar um webhook https SO da matricula, nunca o das LPs (OMIE).
-  var MATRICULA_WEBHOOK_URL = "";
+  var MATRICULA_WEBHOOK_URL = "https://n8n.unyflex.com.br/webhook/graduacao-matricula-k7q3m9";
 
   var VERSAO_AVISO = "2026-12-14"; // trocar quando o texto do aviso de privacidade mudar
   var VALOR_GESTAO_PUBLICA = 2399;
   var TEMPO_MINIMO_MS = 3000, LIMITE_ENVIO_MS = 30000;
   var MSG_INDISPONIVEL = "Envio indisponível, fale com a equipe pelo WhatsApp: (41) 99758-7226.";
   var MSG_FALHA = "Não conseguimos confirmar o envio. Seus dados continuam nesta página: tente de novo ou fale com a equipe pelo WhatsApp: (41) 99758-7226.";
+
+  // O 400 do n8n traz {"motivo":"cpf"} ou {"motivo":"faltam: rg,cep"}, com os nomes do JSON.
+  var ROTULOS = { curso: "curso", modalidade: "curso", nome: "nome completo", cpf: "CPF", rg: "RG", rg_orgao_emissor: "órgão emissor do RG", data_nascimento: "data de nascimento", telefone: "telefone com DDD", email: "e-mail", nome_mae: "nome da mãe", cep: "CEP", rua: "rua", numero: "número", bairro: "bairro", cidade: "cidade", uf: "UF", formacao: "formação", formacao_instituicao: "instituição onde concluiu", formacao_ano_conclusao: "ano de conclusão", forma_ingresso: "forma de ingresso", polo_provas: "polo das provas", forma_pagamento: "forma de pagamento", consentimento: "consentimento" };
+  function msgRecusa(motivo){
+    var campos = String(motivo || "").replace(/^faltam:/, "").split(",").map(function(c){ return ROTULOS[c.trim()]; })
+      .filter(function(c, i, l){ return c && l.indexOf(c) === i; });
+    return campos.length ? "Seus dados não foram aceitos. Confira: " + campos.join(", ") + ". O que você preencheu continua nesta página. Se precisar, fale com a equipe pelo WhatsApp: (41) 99758-7226." : MSG_FALHA;
+  }
 
   var form = document.getElementById("matricula"), falha = document.getElementById("falha");
   var botao = form.querySelector("button"), rotulo = botao.textContent;
@@ -322,8 +330,10 @@ footer{background:var(--navy);color:var(--mute);padding:36px 0;font-size:14px}
     var corte = new AbortController(), relogio = setTimeout(function(){ corte.abort(); }, LIMITE_ENVIO_MS);
     try {
       var r = await fetch(MATRICULA_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(montar()), credentials: "omit", cache: "no-store", signal: corte.signal });
+      var resposta = await r.json();
+      if (r.status === 400) return mostrarFalha(msgRecusa(resposta.motivo));
       // Sucesso so com a confirmacao do fluxo: 200 e { ok: true }.
-      if (r.status !== 200 || (await r.json()).ok !== true) throw new Error("sem confirmacao");
+      if (r.status !== 200 || resposta.ok !== true) throw new Error("sem confirmacao");
       form.reset(); form.hidden = true; $("ok").hidden = false;
       $("ok").scrollIntoView({ block: "center" }); $("ok").querySelector("h2").focus({ preventScroll: true });
     } catch (_) {
