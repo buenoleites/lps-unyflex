@@ -1,0 +1,167 @@
+/* Guia CBS (10/12/2026): só o que o theme.css da /imersao-executiva não
+   tem. Prefixo gc-, sob .lx27. */
+
+/* ---------- topo ---------- */
+.lx27 .gc-hero {
+  padding: 28px 0 clamp(56px, 8vw, 112px);
+}
+.lx27 .gc-hero__logo {
+  height: 28px;
+  width: auto;
+}
+.lx27 .gc-hero__grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.lx27 .gc-hero__title {
+  margin-top: 24px;
+  font-size: clamp(44px, 6vw, 88px);
+}
+.lx27 .gc-hero__sub {
+  margin-top: 24px;
+  max-width: 46ch;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 500;
+  color: #dde5ec;
+}
+.lx27 .gc-hero__bullets {
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+}
+.lx27 .gc-hero__bullets li {
+  position: relative;
+  padding-left: 34px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #fff;
+}
+.lx27 .gc-hero__bullets li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: #03131c;
+  font-weight: 900;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lx27 .gc-hero__cta {
+  margin-top: 36px;
+}
+.lx27 .gc-hero__cover img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-left: auto;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: rotate(2deg);
+}
+
+/* ---------- formulário ---------- */
+.lx27 .gc-optional {
+  font-weight: 500;
+  color: var(--mute);
+}
+.lx27 .gc-select {
+  width: 100%;
+  height: 52px;
+  padding: 0 40px 0 14px;
+  border: 1px solid #77818c;
+  border-radius: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230c1a28' stroke-width='2'/%3E%3C/svg%3E")
+      right 14px center no-repeat,
+    #fff;
+  color: var(--ink);
+  font: 500 17px / 1 var(--font);
+  appearance: none;
+}
+.lx27 .gc-select:focus-visible {
+  outline: 3px solid var(--cyan-ink);
+  outline-offset: 0;
+  border-color: var(--ink);
+}
+.lx27 .lx27-field.is-error .gc-select {
+  border-color: #b00020;
+}
+
+/* ---------- downloads ---------- */
+.lx27 .gc-downloads {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lx27 .gc-downloads--light {
+  margin-top: 8px;
+  flex-direction: column;
+}
+
+/* ---------- obrigado ---------- */
+.lx27 .gc-thanks {
+  min-height: 100vh;
+  padding: 40px 0 80px;
+}
+.lx27 .gc-thanks__grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.lx27 .gc-thanks__kicker {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.lx27 .gc-thanks__title {
+  margin-top: 20px;
+}
+.lx27 .gc-thanks__next {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-d);
+  max-width: 52ch;
+}
+.lx27 .gc-thanks__next h2 {
+  font: 800 22px / 1.25 var(--font);
+}
+.lx27 .gc-thanks__next p {
+  margin: 10px 0 18px;
+  color: var(--mute-d);
+  font-size: 16px;
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 900px) {
+  .lx27 .gc-hero__grid,
+  .lx27 .gc-thanks__grid {
+    grid-template-columns: 1fr;
+  }
+  .lx27 .gc-hero__cover img {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .lx27 .gc-thanks__cover {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .lx27 .gc-hero__cta,
+  .lx27 .gc-downloads .lx27-btn {
+    width: 100%;
+  }
+}
+
+/* Rótulo sobre azul-marinho: ciano claro (o --cyan-ink não passa AA aqui). */
+.lx27 .gc-hero .lx27-kicker,
+.lx27 .gc-thanks .lx27-kicker {
+  color: var(--cyan-l);
+}
