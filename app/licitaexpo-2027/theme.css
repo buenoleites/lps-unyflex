@@ -388,7 +388,7 @@
   margin-top: 18px;
   min-height: 40px;
 }
-/* Lote: etiqueta secundária, sem preço. Vazia até a hidratação. */
+/* Lote: etiqueta secundária, sem preço. */
 .lx27-hero__lot {
   padding: 4px 12px;
   border: 1px solid var(--line-d);
@@ -396,9 +396,6 @@
   background: rgba(11, 26, 43, 0.75);
   font: 600 15px / 1.4 var(--font);
   color: #dde5ec;
-}
-.lx27-hero__lot:empty {
-  display: none;
 }
 .lx27-hero__note {
   color: var(--mute-d);

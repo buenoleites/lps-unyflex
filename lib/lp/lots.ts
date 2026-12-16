@@ -1,8 +1,8 @@
-import { useSyncExternalStore } from "react";
+import { useNoRelogio } from "./relogio";
 
-/* Lotes de preço com virada automática por data. O site é estático: o lote
-   vigente é calculado no navegador, nunca gravado no HTML do build. Depende do
-   relógio do visitante, então vale só para exibição. */
+/* Lotes de preço com virada automática por data. O site é estático: o HTML
+   sai com o lote da data do build e o navegador recalcula (lib/lp/relogio.tsx).
+   Depende do relógio do visitante, então vale só para exibição. */
 
 export interface Lot {
   name: string;
@@ -23,21 +23,8 @@ export function getCurrentLot(lots: readonly Lot[], now: number): number {
   return i === -1 ? lots.length - 1 : i;
 }
 
-// Recalcula quando a aba volta a ficar visível e a cada 30 s (aba aberta na virada).
-function subscribe(onChange: () => void): () => void {
-  document.addEventListener("visibilitychange", onChange);
-  const timer = window.setInterval(onChange, 30_000);
-  return () => {
-    document.removeEventListener("visibilitychange", onChange);
-    window.clearInterval(timer);
-  };
-}
-
-/** Índice do lote vigente; `null` no HTML estático e na hidratação. */
-export function useCurrentLot(lots: readonly Lot[]): number | null {
-  return useSyncExternalStore<number | null>(
-    subscribe,
-    () => getCurrentLot(lots, Date.now()),
-    () => null,
-  );
+/** Índice do lote vigente. No HTML estático e na hidratação, o da data do build
+ *  (lib/lp/relogio.tsx). */
+export function useCurrentLot(lots: readonly Lot[]): number {
+  return useNoRelogio((ms) => getCurrentLot(lots, ms));
 }

@@ -56,9 +56,10 @@ export default function Licitaexpo2027Page() {
     };
   }, []);
 
-  // "1º lote até 30/12" (pedido do Paulo): sem preço; some no lote sem prazo.
-  const lot = current === null ? null : content.lots.items[current];
-  const lotCall = lot?.endsAt ? `${lot.name} até ${shortDate(lot.period)}` : null;
+  // "1º lote até 30/12" (pedido do Paulo): sem preço. No lote sem prazo (valor
+  // padrão, desde 31/01/2027), "Inscrições abertas".
+  const lot = content.lots.items[current];
+  const lotCall = lot.endsAt ? `${lot.name} até ${shortDate(lot.period)}` : "Inscrições abertas";
 
   return (
     <div className="lx27-page">

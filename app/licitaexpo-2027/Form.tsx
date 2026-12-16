@@ -2,6 +2,8 @@
 import { useRef, useState } from "react";
 import { redirectToThankYou, submitLead } from "@/lib/lp/lead";
 import { getCampaign } from "@/lib/lp3/campaign";
+import CampoIsca from "@/components/lp/CampoIsca";
+import { irParaObrigadoSemLead, pareceRobo } from "@/lib/lp/antirrobo";
 import ForaDoPerfil from "@/components/lp/ForaDoPerfil";
 import { FOTOS, type FormContent } from "./content";
 import { PhotoSlot } from "./parts";
@@ -109,6 +111,8 @@ export default function Form({ content }: { content: FormContent }) {
       return;
     }
 
+    // Robô: mesma tela de sucesso, sem n8n e sem Lead (lib/lp/antirrobo.ts).
+    const robo = pareceRobo(e.currentTarget);
     submittingRef.current = true;
     setSubmitting(true);
     const c = getCampaign(content.campaignFallback);
@@ -121,7 +125,7 @@ export default function Form({ content }: { content: FormContent }) {
       servidorPublico: form.servidorPublico,
     };
     try {
-      await submitLead(lead, content.formId, {
+      if (!robo) await submitLead(lead, content.formId, {
         produto: content.produto,
         paginaOrigem: content.paginaOrigem,
         campaignFallback: c,
@@ -137,7 +141,8 @@ export default function Form({ content }: { content: FormContent }) {
       console.error("Falha ao enviar lead:", err);
     } finally {
       if (form.servidorPublico === "Sim") {
-        redirectToThankYou(lead, content.thankYou);
+        if (robo) irParaObrigadoSemLead(content.thankYou.url);
+        else redirectToThankYou(lead, content.thankYou);
       } else {
         setForaDoPerfil(true);
       }
@@ -219,6 +224,7 @@ export default function Form({ content }: { content: FormContent }) {
           <ForaDoPerfil message={content.servidor.naoMessage} className="lx27-form__card lx27-form__fora" />
         ) : (
           <form className="lx27-form__card" onSubmit={handleSubmit} noValidate>
+            <CampoIsca />
             <div className="lx27-form__fields">
               {field("nome", "Nome completo", { full: true, autoComplete: "name" })}
               {field("whatsapp", "WhatsApp", {
