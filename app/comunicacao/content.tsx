@@ -277,7 +277,7 @@ export const comunicacaoContent: EventLpContent = {
     // Não existe regra de lote neste evento (não inventar contagem regressiva).
     // O campo abaixo (small muted sob os cards) aloja a linha de certificação.
     batchNote:
-      "Certificado por instituição reconhecida pelo MEC, emitido após a conclusão.",
+      "Certificado de Ensino de Extensão Universitária emitido pela Faculdade Unypública, credenciada pelo MEC, após a conclusão.",
     ctaLabel: "Garanta sua vaga",
   },
 

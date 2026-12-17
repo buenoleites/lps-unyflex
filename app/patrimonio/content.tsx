@@ -75,7 +75,7 @@ export const patrimonioContent: EventLpContent = {
     cta: { label: "Quero receber proposta com nota de empenho" },
     // Os dois badges do hero + a nota de modalidade do briefing, na linha de
     // meta (small muted) — o template não tem slot próprio de badges.
-    meta: "Rua Voluntários da Pátria, 547 — Centro, Curitiba/PR · Certificado emitido após a conclusão por instituição reconhecida pelo MEC · Também disponível online ao vivo",
+    meta: "Rua Voluntários da Pátria, 547 — Centro, Curitiba/PR · Certificado de Ensino de Extensão Universitária emitido pela Faculdade Unypública, credenciada pelo MEC · Também disponível online ao vivo",
     // Foto real de turma Unyflex (10/08/2026). O scrim do template é forte à
     // esquerda, onde o texto senta: o instrutor fica sob o texto e a turma, à
     // direita, permanece visível — é o enquadramento pretendido.
@@ -377,7 +377,7 @@ export const patrimonioContent: EventLpContent = {
     // SEM regra de lote e SEM contagem de vagas (escassez fabricada é vetada).
     // O campo (small muted sob os cards) aloja a linha de certificação.
     batchNote:
-      "Certificado emitido após a conclusão por instituição reconhecida pelo MEC.",
+      "Certificado de Ensino de Extensão Universitária emitido pela Faculdade Unypública, credenciada pelo MEC.",
     ctaLabel: "Receber proposta",
   },
 

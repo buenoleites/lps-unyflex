@@ -307,7 +307,7 @@ export const tesourariaContent: EventLpContent = {
     // SEM regra de lote e SEM contagem de vagas (briefing). O campo abaixo
     // (small muted sob os cards) aloja a linha de certificação.
     batchNote:
-      "Certificado por instituição reconhecida pelo MEC, emitido após a conclusão.",
+      "Certificado de Ensino de Extensão Universitária emitido pela Faculdade Unypública, credenciada pelo MEC, após a conclusão.",
     ctaLabel: "Garanta sua vaga",
   },
 

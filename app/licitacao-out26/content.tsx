@@ -31,7 +31,7 @@ const PLANO_ITENS = [
   "Capacitação prática em 3 dias",
   "Capacitação prática em 4 dias",
   "6 Coffee Breaks Gourmet",
-  "Certificado de instituição reconhecida pelo MEC",
+  "Ensino de Extensão Universitária",
   "Desconto em pós-graduação",
   "Mentoria exclusiva VIP",
   "Kit exclusivo UNYFLEX",
@@ -86,7 +86,7 @@ export const licitacaoOut26Content: Lp3Content = {
     facts: [
       "4 dias",
       "20 horas",
-      "certificado emitido por instituição reconhecida pelo MEC",
+      "certificado de Ensino de Extensão Universitária emitido pela Faculdade Unypública, credenciada pelo MEC",
     ],
     bgSrc: `/${SLUG}/hero.jpg`,
     bgAlt: "Turma em sala de aula da Unyflex em Curitiba",
@@ -408,8 +408,8 @@ export const licitacaoOut26Content: Lp3Content = {
         text: "Enviamos todos os documentos exigidos no processo.",
       },
       {
-        title: "Certificado reconhecido",
-        text: "Emitido por instituição reconhecida pelo MEC após a conclusão.",
+        title: "Extensão universitária",
+        text: "Ensino de Extensão Universitária, com certificado da Faculdade Unypública, credenciada pelo MEC.",
       },
       // PENDENTE DE CONFIRMAÇÃO (Gustavo) — NÃO ativar sem ok. Quinto item,
       // pronto para entrar:

@@ -9,7 +9,7 @@ const PLANO_ITENS = [
   "Capacitação prática em 3 dias",
   "Capacitação prática em 4 dias",
   "6 Coffee Breaks Gourmet",
-  "Certificado de instituição reconhecida pelo MEC",
+  "Ensino de Extensão Universitária",
   "Desconto em pós-graduação",
   "Mentoria exclusiva VIP",
   "Kit exclusivo UNYFLEX",
@@ -100,7 +100,7 @@ export const frotasOut26Content: EventLpContent = {
       "Gestor de frota e transportes · secretaria de administração · compras, licitações e contratos · fiscal de contrato · controle interno e auditoria",
     // Sem href ⇒ o CTA vai para #inscricao.
     cta: { label: "Quero receber a programação com nota de empenho" },
-    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Certificado emitido pela Faculdade Unypública, IES credenciada no MEC",
+    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Ensino de Extensão Universitária · Certificado da Faculdade Unypública, credenciada pelo MEC",
     // Sala de aula da sede com o slide "Formulários com Inteligência
     // Artificial embarcada" (item do módulo 4 deste curso). Mesmo arquivo do
     // hero da /engenharia-nov26, que já leva o ganho de gama eq=gamma=1.30
@@ -509,8 +509,8 @@ export const frotasOut26Content: EventLpContent = {
         desc: "CNPJ, declaração de notória especialização e singularidade (art. 74, III, “f”, da Lei 14.133), escopo de Termo de Referência para inexigibilidade e atestado de capacidade técnica — enviados no primeiro contato.",
       },
       {
-        title: "Certificado reconhecido",
-        desc: "Emitido pela Faculdade Unypública, IES credenciada no MEC.",
+        title: "Extensão universitária",
+        desc: "Ensino de Extensão Universitária, com certificado da Faculdade Unypública, credenciada pelo MEC.",
       },
     ],
     cta: { label: "Quero receber a proposta" },
