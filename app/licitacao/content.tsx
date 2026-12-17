@@ -68,7 +68,7 @@ export const licitacaoContent: EventLpContent = {
     cta: { label: "Quero receber proposta com nota de empenho" },
     // Os 3 badges do briefing na linha de meta (small muted) — o template não
     // tem slot próprio de badges (mesma solução da /patrimonio).
-    meta: "Rua Voluntários da Pátria, 547 — Centro, Curitiba/PR · Certificado emitido após a conclusão por instituição reconhecida pelo MEC · Também disponível online ao vivo",
+    meta: "Rua Voluntários da Pátria, 547 — Centro, Curitiba/PR · Certificado de Ensino de Extensão Universitária emitido pela Faculdade Unypública, credenciada pelo MEC · Também disponível online ao vivo",
     bgSrc: "/licitacao/hero.jpg",
   },
 
@@ -391,7 +391,7 @@ export const licitacaoContent: EventLpContent = {
           cells: [true, false, false, true],
         },
         {
-          label: "Certificado de instituição reconhecida pelo MEC",
+          label: "Ensino de Extensão Universitária",
           cells: [true, false, false, true],
         },
         {
@@ -459,8 +459,8 @@ export const licitacaoContent: EventLpContent = {
         desc: "Enviamos todos os documentos exigidos no processo.",
       },
       {
-        title: "Certificado reconhecido",
-        desc: "Emitido por instituição reconhecida pelo MEC após a conclusão.",
+        title: "Extensão universitária",
+        desc: "Ensino de Extensão Universitária, com certificado da Faculdade Unypública, credenciada pelo MEC.",
       },
       // PENDENTE DE CONFIRMAÇÃO (Gustavo) — NÃO ativar sem ok. Quinto item,
       // pronto para entrar:

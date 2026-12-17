@@ -92,7 +92,7 @@ export const licitaexpoContent: Lp3Content = {
     subtitle: `${GANCHO} Os pontos onde o certame e a execução contratual travam, mapeados para você decidir com respaldo, não no escuro.`,
     dates: "24 a 27 de novembro de 2026",
     place: "Presencial em Curitiba",
-    facts: ["Seminário presencial", "4 dias", "20 horas", "75 vagas", "Certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC"],
+    facts: ["Seminário presencial", "4 dias", "20 horas", "75 vagas", "Ensino de Extensão Universitária · Certificado da Faculdade Unypública, credenciada pelo MEC"],
     bgSrc: `/${SLUG}/hero.jpg`,
     bgAlt: "Plenário do LicitaExpo em Curitiba",
     ctaPrimary: { href: "#inscricao", label: "Garanta sua vaga" },

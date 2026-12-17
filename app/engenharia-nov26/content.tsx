@@ -8,7 +8,7 @@ const PLANO_ITENS = [
   "Capacitação prática em 3 dias",
   "Capacitação prática em 4 dias",
   "6 Coffee Breaks Gourmet",
-  "Certificado de instituição reconhecida pelo MEC",
+  "Ensino de Extensão Universitária",
   "Desconto em pós-graduação",
   "Mentoria exclusiva VIP",
   "Kit exclusivo UNYFLEX",
@@ -90,7 +90,7 @@ export const engenhariaNov26Content: EventLpContent = {
     cta: { label: "Quero receber a programação com nota de empenho" },
     // Sem "Também disponível online ao vivo": a tabela de novembro não tem
     // plano online (a modalidade continua como campo do formulário).
-    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Certificado emitido pela Faculdade Unypública, IES credenciada no MEC",
+    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Ensino de Extensão Universitária · Certificado da Faculdade Unypública, credenciada pelo MEC",
     // Sala de aula da sede em Curitiba. É o LCP da página — o layout da rota
     // faz o preload dela. O original estava subexposto (luma média 45 contra
     // 67 do hero da /licitacao-out26) e, sob o scrim, a seção ficava
@@ -467,8 +467,8 @@ export const engenhariaNov26Content: EventLpContent = {
         desc: "CNPJ, declaração de notória especialização e singularidade (art. 74, III, “f”, da Lei 14.133), escopo de Termo de Referência para inexigibilidade e atestado de capacidade técnica — enviados no primeiro contato.",
       },
       {
-        title: "Certificado reconhecido",
-        desc: "Emitido pela Faculdade Unypública, IES credenciada no MEC.",
+        title: "Extensão universitária",
+        desc: "Ensino de Extensão Universitária, com certificado da Faculdade Unypública, credenciada pelo MEC.",
       },
     ],
     cta: { label: "Quero receber a proposta" },

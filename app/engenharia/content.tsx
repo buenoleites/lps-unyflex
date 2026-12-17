@@ -84,7 +84,7 @@ export const engenhariaContent: EventLpContent = {
       "Secretário de obras · engenheiro e arquiteto de prefeitura · fiscal de obras · planejamento urbano · controle interno",
     // Sem href ⇒ o CTA vai para #inscricao.
     cta: { label: "Quero receber a programação com nota de empenho" },
-    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Certificado emitido pela Faculdade Unypública, IES credenciada no MEC · Também disponível online ao vivo",
+    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Ensino de Extensão Universitária · Certificado da Faculdade Unypública, credenciada pelo MEC · Também disponível online ao vivo",
     // Sala de aula da sede em Curitiba. É o LCP da página — o layout da rota
     // faz o preload dela. O original estava subexposto (luma média 45 contra
     // 67 do hero da /licitacao-out26) e, sob o scrim, a seção ficava
@@ -357,7 +357,7 @@ export const engenhariaContent: EventLpContent = {
           cells: [true, false, false, true],
         },
         {
-          label: "Certificado de instituição reconhecida pelo MEC",
+          label: "Ensino de Extensão Universitária",
           cells: [true, false, false, true],
         },
         {
@@ -424,8 +424,8 @@ export const engenhariaContent: EventLpContent = {
         desc: "CNPJ, declaração de notória especialização e singularidade (art. 74, III, “f”, da Lei 14.133), escopo de Termo de Referência para inexigibilidade e atestado de capacidade técnica — enviados no primeiro contato.",
       },
       {
-        title: "Certificado reconhecido",
-        desc: "Emitido pela Faculdade Unypública, IES credenciada no MEC.",
+        title: "Extensão universitária",
+        desc: "Ensino de Extensão Universitária, com certificado da Faculdade Unypública, credenciada pelo MEC.",
       },
     ],
     cta: { label: "Quero receber a proposta" },

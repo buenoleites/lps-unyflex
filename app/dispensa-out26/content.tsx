@@ -9,7 +9,7 @@ const PLANO_ITENS = [
   "Capacitação prática em 3 dias",
   "Capacitação prática em 4 dias",
   "6 Coffee Breaks Gourmet",
-  "Certificado de instituição reconhecida pelo MEC",
+  "Ensino de Extensão Universitária",
   "Desconto em pós-graduação",
   "Mentoria exclusiva VIP",
   "Kit exclusivo UNYFLEX",
@@ -87,7 +87,7 @@ export const dispensaOut26Content: EventLpContent = {
       "Pregoeiro e agente de contratação · analista de licitações e contratos · procurador e assessor jurídico · controle interno e auditoria · fiscal e gestor de contrato · chefia de compras",
     // Sem href ⇒ o CTA vai para #inscricao.
     cta: { label: "Quero receber a programação com nota de empenho" },
-    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Certificado emitido pela Faculdade Unypública, IES credenciada no MEC",
+    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Ensino de Extensão Universitária · Certificado da Faculdade Unypública, credenciada pelo MEC",
     // Sala de aula da sede em Curitiba, vista do corredor central (mesmo
     // arquivo do CTA da /engenharia-nov26, luma média 75 — sem ganho de gama).
     // É o LCP da página — o layout da rota faz o preload.
@@ -481,8 +481,8 @@ export const dispensaOut26Content: EventLpContent = {
         desc: "CNPJ, declaração de notória especialização e singularidade (art. 74, III, “f”, da Lei 14.133), escopo de Termo de Referência para inexigibilidade e atestado de capacidade técnica — enviados no primeiro contato.",
       },
       {
-        title: "Certificado reconhecido",
-        desc: "Emitido pela Faculdade Unypública, IES credenciada no MEC.",
+        title: "Extensão universitária",
+        desc: "Ensino de Extensão Universitária, com certificado da Faculdade Unypública, credenciada pelo MEC.",
       },
     ],
     cta: { label: "Quero receber a proposta" },

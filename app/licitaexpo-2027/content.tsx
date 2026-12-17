@@ -80,7 +80,7 @@ export const TITULO = "LicitaExpo 2027";
 export const TEMA = "Impactos das reformas com oficinas práticas";
 export const DATAS = "13 a 16 de abril de 2027";
 export const CERTIFICADO =
-  "Certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC";
+  "Ensino de Extensão Universitária · Certificado da Faculdade Unypública, credenciada pelo MEC";
 // Fotos de nov/26 (fotógrafo do evento), sem nome legível em crachá.
 // `position` é o object-position do recorte. Em 08/12 o Gustavo trocou as
 // fotos de para quem, plateia, kit e atenção (e o topo e três faixas) por
@@ -614,8 +614,8 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
         a: "Na quarta à tarde, a Sala 2 recebe o Sistema SICX na prática. Na quinta à tarde, há duas oficinas no mesmo horário: ETP, TR e Cesta de Preços (Sala 1) e Fiscalização Contratual (Sala 2). Outros blocos têm estudo de caso ou análise de processo.",
       },
       {
-        q: "O certificado é reconhecido?",
-        a: "O certificado é emitido pela Faculdade Unypública, instituição credenciada pelo MEC.",
+        q: "Quem emite o certificado?",
+        a: "É um certificado de Ensino de Extensão Universitária, emitido pela Faculdade Unypública, instituição credenciada pelo MEC.",
       },
     ],
   },
@@ -624,7 +624,7 @@ export const licitaexpo2027Content: Licitaexpo2027Content = {
     eyebrow: "Proposta",
     title: "Participe. Ou leve a proposta para quem autoriza.",
     // Dois parágrafos: o theme.css respeita a quebra de linha (pre-line).
-    meta: `São 4 dias presenciais, 4 professores e certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC. Para o órgão, proposta e documentos de apoio à contratação.\n\n${DATAS} · presencial em Curitiba`,
+    meta: `São 4 dias presenciais, 4 professores e certificado de Ensino de Extensão Universitária emitido pela Faculdade Unypública, credenciada pelo MEC. Para o órgão, proposta e documentos de apoio à contratação.\n\n${DATAS} · presencial em Curitiba`,
     steps: {
       title: "Como funciona",
       items: [

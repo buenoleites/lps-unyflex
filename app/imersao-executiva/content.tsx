@@ -236,7 +236,7 @@ type ImersaoExecutivaContent = {
 /* ---------- textos ---------- */
 
 const CTA = "Solicitar proposta";
-const CERTIFICADO = "Certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC";
+const CERTIFICADO = "Ensino de Extensão Universitária · Certificado da Faculdade Unypública, credenciada pelo MEC";
 const PLANO = "Turma com até 10 participantes";
 const PRECO = "R$ 14.990,00";
 /** Preço por servidor numa turma cheia (10). Pedido do Bruno, 09/12/2026;

@@ -32,7 +32,7 @@ const PLANO_ITENS = [
   "Capacitação prática em 3 dias",
   "Capacitação prática em 4 dias",
   "6 Coffee Breaks Gourmet",
-  "Certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC",
+  "Ensino de Extensão Universitária · Certificado da Faculdade Unypública, credenciada pelo MEC",
   "Desconto em pós-graduação",
   "Mentoria exclusiva VIP",
   "Kit exclusivo UNYFLEX",
@@ -73,7 +73,7 @@ export const portalNov26Content: Lp3Content = {
     facts: [
       "4 dias",
       "20 horas",
-      "certificado emitido pela Faculdade Unypública, instituição credenciada pelo MEC",
+      "certificado de Ensino de Extensão Universitária emitido pela Faculdade Unypública, credenciada pelo MEC",
     ],
     bgSrc: "/portal-nov26/hero.jpg",
     bgAlt: "Turma em sala de aula da Unyflex em Curitiba",
@@ -480,8 +480,8 @@ export const portalNov26Content: Lp3Content = {
         text: "CNPJ, declaração de notória especialização e singularidade (art. 74, III, “f”, da Lei 14.133), escopo de Termo de Referência para inexigibilidade e atestado de capacidade técnica — enviados no primeiro contato.",
       },
       {
-        title: "Certificado reconhecido",
-        text: "Emitido pela Faculdade Unypública, IES credenciada no MEC.",
+        title: "Extensão universitária",
+        text: "Ensino de Extensão Universitária, com certificado da Faculdade Unypública, credenciada pelo MEC.",
       },
     ],
     cta: { label: "Quero receber a proposta", href: "#inscricao" },

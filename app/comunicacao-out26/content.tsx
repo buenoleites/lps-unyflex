@@ -9,7 +9,7 @@ import Kw from "@/components/lp2/Kw";
 const PLANO_ITENS = [
   "Acesso aos 4 dias de imersão",
   "Material didático em PDF",
-  "Certificado reconhecido pelo MEC",
+  "Ensino de Extensão Universitária",
   "Coffee breaks gourmet",
   "Coquetel de encerramento",
   "Almoço no Restaurante Madalosso",
@@ -110,7 +110,7 @@ export const comunicacaoOut26Content: EventLpContent = {
       "Analista e assessor de comunicação · chefia de imprensa · ouvidoria · procuradoria · controle interno · diretor e secretário que define a presença digital",
     // Sem href ⇒ o CTA vai para #inscricao.
     cta: { label: "Quero receber a programação com nota de empenho" },
-    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Certificado emitido pela Faculdade Unypública, IES credenciada no MEC",
+    meta: "Rua Voluntários da Pátria, 547 · Centro, Curitiba/PR · Ensino de Extensão Universitária · Certificado da Faculdade Unypública, credenciada pelo MEC",
     // Foto de seminário (troca de 22/09/2026, pedido do Gustavo: a foto de
     // sala de aula da sede saiu — não representava um seminário). Fonte:
     // catálogo da planilha do cliente (FOTOS AGENTE DE IMAGEM), foto
@@ -540,8 +540,8 @@ export const comunicacaoOut26Content: EventLpContent = {
         desc: "CNPJ, declaração de notória especialização e singularidade (art. 74, III, “f”, da Lei 14.133), escopo de Termo de Referência para inexigibilidade e atestado de capacidade técnica — enviados no primeiro contato.",
       },
       {
-        title: "Certificado reconhecido",
-        desc: "Emitido pela Faculdade Unypública, IES credenciada no MEC.",
+        title: "Extensão universitária",
+        desc: "Ensino de Extensão Universitária, com certificado da Faculdade Unypública, credenciada pelo MEC.",
       },
     ],
     cta: { label: "Quero receber a proposta" },
